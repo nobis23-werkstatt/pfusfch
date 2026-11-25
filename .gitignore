@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*/dist/
+*/*/dist/
+.wrangler/
+.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+artifacts/
+.dev.vars
+.edge-token.local
+*.log
+.DS_Store

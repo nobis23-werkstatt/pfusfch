@@ -1,0 +1,5 @@
+{"id":"r1","ts":"2026-11-24T19:22:49.478Z","version":"0.1.0","task":"self-improve bauen und an sich selbst testen","outcome":"partial","friction":["SI/DIR sind nur Prosa-Aliase; im Bash-Tool ist CLAUDE_SKILL_DIR nicht gesetzt, Pfad musste von Hand gesetzt werden","revert-Pfad ließ check scheitern (Snapshot-Name), erst im Test gefunden"]}
+{"id":"r2","ts":"2026-11-24T19:27:38.235Z","version":"0.1.1","task":"self-improve auf scale-it anwenden","outcome":"ok","friction":["Schritt 2: unklar, welches outcome ein Lauf bekommt, der planmäßig an einem Freigabe-Stopp endet (ok oder partial); Entscheidung musste ad hoc getroffen werden"]}
+{"id":"r3","ts":"2026-11-24T19:42:47.421Z","version":"0.1.2","task":"self-improve auf scale-it-Lauf r2 anwenden","outcome":"ok","friction":[]}
+{"id":"r4","ts":"2026-11-24T20:12:31.296Z","version":"0.1.2","task":"self-improve auf oracle-first-exploration anwenden","outcome":"ok","friction":[]}
+{"id":"r5","ts":"2026-11-25T02:59:01.243Z","version":"0.1.2","task":"self-improve auf scale-it Lauf r3 angewendet","outcome":"ok","friction":[]}

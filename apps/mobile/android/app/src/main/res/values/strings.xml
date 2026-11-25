@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ORACLE 2035</string>
+    <string name="title_activity_main">ORACLE 2035</string>
+    <string name="package_name">dev.paul1064.oracle2035</string>
+    <string name="custom_url_scheme">dev.paul1064.oracle2035</string>
+</resources>

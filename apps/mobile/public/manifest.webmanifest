@@ -1,0 +1,26 @@
+{
+  "name": "ORACLE 2035 — GENESIS Reality Compiler",
+  "short_name": "ORACLE 2035",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#070b14",
+  "description": "Pocket Reality Compiler & Evolutionary AI Agents Factory (ult-ie / scale-it / oracle-first)",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

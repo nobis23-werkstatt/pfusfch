@@ -1,0 +1,30 @@
+{
+  "name": "ai-agents-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@oracle/mobile",
+    "build": "npm run build --workspace=@oracle/core && npm run build --workspace=@oracle/evo-lab && npm run build --workspace=@oracle/cartridges && npm run build --workspace=@oracle/mobile",
+    "test": "vitest run",
+    "test:skills": "node .agents/skills/self-improve/scripts/test.mjs && node .agents/skills/prompt-cache-check/scripts/test.mjs",
+    "check:skills": "node scripts/check-all-skills.mjs",
+    "measure": "node scripts/measure-scale.mjs",
+    "edge:types": "npx wrangler types --config workers/oracle-edge/wrangler.jsonc workers/oracle-edge/worker-configuration.d.ts",
+    "edge:dry-run": "npm run build && npx wrangler deploy --dry-run --config workers/oracle-edge/wrangler.jsonc",
+    "edge:deploy": "npm run build && npx wrangler deploy --config workers/oracle-edge/wrangler.jsonc",
+    "apk:sync": "npm run build && npm run cap:sync --workspace=@oracle/mobile",
+    "apk:debug": "node scripts/build-apk.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8",
+    "wrangler": "^4.10.0"
+  }
+}

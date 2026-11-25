@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: radial-gradient(circle at 20% -10%, rgba(0, 255, 229, 0.12), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(255, 0, 255, 0.08), transparent 36%),
+    #050811;
+  overscroll-behavior-y: contain;
+}
+
+.glass-panel {
+  background: rgba(12, 18, 34, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-pill {
+  background: rgba(18, 26, 48, 0.88);
+  border: 1px solid rgba(0, 255, 229, 0.22);
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.65rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 229, 0.25);
+  border-radius: 999px;
+}
