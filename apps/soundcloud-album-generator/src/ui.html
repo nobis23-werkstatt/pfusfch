@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SoundCloud Album-Generator & Spotify Release-Kit Studio</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel-2: #19202e;
+      --border: #263044;
+      --accent: #ff5500;
+      --accent-soft: rgba(255, 85, 0, 0.14);
+      --green: #1ed760;
+      --green-soft: rgba(30, 215, 96, 0.14);
+      --amber: #f5a623;
+      --red: #ff4d6d;
+      --text: #eef2f8;
+      --muted: #93a1b8;
+      --mono: "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #1d1624 0%, var(--bg) 45%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-pill {
+      background: linear-gradient(135deg, var(--accent), #ff8800);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 18px; margin: 0; }
+    .sub { color: var(--muted); font-size: 13px; }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+      display: grid;
+      gap: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    textarea { font-family: var(--mono); min-height: 76px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.spotify { background: var(--green); border-color: var(--green); color: #08140c; }
+    button.small { padding: 4px 9px; font-size: 11px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tab { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+    .tab.active { background: var(--accent-soft); border-color: var(--accent); color: #ff9866; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .b-ok { background: var(--green-soft); color: var(--green); }
+    .b-warn { background: rgba(245, 166, 35, 0.16); color: var(--amber); }
+    .b-err { background: rgba(255, 77, 109, 0.16); color: var(--red); }
+    .b-sc { background: var(--accent-soft); color: #ff8c52; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--panel-2); padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); }
+    .stat .num { font-size: 22px; font-weight: 800; }
+    .stat .lbl { font-size: 11px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+    pre {
+      background: #0d1119;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 250px;
+      overflow: auto;
+    }
+    #toast {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .mono { font-family: var(--mono); font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo-pill">SC → SPOTIFY</span>
+      <div>
+        <h1>SoundCloud Album-Generator & 1-Klick Release-Kit</h1>
+        <div class="sub">Erkennt eigene Originale · Matcht lokale 24-Bit WAVs & 3000px Cover · Baut SoundCloud-SEO & Spotify/Distributor-Pakete</div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin:0">
+      <button class="primary" onclick="loadDemo()">⚡ Demo-Katalog + 24-Bit WAVs testen</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="toast"></div>
+
+    <div class="grid-2">
+      <!-- STEP 1: SOUNDCLOUD CONNECT -->
+      <section class="card">
+        <h2>
+          <span>1. SoundCloud Account verbinden / scannen</span>
+          <span id="accountBadge" class="badge b-sc">Nicht verbunden</span>
+        </h2>
+        <div class="tabs">
+          <button class="tab active" onclick="switchAuthTab('oauth', this)">OAuth 2.1 Login</button>
+          <button class="tab" onclick="switchAuthTab('token', this)">Access-Token</button>
+          <button class="tab" onclick="switchAuthTab('import', this)">Profil-URL / JSON</button>
+        </div>
+
+        <div id="tab-oauth">
+          <label>SoundCloud Client ID</label>
+          <input id="scClientId" placeholder="Deine SoundCloud App Client ID" />
+          <label>SoundCloud Client Secret</label>
+          <input id="scClientSecret" type="password" placeholder="Dein SoundCloud Client Secret" />
+          <div class="sub" style="margin-top:6px">Redirect URI in deiner SoundCloud App: <span class="mono">http://127.0.0.1:4323/oauth/callback</span></div>
+          <div class="btn-row">
+            <button class="primary" onclick="startPkceLogin()">Mit SoundCloud einloggen (PKCE)</button>
+          </div>
+        </div>
+
+        <div id="tab-token" style="display:none">
+          <label>OAuth Access-Token (optional lokal speichern)</label>
+          <input id="scAccessToken" type="password" placeholder="OAuth Token einfügen (oder gespeicherte Session nutzen)" />
+          <div class="btn-row">
+            <button class="primary" onclick="scanWithToken()">Eigene Uploads via API laden</button>
+          </div>
+        </div>
+
+        <div id="tab-import" style="display:none">
+          <label>Öffentliche SoundCloud Profil-URL (ohne API-Key)</label>
+          <input id="scProfileUrl" placeholder="https://soundcloud.com/dein-artist-name" />
+          <label>Oder SoundCloud JSON-Export / Hydration-Dump</label>
+          <textarea id="scJsonPayload" placeholder='{"tracks": [...]}'></textarea>
+          <div class="btn-row">
+            <button class="primary" onclick="scanFromImport()">Profil / Export einlesen</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: LOCAL MASTER WAV & COVER -->
+      <section class="card">
+        <h2>
+          <span>2. Lokaler Master-WAV & 3000px Cover Abgleich</span>
+          <span id="coverBadge" class="badge b-warn">Kein Ordner</span>
+        </h2>
+        <label>Pfad zu deinem lokalen Master-Ordner (WAV / FLAC + Cover PNG/JPG)</label>
+        <input id="mastersDirInput" placeholder="z. B. C:\Users\paulf\Music\Masters" />
+        <div class="btn-row">
+          <button class="primary" onclick="scanMasters()">Master-Ordner prüfen & Tracks matchen</button>
+        </div>
+        <div id="mastersSummary" class="sub" style="margin-top:14px">
+          Prüft RIFF/WAVE- & FLAC-Header (Sample-Rate ≥ 44.1 kHz, ≥ 16/24-Bit Stereo) sowie quadratisches 3000×3000 px RGB-Artwork für Spotify, SoundCloud for Artists & DistroKid.
+        </div>
+      </section>
+    </div>
+
+    <!-- STEP 3: TRACK FILTER -->
+    <section class="card">
+      <h2>
+        <span>3. Erkannte Tracks („Selbstgemacht“-Filter & Master-Status)</span>
+      </h2>
+      <div class="stats">
+        <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl">Gescannte Uploads</div></div>
+        <div class="stat"><div class="num" id="stOrig" style="color:var(--green)">0</div><div class="lbl">Eigene Originale (Spotify-bereit)</div></div>
+        <div class="stat"><div class="num" id="stRev" style="color:var(--amber)">0</div><div class="lbl">Prüfen (WIP / Kurz / Sample)</div></div>
+        <div class="stat"><div class="num" id="stExcl" style="color:var(--red)">0</div><div class="lbl">Aussortiert (DJ-Mix / Bootleg / Repost)</div></div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Bereinigter Titel (SoundCloud Original)</th>
+              <th>Länge / BPM / Key</th>
+              <th>Lokales Master-WAV</th>
+              <th>Begründung</th>
+              <th>Aktion</th>
+            </tr>
+          </thead>
+          <tbody id="tracksTableBody">
+            <tr><td colspan="6" class="sub">Noch keine Tracks geladen – verbinde deinen Account oder klicke oben rechts auf „Demo-Katalog testen“.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 4: ALBUM / EP GENERATOR & 1-CLICK RELEASE KIT -->
+    <section class="card">
+      <h2>
+        <span>4. Generierte Alben / EPs, SoundCloud-SEO & 1-Klick Spotify/Distributor-Paket</span>
+        <span id="albumTypeBadge" class="badge b-ok">Bereit</span>
+      </h2>
+
+      <div class="grid-2">
+        <div>
+          <label>Vorgeschlagenes Album / EP auswählen</label>
+          <select id="albumSelect" onchange="renderSelectedAlbum()"></select>
+
+          <label>Release-Titel (für SoundCloud-Album & Spotify)</label>
+          <input id="editAlbumTitle" />
+
+          <div class="grid-2" style="gap:10px">
+            <div>
+              <label>Primary Artist</label>
+              <input id="editArtist" />
+            </div>
+            <div>
+              <label>Label (leer = Eigenrelease / Offen)</label>
+              <input id="editLabel" placeholder="Optionales Label" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:10px">
+            <div>
+              <label>Geplantes Release-Datum (≥ 14 Tage für Spotify Pitch!)</label>
+              <input id="editReleaseDate" type="date" />
+            </div>
+            <div>
+              <label>Sprache / Instrumental</label>
+              <select id="editLanguage">
+                <option value="zxx">Instrumental (zxx – keine Vocals)</option>
+                <option value="de">Deutsch (de)</option>
+                <option value="en">Englisch (en)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:16px">
+            <button class="spotify" onclick="exportReleaseKit()">📦 1-Klick Release-Paket erzeugen (Disk)</button>
+            <button onclick="syncSoundCloud(true)">🔍 SoundCloud API Sync (Dry-Run)</button>
+            <button onclick="syncSoundCloud(false)">☁️ Live auf SoundCloud anlegen (Privat)</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Harmonische Tracklist (Camelot- & BPM-Sequencing) + SEO Tags</label>
+          <pre id="albumPreviewBox">Wähle links ein generiertes Album / EP aus.</pre>
+
+          <div class="btn-row">
+            <button class="small" onclick="copyText('pitch')">📋 Spotify Editorial Pitch kopieren</button>
+            <button class="small" onclick="copyText('tags')">📋 SoundCloud tag_list kopieren</button>
+            <button class="small" onclick="copyText('desc')">📋 Album-Beschreibung kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exportResultBox" style="margin-top:16px; display:none">
+        <label>Ergebnis / Export-Bericht</label>
+        <pre id="exportResultPre"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentPipeline = null;
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.style.display = "block";
+      el.style.background = isErr ? "rgba(255,77,109,0.16)" : "rgba(30,215,96,0.14)";
+      el.style.border = "1px solid " + (isErr ? "#ff4d6d" : "#1ed760");
+      el.style.color = isErr ? "#ff8fa3" : "#69f09c";
+      el.textContent = msg;
+    }
+
+    function switchAuthTab(tab, btn) {
+      for (const id of ["oauth", "token", "import"]) {
+        document.getElementById("tab-" + id).style.display = id === tab ? "block" : "none";
+      }
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    async function api(path, body) {
+      const res = await fetch(path, body ? {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body)
+      } : undefined);
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error(data.error || ("HTTP " + res.status));
+      return data;
+    }
+
+    function defaultFutureDate(days = 14) {
+      const d = new Date(Date.now() + days * 86400000);
+      return d.toISOString().slice(0, 10);
+    }
+
+    async function startPkceLogin() {
+      try {
+        const clientId = document.getElementById("scClientId").value.trim();
+        const clientSecret = document.getElementById("scClientSecret").value.trim();
+        const r = await api("/api/auth/pkce-start", { clientId, clientSecret });
+        window.location.href = r.authorizeUrl;
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function scanWithToken() {
+      try {
+        const accessToken = document.getElementById("scAccessToken").value.trim();
+        const r = await api("/api/scan/token", { accessToken, saveSession: Boolean(accessToken) });
+        updateUI(r.pipeline);
+        showToast("SoundCloud-Katalog geladen (" + r.pipeline.counts.total + " Uploads).");
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function scanFromImport() {
+      try {
+        const profileUrl = document.getElementById("scProfileUrl").value.trim();
+        const payload = document.getElementById("scJsonPayload").value.trim();
+        const r = await api("/api/scan/import", { profileUrl, payload });
+        updateUI(r.pipeline);
+        showToast("Katalog importiert (" + r.pipeline.counts.total + " Tracks).");
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function loadDemo() {
+      try {
+        const r = await api("/api/scan/demo", {});
+        document.getElementById("mastersDirInput").value = r.demoMastersDir;
+        updateUI(r.pipeline);
+        showToast("Demo geladen: 4 eigene Tekno-Originale mit 24-Bit WAVs + 3000px Cover gematcht, Bootleg/DJ-Set/Repost aussortiert!");
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function scanMasters() {
+      try {
+        const directory = document.getElementById("mastersDirInput").value.trim();
+        const r = await api("/api/masters/scan", { directory });
+        updateUI(r.pipeline);
+        showToast("Master-Ordner gescannt & mit SoundCloud-Tracks abgeglichen.");
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function toggleTrack(trackId, mode) {
+      try {
+        const r = await api("/api/tracks/override", { trackId, mode });
+        updateUI(r.pipeline);
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    function updateUI(pipeline) {
+      currentPipeline = pipeline;
+      const acc = pipeline.account;
+      const accBadge = document.getElementById("accountBadge");
+      accBadge.textContent = acc ? ("Verbunden: " + acc.username) : "Nicht verbunden";
+
+      document.getElementById("stTotal").textContent = pipeline.counts.total;
+      document.getElementById("stOrig").textContent = pipeline.counts.originals;
+      document.getElementById("stRev").textContent = pipeline.counts.review;
+      document.getElementById("stExcl").textContent = pipeline.counts.excluded;
+
+      // Cover & Masters summary
+      const coverBadge = document.getElementById("coverBadge");
+      const ms = pipeline.mastersScan;
+      if (ms) {
+        const c = pipeline.activeCover;
+        if (c && c.distributorReady) {
+          coverBadge.className = "badge b-ok";
+          coverBadge.textContent = `Cover OK (${c.width}×${c.height} ${c.colorMode})`;
+        } else if (c) {
+          coverBadge.className = "badge b-err";
+          coverBadge.textContent = `Cover Warnung (${c.width}×${c.height})`;
+        } else {
+          coverBadge.className = "badge b-warn";
+          coverBadge.textContent = `${ms.audioMasters.length} Audio-Master, kein Cover`;
+        }
+        document.getElementById("mastersSummary").innerHTML =
+          `Gefunden: <b>${ms.audioMasters.length}</b> Audio-Dateien · Cover: <b>${c ? c.fileName + " (" + c.width + "×" + c.height + " " + c.colorMode + ")" : "keins"}</b>`;
+      }
+
+      // Render tracks table
+      const rows = [
+        ...pipeline.tracks.originals,
+        ...pipeline.tracks.review,
+        ...pipeline.tracks.excluded
+      ];
+      const tbody = document.getElementById("tracksTableBody");
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="sub">Keine Tracks geladen.</td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(t => {
+          const st = t.classification.status;
+          const badge = st === "original_ready"
+            ? '<span class="badge b-ok">Original ✓</span>'
+            : st === "needs_review"
+              ? '<span class="badge b-warn">Prüfen</span>'
+              : '<span class="badge b-err">Aussortiert</span>';
+          const dur = Math.floor((t.durationSec || 0) / 60) + ":" + String(Math.round((t.durationSec || 0) % 60)).padStart(2, "0");
+          const m = t.masterMatch?.master;
+          const wavCell = m
+            ? `<span class="badge ${m.distributorReady ? 'b-ok' : 'b-err'}">${m.format} ${m.bitsPerSample || '?'}b/${(m.sampleRate || 0)/1000}k</span><div class="sub mono">${esc(m.fileName)} (${t.masterMatch.matchScore}%)</div>`
+            : `<span class="sub">Kein WAV gematcht</span>`;
+          const reasons = [...(t.classification.reasons || []), ...(t.classification.warnings || [])].join(" · ");
+          const actionBtn = st === "original_ready"
+            ? `<button class="small" onclick="toggleTrack('${esc(t.id)}','exclude')">Ausschließen</button>`
+            : `<button class="small" onclick="toggleTrack('${esc(t.id)}','include')">Als Original aufnehmen</button>`;
+          return `<tr>
+            <td>${badge}</td>
+            <td><b>${esc(t.classification.cleanTitle)}</b><div class="sub">${esc(t.title)}</div></td>
+            <td class="mono">${dur}<br>${t.bpm ? t.bpm + ' BPM' : '–'} · ${esc(t.key || '–')}</td>
+            <td>${wavCell}</td>
+            <td class="sub">${esc(reasons)}</td>
+            <td>${actionBtn}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      // Populate album proposals
+      const sel = document.getElementById("albumSelect");
+      sel.innerHTML = pipeline.albumProposals.map(p =>
+        `<option value="${esc(p.id)}">[${p.releaseType.toUpperCase()}] ${esc(p.title)} (${p.trackCount} Tracks · ${p.totalDurationFormatted} · ${esc(p.genreFamily)})</option>`
+      ).join("");
+
+      if (!document.getElementById("editReleaseDate").value) {
+        document.getElementById("editReleaseDate").value = defaultFutureDate(14);
+      }
+      renderSelectedAlbum();
+    }
+
+    function getSelectedPlan() {
+      if (!currentPipeline || !currentPipeline.albumProposals.length) return null;
+      const id = document.getElementById("albumSelect").value;
+      return currentPipeline.albumProposals.find(p => p.id === id) || currentPipeline.albumProposals[0];
+    }
+
+    function renderSelectedAlbum() {
+      const plan = getSelectedPlan();
+      if (!plan) {
+        document.getElementById("albumPreviewBox").textContent = "Keine Original-Tracks für ein Album ausgewählt.";
+        return;
+      }
+      document.getElementById("editAlbumTitle").value = plan.title;
+      document.getElementById("editArtist").value = plan.artist;
+      document.getElementById("albumTypeBadge").textContent =
+        `${plan.releaseType.toUpperCase()} · ${plan.matchedLosslessCount}/${plan.trackCount} Master-WAVs bereit`;
+
+      const lines = [
+        `=== TRACKLIST (CAMELOT & BPM SEQUENCING) ===`,
+        ...plan.tracks.map(t =>
+          `${String(t.trackNumber).padStart(2, "0")}. ${t.cleanTitle}  [${t.bpm || '–'} BPM | ${t.camelotKey || t.key || '–'} | ISRC: ${t.isrc || 'auto'} | WAV: ${t.masterMatch?.master ? 'OK' : 'FEHLT'}]`
+        ),
+        ``,
+        `=== SOUNDCLOUD SEO TAG_LIST (${plan.tags.length} TAGS) ===`,
+        plan.soundcloudTagList,
+        ``,
+        `=== SPOTIFY FOR ARTISTS EDITORIAL PITCH (${plan.spotifyEditorialPitch.length}/500 ZEICHEN) ===`,
+        plan.spotifyEditorialPitch
+      ];
+      document.getElementById("albumPreviewBox").textContent = lines.join("\n");
+    }
+
+    async function exportReleaseKit() {
+      try {
+        const plan = getSelectedPlan();
+        if (!plan) throw new Error("Kein Album ausgewählt.");
+        const r = await api("/api/release/export", {
+          albumId: plan.id,
+          title: document.getElementById("editAlbumTitle").value,
+          artist: document.getElementById("editArtist").value,
+          label: document.getElementById("editLabel").value,
+          releaseDate: document.getElementById("editReleaseDate").value,
+          language: document.getElementById("editLanguage").value
+        });
+        const box = document.getElementById("exportResultBox");
+        box.style.display = "block";
+        document.getElementById("exportResultPre").textContent = JSON.stringify({
+          status: "1-Klick Release-Paket erfolgreich erstellt & validiert!",
+          ordner: r.exported.dir,
+          validierungsFehler: r.exported.validationErrors,
+          sofortUploadBereit: r.exported.readyForDistributorUpload,
+          enthalteneBoegen: [
+            "metadata.json + tags.txt + checkliste.md (release-kit-builder kompatibel)",
+            "distributor/spotify-editorial-pitch.md",
+            "distributor/soundcloud-for-artists-sheet.md",
+            "distributor/distrokid-upload-sheet.md",
+            "distributor/tracks-manifest.csv (inkl. WAV SHA-256)"
+          ]
+        }, null, 2);
+        showToast("Release-Paket gespeichert unter: " + r.exported.dir);
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function syncSoundCloud(dryRun) {
+      try {
+        const plan = getSelectedPlan();
+        if (!plan) throw new Error("Kein Album ausgewählt.");
+        if (!dryRun && !confirm("Jetzt wirklich die SEO-Beschreibungen aktualisieren und das Album als privates SoundCloud-Set anlegen?")) return;
+        const r = await api("/api/soundcloud/sync", { albumId: plan.id, dryRun, sharing: "private" });
+        const box = document.getElementById("exportResultBox");
+        box.style.display = "block";
+        document.getElementById("exportResultPre").textContent = JSON.stringify(r.syncResult, null, 2);
+        showToast(dryRun ? "SoundCloud Sync Vorschau (Dry-Run) berechnet." : "SoundCloud Album-Set angelegt!");
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function copyText(kind) {
+      const plan = getSelectedPlan();
+      if (!plan) return;
+      const map = {
+        pitch: plan.spotifyEditorialPitch,
+        tags: plan.soundcloudTagList,
+        desc: plan.soundcloudSetDescription
+      };
+      await navigator.clipboard.writeText(map[kind] || "");
+      showToast("In die Zwischenablage kopiert!");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    // Initial state fetch
+    api("/api/state").then(r => {
+      if (r.pipeline && r.pipeline.counts.total > 0) updateUI(r.pipeline);
+      else if (r.hasSavedToken) showToast("Gespeicherte SoundCloud-Session erkannt – Tab 'Access-Token' → Laden klicken.");
+    }).catch(() => {});
+  </script>
+</body>
+</html>

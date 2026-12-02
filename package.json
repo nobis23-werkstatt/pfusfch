@@ -12,7 +12,7 @@
     "dev": "npm run dev --workspace=@oracle/mobile",
     "build": "npm run build --workspace=@oracle/core && npm run build --workspace=@oracle/evo-lab && npm run build --workspace=@oracle/cartridges && npm run build --workspace=@oracle/mobile",
     "test": "vitest run",
-    "test:skills": "node .agents/skills/self-improve/scripts/test.mjs && node .agents/skills/prompt-cache-check/scripts/test.mjs",
+    "test:skills": "node scripts/test-all-skills.mjs",
     "check:skills": "node scripts/check-all-skills.mjs",
     "measure": "node scripts/measure-scale.mjs",
     "edge:types": "npx wrangler types --config workers/oracle-edge/wrangler.jsonc workers/oracle-edge/worker-configuration.d.ts",

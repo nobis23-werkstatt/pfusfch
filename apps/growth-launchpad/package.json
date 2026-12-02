@@ -1,0 +1,13 @@
+{
+  "name": "@ai-agents-factory/growth-launchpad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Conversion, Streaming & Storefront Launchpad for NOBIS23, Widerspruch23 & MentalShift23 (Gumroad + Spotify + SoundCloud).",
+  "scripts": {
+    "build": "node src/cli.mjs build",
+    "serve": "node src/cli.mjs serve",
+    "status": "node src/cli.mjs status",
+    "test": "node --test test/growth-launchpad.test.mjs"
+  }
+}

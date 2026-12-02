@@ -1,0 +1,20 @@
+{
+  "name": "@ai-agents-factory/x-connector",
+  "version": "1.0.0",
+  "description": "Zero-dependency X (Twitter) MCP Server, CLI, OAuth 1.0a client, Web-Intent builder, and Heavy-Ranker SEO scorer.",
+  "type": "module",
+  "main": "./src/mcp-server.mjs",
+  "bin": {
+    "x-connector": "./src/cli.mjs",
+    "x-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node ./src/mcp-server.mjs",
+    "cli": "node ./src/cli.mjs",
+    "campaign": "node ./src/cli.mjs campaign --write-report",
+    "test": "node --test ./test/x-connector.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

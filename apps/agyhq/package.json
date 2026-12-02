@@ -1,0 +1,15 @@
+{
+  "name": "@ai-agents-factory/agyhq",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "agyHQ — Antigravity Mobile Command & Admin Deck (Google Pixel 10a Obsidian Edition) + Connect Bridge",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "bridge": "node bridge/server.mjs",
+    "sync:ls": "node bridge/sync-env.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "test": "node --test test/*.test.mjs",
+    "cap:sync": "node scripts/sync-android.mjs"
+  }
+}

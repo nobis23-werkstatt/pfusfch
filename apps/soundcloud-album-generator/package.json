@@ -1,0 +1,20 @@
+{
+  "name": "@ai-agents-factory/soundcloud-album-generator",
+  "version": "1.0.0",
+  "description": "Zero-dependency SoundCloud Album Generator, Original-Track Detector, Local WAV/Cover Matcher, SoundCloud SEO & 1-Click Spotify/Distributor Release-Kit Studio.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "sc-album-gen": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node ./src/cli.mjs serve",
+    "serve": "node ./src/cli.mjs serve",
+    "cli": "node ./src/cli.mjs",
+    "demo": "node ./src/cli.mjs demo",
+    "test": "node --test ./test/soundcloud-album-generator.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

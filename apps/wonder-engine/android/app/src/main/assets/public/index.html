@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="THE WONDER ENGINE — Destillat der ai-agents-factory: 6 Wissens-Säulen, 15-fach Alchemie-Reaktor, si-algo/FinOps-Simulator, Live Web-Audio Psychoakustik-Labor & Fokus-Kompass." />
+  <title>THE WONDER ENGINE — Destillat der AI-Agents-Factory</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <style>
+    :root, [data-theme="obsidian"] {
+      --bg: #000000;
+      --card: #090d16;
+      --content: #04070e;
+      --fg: #ffffff;
+      --muted: #b6c2d6;
+      --border: #2c3a52;
+      --border-soft: #1b2436;
+      --primary: #38bdf8;
+      --primary-fg: #000000;
+      --secondary: #121a2b;
+      --secondary-fg: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #fb7185;
+      --c1: #38bdf8;
+      --c2: #10b981;
+      --c3: #f59e0b;
+      --c4: #c084fc;
+      --c5: #fb7185;
+      --c6: #22d3ee;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --fg: #090d16;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0284c7;
+      --primary-fg: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-fg: #090d16;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+      --c1: #0284c7;
+      --c2: #059669;
+      --c3: #d97706;
+      --c4: #7c3aed;
+      --c5: #e11d48;
+      --c6: #0891b2;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .subcard {
+      background: var(--content);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .badge-soft {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border-soft);
+    }
+
+    h1 { margin: 6px 0 4px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; }
+    h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+    p { margin: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(74px, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 19px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .grid-12, .grid-2, .grid-3, .grid-5 { grid-template-columns: 1fr; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--content);
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 22px;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .inv-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .inv-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      background: var(--content);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; transition: width 150ms ease; }
+
+    .preset-btn {
+      text-align: left;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-btn.active { border-color: var(--primary); }
+
+    .choice-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 10px;
+      background: var(--content);
+      border: 1.5px solid var(--border-soft);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .choice-card.active { border-color: var(--primary); }
+
+    .timer-big {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header class="card header">
+      <div style="flex:1; min-width: 240px;">
+        <div class="pills" style="align-items:center;">
+          <span class="badge">MAKE-WONDER v1.0</span>
+          <span class="badge-soft mono">Pixel 10a Obsidian · Privacy-Folie Ready</span>
+          <a href="https://nobis23-werkstatt.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" style="text-decoration:none; border-color:var(--primary);">🎛 NOBIS23 Werkstatt ↗</a>
+          <button id="btn-theme" type="button" class="btn btn-sm btn-secondary">☀ Hell / Obsidian</button>
+          <a id="btn-apk-dl" href="/wonder-engine-pixel-10a.apk" download class="btn btn-sm btn-primary" style="text-decoration:none;">⬇ Android APK</a>
+        </div>
+        <h1>THE WONDER ENGINE</h1>
+        <p class="muted" style="font-size:13px; max-width: 640px;">
+          Alles Gelernte aus der <span class="mono" style="color:var(--fg);">ai-agents-factory</span> — offline-fähig, 0 externe Abhängigkeiten, direkt auf Cloudflare Edge &amp; als Native Android APK.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="subcard">
+          <div class="stat-val mono" style="color:var(--primary);">6</div>
+          <div class="stat-lbl">Säulen</div>
+        </div>
+        <div class="subcard">
+          <div class="stat-val mono" style="color:var(--success);">15</div>
+          <div class="stat-lbl">Alchemien</div>
+        </div>
+        <div class="subcard">
+          <div class="stat-val mono" style="color:var(--warning);">0</div>
+          <div class="stat-lbl">Deps</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs" role="tablist" aria-label="Wonder Engine Module">
+      <button id="tab-atlas" role="tab" aria-selected="true" aria-controls="panel-atlas" class="btn tab-btn">1. Konstellation</button>
+      <button id="tab-alchemy" role="tab" aria-selected="false" aria-controls="panel-alchemy" class="btn tab-btn">2. Alchemie-Reaktor</button>
+      <button id="tab-lab" role="tab" aria-selected="false" aria-controls="panel-lab" class="btn tab-btn">3. Live- &amp; Audio-Labor</button>
+      <button id="tab-beet" role="tab" aria-selected="false" aria-controls="panel-beet" class="btn tab-btn">4. Fokus-Kompass</button>
+    </nav>
+
+    <!-- TAB 1: KONSTELLATION -->
+    <section id="panel-atlas" role="tabpanel" aria-labelledby="tab-atlas" class="stack">
+      <div class="grid-12">
+        <div class="card stack">
+          <div class="row">
+            <div>
+              <h2>Gravitations-Atlas der 6 Säulen</h2>
+              <p class="muted" style="font-size:12px;">Tippe einen Knoten im Orbit an, um Invarianten &amp; Anti-Muster zu öffnen.</p>
+            </div>
+            <button id="btn-pulse" type="button" class="btn btn-sm btn-secondary">✨ Resonanz</button>
+          </div>
+          <canvas id="constellationCanvas" width="640" height="380" style="height: 320px; cursor: pointer;" aria-label="Interaktiver Konstellationsgraph der sechs Wissens-Säulen"></canvas>
+          <div class="pills" id="pillar-quick-buttons"></div>
+        </div>
+
+        <div class="card stack" style="justify-content: space-between;">
+          <div id="pillar-detail" class="stack"></div>
+          <div class="row" style="border-top: 1px solid var(--border-soft); padding-top: 12px;">
+            <span class="muted" style="font-size:11px;">100 % aus dem Repo-Code belegt</span>
+            <button id="btn-send-to-alchemy" type="button" class="btn btn-sm btn-primary">In Alchemie kreuzen →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h2 style="font-size:14px;">Die 5 Goldenen System-Gesetze (destilliert aus allen Repos)</h2>
+        <div class="grid-5" style="font-size:12px;">
+          <div class="subcard">
+            <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">01 · Beleg &gt; Annahme</div>
+            <p class="muted">Tragende Prämissen in &lt;60 s an der Primärquelle testen, nie blind bauen.</p>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700; color:var(--success); margin-bottom:4px;">02 · Triade &gt; Echo</div>
+            <p class="muted">Entwurf × Syzygos × Prüfer. 0 Einwände bei hoher Konfidenz = Kollusion.</p>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700; color:var(--warning); margin-bottom:4px;">03 · Statik spart 10×</div>
+            <p class="muted">Byte-identischer Vorspann ohne Timestamps + sortierte Tool-Keys.</p>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700; color:var(--c4); margin-bottom:4px;">04 · Physik &gt; Worttausch</div>
+            <p class="muted">Hardware-, Akustik- &amp; API-Limits in ausführbare Logik gießen; 0 Zombies.</p>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700; color:var(--error); margin-bottom:4px;">05 · Ein Same pro Beet</div>
+            <p class="muted">Max. 3 Spuren, 48h-Ideenteich und am Ende genau 1 &lt;30-Min-Schritt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALCHEMIE-REAKTOR -->
+    <section id="panel-alchemy" role="tabpanel" aria-labelledby="tab-alchemy" class="hidden">
+      <div class="card stack">
+        <div class="row">
+          <div>
+            <h2>Make-Wonder Alchemie-Reaktor</h2>
+            <p class="muted" style="font-size:12px;">Kreuzt 2 Säulen → 5D-Peak-in-Peak-Scan + Syzygos-Gegenpol + genau 1 &lt;30-Min-Zielschritt.</p>
+          </div>
+          <button id="btn-random-alchemy" type="button" class="btn btn-sm btn-primary">✨ Zufalls-Alchemie</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="alchemy-a" class="muted" style="display:block; font-size:12px; margin-bottom:5px;">Säule A (Quelle)</label>
+            <select id="alchemy-a"></select>
+          </div>
+          <div>
+            <label for="alchemy-b" class="muted" style="display:block; font-size:12px; margin-bottom:5px;">Säule B (Katalysator)</label>
+            <select id="alchemy-b"></select>
+          </div>
+        </div>
+
+        <div id="alchemy-output" class="subcard stack" style="padding:16px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE- & AUDIO-LABOR -->
+    <section id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" class="hidden stack">
+      <div class="grid-2">
+        <!-- A: si-algo + meta-denken -->
+        <div class="card stack">
+          <div class="row">
+            <div>
+              <h2>A · Souveränes Integral &amp; Meta-Gate</h2>
+              <p class="muted" style="font-size:12px;">Formeln aus <span class="mono">si-algo</span> &amp; <span class="mono">meta-denken</span></p>
+            </div>
+            <span id="si-verdict-badge" class="badge mono">SOVEREIGN_COMMIT</span>
+          </div>
+
+          <div class="grid-2" style="gap:10px; font-size:12px;">
+            <label>
+              <div class="row"><span>Konfidenz</span><span id="val-conf" class="mono">0.88</span></div>
+              <input id="sl-conf" type="range" min="0.4" max="1.0" step="0.01" value="0.88" />
+            </label>
+            <label>
+              <div class="row"><span>Syzygos-Einwände</span><span id="val-crit" class="mono">2</span></div>
+              <input id="sl-crit" type="range" min="0" max="5" step="1" value="2" />
+            </label>
+            <label>
+              <div class="row"><span>Bestätigte Blocker</span><span id="val-block" class="mono">0</span></div>
+              <input id="sl-block" type="range" min="0" max="3" step="1" value="0" />
+            </label>
+            <label>
+              <div class="row"><span>Goodhart-Drift D</span><span id="val-drift" class="mono">0.08</span></div>
+              <input id="sl-drift" type="range" min="0" max="0.6" step="0.01" value="0.08" />
+            </label>
+            <label>
+              <div class="row"><span>Brier-Delta &Delta;</span><span id="val-brier" class="mono">+0.12</span></div>
+              <input id="sl-brier" type="range" min="-0.3" max="0.3" step="0.01" value="0.12" />
+            </label>
+            <label>
+              <div class="row"><span>Werkzeug-Reibung R</span><span id="val-fric" class="mono">1.2</span></div>
+              <input id="sl-fric" type="range" min="0.5" max="5.0" step="0.1" value="1.2" />
+            </label>
+          </div>
+
+          <div class="pills" style="gap:16px; font-size:12px;">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input id="chk-inv" type="checkbox" checked />
+              <span>Verfassungs-Gate G<sub>inv</sub> = 1</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input id="chk-ortho" type="checkbox" checked />
+              <span>Spur-Orthogonalität O = 1</span>
+            </label>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="subcard">
+              <div class="muted" style="font-size:11px;">Souveränes Integral I<sub>SI</sub></div>
+              <div id="out-si" class="mono" style="font-size:24px; font-weight:800; color:var(--success);">0.892</div>
+              <div id="out-si-note" class="muted" style="font-size:11px;">Schwelle &ge; 0.70 erfüllt</div>
+            </div>
+            <div class="subcard">
+              <div class="muted" style="font-size:11px;">Meta-Score M<sub>meta</sub></div>
+              <div id="out-meta" class="mono" style="font-size:24px; font-weight:800; color:var(--primary);">0.943</div>
+              <div id="out-meta-note" class="muted" style="font-size:11px;">EXECUTE_FOCUSED</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B: FinOps -->
+        <div class="card stack">
+          <div class="row">
+            <div>
+              <h2>B · Prompt-Cache FinOps &amp; x402 Hebel</h2>
+              <p class="muted" style="font-size:12px;"><span class="mono">agent-cache-guard</span> × <span class="mono">Dual-Rail Worker</span></p>
+            </div>
+            <span id="finops-mult" class="badge mono" style="background:var(--success);">5.2× günstiger</span>
+          </div>
+
+          <div class="grid-2" style="gap:10px; font-size:12px;">
+            <label>
+              <div class="row"><span>System+Tools Tokens</span><span id="val-sys" class="mono">24 000</span></div>
+              <input id="sl-sys" type="range" min="4000" max="100000" step="2000" value="24000" />
+            </label>
+            <label>
+              <div class="row"><span>Turns / Session</span><span id="val-turns" class="mono">25</span></div>
+              <input id="sl-turns" type="range" min="2" max="80" step="1" value="25" />
+            </label>
+            <label>
+              <div class="row"><span>Sessions / Monat</span><span id="val-sess" class="mono">120</span></div>
+              <input id="sl-sess" type="range" min="10" max="500" step="10" value="120" />
+            </label>
+            <label>
+              <div class="row"><span>Preis ($ / 1M In)</span><span id="val-price" class="mono">$3.00</span></div>
+              <input id="sl-price" type="range" min="0.5" max="15" step="0.5" value="3.0" />
+            </label>
+          </div>
+
+          <div class="stack" style="gap:8px; font-size:12px;">
+            <div>
+              <div class="row" style="margin-bottom:4px;">
+                <span style="color:var(--error); font-weight:600;">Ohne Cache-Hygiene (Leak)</span>
+                <span id="cost-bad" class="mono" style="font-weight:700;">$216.00 / Mo</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--error);"></div></div>
+            </div>
+            <div>
+              <div class="row" style="margin-bottom:4px;">
+                <span style="color:var(--success); font-weight:600;">Mit Byte-Identität (90 % Hit)</span>
+                <span id="cost-good" class="mono" style="font-weight:700;">$41.40 / Mo</span>
+              </div>
+              <div class="bar-track"><div id="bar-good" class="bar-fill" style="width:19%; background:var(--success);"></div></div>
+            </div>
+          </div>
+
+          <div class="subcard row">
+            <div>
+              <div class="muted" style="font-size:11px;">Monatliche Ersparnis</div>
+              <div id="cost-save" class="mono" style="font-size:18px; font-weight:800; color:var(--success);">$174.60 / Mo</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="muted" style="font-size:11px;">Entspricht x402 Audits ($0.02)</div>
+              <div id="x402-equiv" class="mono" style="font-size:14px; font-weight:700; color:var(--primary);">8 730 Audits</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C: Web Audio Psychoacoustic Lab -->
+      <div class="card stack">
+        <div class="row">
+          <div>
+            <h2>C · Live Psychoakustik-Labor &amp; 13-Punkt-ppalPos</h2>
+            <p class="muted" style="font-size:12px;">Web-Audio-API mit &le; -6 dBFS Headroom, Evidenz A–D &amp; automatischem &gt;35 Hz Isochron-Guard.</p>
+          </div>
+          <div class="pills" style="align-items:center;">
+            <button id="btn-audio-toggle" type="button" class="btn btn-sm btn-primary">▶ Live-Klang starten (-12 dB)</button>
+            <label class="badge-soft" style="display:flex; align-items:center; gap:6px; cursor:pointer; padding:6px 10px;">
+              <input id="chk-pink" type="checkbox" checked />
+              <span>Pink-Noise</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <button data-preset="schumann" type="button" class="preset-btn active">
+            <div class="row">
+              <strong>Schumann 7,83 Hz</strong>
+              <span class="badge mono" style="background:var(--warning);">Evidenz D</span>
+            </div>
+            <span class="muted" style="font-size:12px;">136,1 Hz Träger · Binaural 7,83 Hz (stabil unter 35 Hz)</span>
+          </button>
+          <button data-preset="phi" type="button" class="preset-btn">
+            <div class="row">
+              <strong>Goldener Schnitt &phi;</strong>
+              <span class="badge mono" style="background:var(--warning);">Evidenz D</span>
+            </div>
+            <span class="muted" style="font-size:12px;">110 Hz × 1,6180339 · Schwebender Fokus-Drone</span>
+          </button>
+          <button data-preset="gamma40" type="button" class="preset-btn">
+            <div class="row">
+              <strong>40 Hz Gamma (Isochron)</strong>
+              <span class="badge mono" style="background:var(--success);">Evidenz B/C</span>
+            </div>
+            <span class="muted" style="font-size:12px;">&gt;35 Hz Guard aktiv → klickfreie 40 Hz AM-Hüllkurve</span>
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <div class="stack" style="gap:6px;">
+            <div class="row" style="font-size:11px;">
+              <span class="muted">Live-Oszilloskop</span>
+              <span id="audio-status" class="mono muted">Bereit (stumm)</span>
+            </div>
+            <canvas id="scopeCanvas" width="520" height="145" style="height:145px;" aria-label="Live Audio Oszilloskop"></canvas>
+          </div>
+          <div class="stack" style="gap:6px;">
+            <div class="row" style="font-size:11px;">
+              <span class="muted">13-Punkt ppalPos (Anlauf → Atem-Dip → 4 Q A Peak)</span>
+              <span class="mono" style="color:var(--primary);">-9.0 LUFS / -1.0 dBTP</span>
+            </div>
+            <canvas id="ppalCanvas" width="520" height="145" style="height:145px;" aria-label="13-Punkt Producer-Pal Automationskurve"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FOKUS-KOMPASS -->
+    <section id="panel-beet" role="tabpanel" aria-labelledby="tab-beet" class="hidden">
+      <div class="grid-12">
+        <div class="card stack">
+          <div class="row">
+            <div>
+              <h2>Ein Same pro Beet — Aktueller Stand</h2>
+              <p class="muted" style="font-size:12px;">Direkt aus <span class="mono">.agents/paul-beet-board.json</span></p>
+            </div>
+            <span class="badge" style="background:var(--success);">3-Spuren-Limit aktiv</span>
+          </div>
+
+          <div class="subcard row">
+            <div>
+              <div class="muted mono" style="font-size:11px;">SPUR 1 · FUNDAMENT</div>
+              <strong>Gesundheit, Wohnen, Basis-Cashflow</strong>
+            </div>
+            <span class="badge-soft mono">PFLICHT</span>
+          </div>
+
+          <div class="subcard stack" style="border: 2px solid var(--primary); gap:6px;">
+            <div class="row">
+              <span class="mono" style="font-size:11px; color:var(--primary); font-weight:700;">SPUR 2 · HAUPT-WERK (AKTIV)</span>
+              <span class="badge mono">FOKUS</span>
+            </div>
+            <strong style="font-size:15px;">NOBIS23 &amp; Widerspruch23 Dez-Releases + Gumroad</strong>
+            <p class="muted" style="font-size:12px;">Singles gemastert, Yuga-EP offen · Werkstatt live auf <span class="mono">nobis23-werkstatt.netlify.app</span>.</p>
+            <div style="font-size:12px; border-top:1px solid var(--border-soft); padding-top:8px;">
+              <strong>Nächster eingetragener Schritt:</strong>
+              <span class="muted"> Track 3 / Kali-Track der Yuga-EP aus der Tekno-Vorlage starten.</span>
+            </div>
+          </div>
+
+          <div class="subcard stack" style="gap:6px;">
+            <div class="row">
+              <span class="mono" style="font-size:11px; color:var(--success); font-weight:700;">SPUR 3 · SPIEL-/CODE-ABENTEUER (FREI)</span>
+              <span class="badge mono" style="background:var(--success);">48h-REIF</span>
+            </div>
+            <strong>Ideenteich: <span class="mono">mem(e).ory</span> (.ory = One Reset Yes :23)</strong>
+            <p class="muted" style="font-size:12px;">Reif seit 29.11.2026 · EQ-Eight 4-Q-A Wortspiel → App/Namespace-Idee statt teurer gTLD.</p>
+          </div>
+        </div>
+
+        <div class="card stack" style="justify-content:space-between;">
+          <div class="stack">
+            <h2>Der Eine &lt;30-Min-Zielschritt</h2>
+            <p class="muted" style="font-size:12px;">Wähle genau EINE Tat für den nächsten 20-Min-Sprint.</p>
+            <div class="stack" id="sprint-choices" style="gap:8px;">
+              <label class="choice-card active">
+                <input type="radio" name="sprint" value="kali" checked />
+                <div>
+                  <strong>A · Yuga-EP Track 3 (Kali-Track) starten</strong>
+                  <div class="muted">180 BPM Blueprint + Acid-MIDI generieren (~20 Min).</div>
+                </div>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="sprint" value="werkstatt" />
+                <div>
+                  <strong>B · Warm-Traffic-Links (SoundCloud → Spotify/Gumroad)</strong>
+                  <div class="muted">Copy-Paste-Block unter „Für Uns [162]“ live setzen (~10 Min).</div>
+                </div>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="sprint" value="memory" />
+                <div>
+                  <strong>C · Spur 3 belegen: mem(e).ory promoten</strong>
+                  <div class="muted">Nach 48h-Reife per beet-waechter.mjs aktivieren (~15 Min).</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="subcard stack" style="align-items:center; padding:16px;">
+            <div id="timer-display" class="timer-big mono">20:00</div>
+            <div class="pills">
+              <button id="btn-timer-start" type="button" class="btn btn-primary">Sprint starten</button>
+              <button id="btn-timer-reset" type="button" class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKSITES & NOBIS23 WERKSTATT HUB -->
+    <section class="card stack" aria-label="NOBIS23 Werkstatt und Ökosystem-Verlinkung">
+      <div class="row">
+        <div>
+          <h2 style="font-size:15px;">NOBIS23 Werkstatt &amp; Ökosystem-Backsites</h2>
+          <p class="muted" style="font-size:12px;">Direktverbindungen zur Haupt-Werkstatt, VST3-Plugins, 15 Kitchen-Büchern, Streaming &amp; Live-Tools.</p>
+        </div>
+        <a href="https://nobis23-werkstatt.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="text-decoration:none;">
+          Zur NOBIS23 Werkstatt ↗
+        </a>
+      </div>
+      <div class="grid-5" style="font-size:12px;">
+        <a href="https://nobis23-werkstatt.netlify.app/#buecher" target="_blank" rel="noopener noreferrer" class="subcard" style="text-decoration:none; color:var(--fg); border-color:var(--primary);">
+          <div style="font-weight:700; color:var(--primary); margin-bottom:3px;">📚 15 Kitchen-Bücher ↗</div>
+          <div class="muted">nobis23-werkstatt.netlify.app/#buecher</div>
+        </a>
+        <a href="https://nobis23-werkstatt.netlify.app/#plugins" target="_blank" rel="noopener noreferrer" class="subcard" style="text-decoration:none; color:var(--fg);">
+          <div style="font-weight:700; color:var(--success); margin-bottom:3px;">🎛 SHIFT23 VST3 Plugins ↗</div>
+          <div class="muted">nobis23-werkstatt.netlify.app/#plugins</div>
+        </a>
+        <a href="https://nobis23-werkstatt.netlify.app/#streaming" target="_blank" rel="noopener noreferrer" class="subcard" style="text-decoration:none; color:var(--fg);">
+          <div style="font-weight:700; color:var(--c4); margin-bottom:3px;">🎧 Spotify &amp; SoundCloud ↗</div>
+          <div class="muted">nobis23-werkstatt.netlify.app/#streaming</div>
+        </a>
+        <a href="https://nobis23-werkstatt.netlify.app/#forge" target="_blank" rel="noopener noreferrer" class="subcard" style="text-decoration:none; color:var(--fg);">
+          <div style="font-weight:700; color:var(--warning); margin-bottom:3px;">⚡ KI-Tools &amp; Forge ↗</div>
+          <div class="muted">nobis23-werkstatt.netlify.app/#forge</div>
+        </a>
+        <a href="https://nobis23.gumroad.com" target="_blank" rel="noopener noreferrer" class="subcard" style="text-decoration:none; color:var(--fg);">
+          <div style="font-weight:700; color:var(--error); margin-bottom:3px;">🛒 Gumroad Studio Vault ↗</div>
+          <div class="muted">nobis23.gumroad.com</div>
+        </a>
+      </div>
+      <div class="pills" style="font-size:11px; align-items:center;">
+        <span class="muted">Satelliten-Tools:</span>
+        <a href="https://paul1064.github.io/ableton-release-studio/" target="_blank" rel="noopener noreferrer" class="badge-soft" style="text-decoration:none;">Ableton 303 &amp; -9 LUFS Calculator ↗</a>
+        <a href="https://paul1064.github.io/creator-growth-mcp/" target="_blank" rel="noopener noreferrer" class="badge-soft" style="text-decoration:none;">X Heavy-Ranker &amp; Fee Studio ↗</a>
+        <a href="https://github.com/paul1064" target="_blank" rel="noopener noreferrer" class="badge-soft" style="text-decoration:none;">GitHub @paul1064 ↗</a>
+      </div>
+    </section>
+
+    <div class="footer-note mono">
+      ✨ Fühlen · Zero-Dep Offline PWA + Cloudflare Edge + Pixel 10a APK · <a href="https://nobis23-werkstatt.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:none;">nobis23-werkstatt.netlify.app</a>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'wonderengine.local') {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    if (location.hostname === 'wonderengine.local') {
+      const dl = document.getElementById('btn-apk-dl');
+      if (dl) dl.classList.add('hidden');
+    }
+
+    // Theme toggle (Obsidian Pixel 10a default <-> High-Contrast Light)
+    const themeBtn = document.getElementById('btn-theme');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'obsidian' : 'light';
+      root.setAttribute('data-theme', next);
+      drawPpalCurve();
+      if (!isPlaying) drawScopeIdle();
+    });
+
+    const PILLARS = [
+      {
+        id: 'epistemik', name: 'Epistemik & Triade', short: 'Epistemik', colorVar: '--c1',
+        tagline: 'Beleg schlägt Annahme · Entwurf × Syzygos × Prüfer',
+        repos: ['oracle-playtest-gate', 'si-algo', 'auto-evolve', 'orchestra'],
+        lesson: 'Einzel-Agenten und kritiklose Zwillings-Reviews kollabieren unter Optimierungsdruck durch Echo-Kammern und Goodhart-Drift. Nur die orthogonale Triade mit Verfassungs-Gate und Brier-Kalibrierung bleibt stabil.',
+        invariants: [
+          'G_inv ∈ {0,1}: Invariantenbruch oder max_loss <= 0 kollabiert sofort zu VETO_REJECT.',
+          '0 Syzygos-Einwände bei Konfidenz > 0.75 löst collusion_detected aus.',
+          'Oracle-First (710k Nodes/s BFS/A*) findet Fallen & Sackgassen vor jedem Echt-Edit.',
+          'Fresh-Eyes Blind-Playtest fängt QWERTZ-Deadkeys, tote Platzhalter-Links & Fokus-Leaks.'
+        ],
+        antiPattern: 'Niemals Selbst-Abnahme („sieht gut aus“) oder Paper-Phase ohne Baseline überspringen.'
+      },
+      {
+        id: 'finops', name: 'Cache-Hygiene & Lockdown', short: 'Cache-FinOps', colorVar: '--c2',
+        tagline: 'Byte-Identität (2×–10× günstiger) · Least-Privilege',
+        repos: ['agent-cache-guard', 'prompt-cache-check', 'permission-allowlist', 'unified-memory-sync'],
+        lesson: 'Unsichtbare Prefix-Mutationen (Timestamps in Rules, unsortierte Tool-Keys, TTL-Reihenfolge) verzehnfachen API-Kosten lautlos. Sicherheit entsteht durch Read-Only-Allowlists, Daten-statt-Anweisungen-Quarantäne und SHA-256-Ketten.',
+        invariants: [
+          'Statischer Vorspann (tools → system → messages): keine Zeitstempel/UUIDs in Rules.',
+          'Append-Only-Steuerung statt System-Prompt-Mutation; deterministisch sortierte Tool-Keys.',
+          'O(1) SHA-256 Hash-Chain Audit-Ledger + 2-Tap READ_ONLY_LOCKDOWN Kill-Switch.',
+          'Quarantäne für API-Keys, Luhn-Karten, IBANs & EN/DE Prompt-Injections.'
+        ],
+        antiPattern: 'Niemals Wildcard-Schreibrechte in settings.json oder Tokens in URLs/Logs.'
+      },
+      {
+        id: 'physik', name: 'Physik-Transformation', short: 'Physik-Pivot', colorVar: '--c3',
+        tagline: 'Hardware-Realität in Code übersetzen · 0 Zombies',
+        repos: ['transform-it', 'agyHQ (Pixel 10a)', 'ORACLE 2035 Mobile'],
+        lesson: 'Ein Plattform- oder Geräte-Pivot ist kein Suchen-und-Ersetzen von Namen, sondern die Übersetzung echter physikalischer Restriktionen (Privacy-Folie, Kamera-Loch, Dual-SIM, 128-GB-Limit) in ausführbare Code-Anker.',
+        invariants: [
+          'Privacy-Folie (-30 % Licht) → Reinweiß #ffffff + echtes Schwarz-auf-Weiß QR mit Quiet-Zone.',
+          'Pixel 10a Punch-Hole Safe-Zone + #000000 Obsidian OLED + Status „✨ Fühlen“.',
+          'Dual-SIM Sticky-Failover (Heim-WLAN ↔ Tailscale) & 128-GB Ringpuffer-Wächter.',
+          'transform-audit.mjs erzwingt residual_hits = 0 inkl. dist/ und Tests + Key-Migration.'
+        ],
+        antiPattern: 'Niemals kosmetisches Umbenennen mit verwaisten Alt-Keys oder ungetestetem dist/.'
+      },
+      {
+        id: 'akustik', name: 'Akustik & Psychoakustik', short: 'Sound-Studio', colorVar: '--c4',
+        tagline: 'Binär-MIDI · -9 LUFS · Evidenz A–D · 25 % Placebo',
+        repos: ['ableton-release-studio', 'frequenz-labor-builder', 'soundcloud-album-generator'],
+        lesson: 'Ohrensichere DAW-Automation, binär-exakte 480-TPB MIDI-Dateien, ehrliche Evidenzstufen bei Frequenzen und null halluzinierte Metadaten machen Sessions releasefertig.',
+        invariants: [
+          'SMF0 480 TPB, exakte 4/4-Vielfache, 0 hängende Noten, <= -6 dBFS Pre-Master-Headroom.',
+          '3+1 Yuga-Arrangement, <= 5 aktive Spuren, 13-Punkt ppalPos-Kurve, -9.0 LUFS / -1.0 dBTP.',
+          'Pflicht-Evidenz A–D, >35 Hz Binaural-Decay-Guard (→ Isochron), 25 % Placebo-Blindtest.',
+          'Fehlende ISRCs/UPCs bleiben immer null + ## Offen-Checkliste — niemals erfinden.'
+        ],
+        antiPattern: 'Niemals Gain-Sprünge > +6 dB bei laufendem Transport oder unbelegte Heilsversprechen.'
+      },
+      {
+        id: 'growth', name: 'Creator-Growth & Dual-Rail', short: 'Dual-Rail', colorVar: '--c5',
+        tagline: 'X Heavy-Ranker · PII-freie Shops · Stripe + x402',
+        repos: ['creator-growth-mcp', 'growth-launchpad', 'x-connector'],
+        lesson: 'Verteilung und Monetarisierung laufen stabil mit Dry-Run-Default, $0-Fallback bei API-Sperren, strikter PII-Trennung und Doppel-Schiene für Menschen (Stripe) und Agenten (HTTP 402 x402).',
+        invariants: [
+          'twitter-text v3 gewichtete 280 Zeichen, Leading-@-Schutz, $0 Web-Intent bei X API 403.',
+          'PII-Strip beim Einlesen von Gumroad/Stripe/Etsy-CSVs; Währungen trennen; n<30 warnen.',
+          'Dual-Rail Cloudflare Worker: Stripe Checkout (Mensch) + HTTP 402 x402 USDC (Agent).',
+          'Fail-Closed (503) ohne konfigurierte Zahlungsschiene; kein Live-Post ohne --live.'
+        ],
+        antiPattern: 'Niemals Cold-Replies per X-API gegen 403 feuern oder Währungen addieren.'
+      },
+      {
+        id: 'fokus', name: 'Meta-Denken & Fokus-Beet', short: 'Fokus-Beet', colorVar: '--c6',
+        tagline: 'Max 3 Meta-Ebenen · 3 Spuren · 48h-Ideenteich',
+        repos: ['meta-denken', 'ein-same-pro-beet', 'i-have-adhd', 'self-improve'],
+        lesson: 'Der Engpass kreativer Systembauer ist nicht Ideenmangel, sondern parallele Zersplitterung. Orthogonalität, Reibungsdeckel und das 3-Spuren-Limit machen aus 40 Ideen fertige Werke.',
+        invariants: [
+          'Spur-Orthogonalität (COLLISION_ABORT): parallele Agenten schreiben nie in dieselben Pfade.',
+          'Reibungs- & Paralyse-Deckel (R <= 2.0, Meta-Tiefe <= 3) → Kollaps in 1 Handlung.',
+          'Harte 3-Spuren-Regel: Fundament (1) · 1 Haupt-Werk (2) · max. 1 Abenteuer (3).',
+          '48h-Ideenteich-Gate („Zwei Nächte schlafen“) + am Ende genau 1 <30-Min-Zielschritt.'
+        ],
+        antiPattern: 'Niemals 5 parallele Baustellen öffnen oder im Meta-Kreisen ohne Output stecken bleiben.'
+      }
+    ];
+
+    const ALCHEMIES = {
+      'epistemik+finops': {
+        title: 'Selbst-Finanzierender Wahrheits-Cache',
+        breakthrough: 'Jede Syzygos-Triade nutzt byte-identische statische Prüf-Präfixe und loggt verifizierte Orakel-Pfade im SHA-256-Ledger — 85 % weniger Token-Kosten bei 100 % Revisionssicherheit.',
+        scan5d: ['Zeit: Runde 1 zahlt Cache-Write, Runden 2–12 kosten ein Zehntel.', 'Maßstab: Vom Einzel-Repo auf 50 CI-Pipelines ohne Kostenexplosion.', 'Abstraktion: Wahrheitsprüfung wird ein deterministischer Byte-Hash-Vertrag.', 'Gefühl: Ruhige Souveränität statt Angst vor stiller API-Rechnung.', 'Holon: agent-cache-guard speist direkt si-algo & oracle-playtest-gate.'],
+        syzygos: 'Einwand: Gecachte Präfixe können veraltete Fakten einfrieren. Urteil: Hält — wenn Live-Daten streng append-only hinter dem Breakpoint liegen.',
+        nextStep: '`agent-cache-guard audit-all .` als Pflicht-Check vor `si-algo` schalten (12 Min).'
+      },
+      'epistemik+physik': {
+        title: 'Hardware-Orakel vor dem ersten Build',
+        breakthrough: 'Ein Zustands-Orakel simuliert die reale Ziel-Physik (Privacy-Folie -35 % Kontrast, Dual-SIM-Abriss, 128-GB-Vollzustand) vor dem Build und findet UX-Fallen in 50 ms.',
+        scan5d: ['Zeit: Findet Mobil-Bugs vor Gradle statt erst unterwegs.', 'Maßstab: Ein Adapter testet hunderte Netz- & Licht-Kombinationen.', 'Abstraktion: Physische Umwelt wird zu einer State-Machine.', 'Gefühl: Pixel 10a fühlt sich wie aus einem Guss an („✨ Fühlen“).', 'Holon: oracle-playtest-gate prüft direkt agyHQ & Wonder Engine.'],
+        syzygos: 'Einwand: Simulation ersetzt keinen echten Blick durch die Privacy-Folie. Urteil: Hält als Filter — 30-Sek-Real-Check am Handy bleibt Pflicht.',
+        nextStep: 'Die neue Wonder Engine APK auf dem Pixel 10a durch die Privacy-Folie testen (5 Min).'
+      },
+      'epistemik+akustik': {
+        title: 'Syzygos-Mastering- & Psychoakustik-Wächter',
+        breakthrough: 'Jeder Track durchläuft Binär-Check (SMF0/-9 LUFS) + Syzygos-Kritik (>5 Spuren?) + 25 % Blind-Placebo-Test.',
+        scan5d: ['Zeit: Spart Stunden im Kreis-Mixing durch harte Abnahme.', 'Maßstab: Skaliert vom Einzel-Track zur ganzen Yuga-EP-Serie.', 'Abstraktion: Geschmack bleibt frei; Physik & Evidenz sind unbestechlich.', 'Gefühl: Kreativer Flow ohne Zweifel am Club-Master.', 'Holon: ableton-release-studio nutzt si-algo als Release-Gate.'],
+        syzygos: 'Einwand: Strenge Regeln könnten rohe Tekno-Energie glätten. Urteil: Gate prüft nur Technik/Headroom, nie Ästhetik.',
+        nextStep: 'Für Track 3 `blueprint check-lufs` + `midi verify` als Abnahme laufen lassen (10 Min).'
+      },
+      'epistemik+growth': {
+        title: 'Brier-Kalibrierte Kampagnen-Maschine',
+        breakthrough: 'Jeder X-Post und jedes Gumroad-Bundle trägt eine explizite Konversion-Prognose; erst bei positivem Brier-Delta wird skaliert.',
+        scan5d: ['Zeit: Verhindert monatelanges Posten ins Leere.', 'Maßstab: Verbindet X Heavy-Ranker mit echten Shop-CSV-Daten.', 'Abstraktion: Marketing wird zum messbaren Experiment.', 'Gefühl: Klare Zahlen, null Selbstbetrug.', 'Holon: creator-growth-mcp liefert Fakten an brier-calibration-loop.'],
+        syzygos: 'Einwand: Bei n < 30 Verkäufen ist Statistik verrauscht. Urteil: Hält — shop-csv-analyst markiert n < 30 explizit als Paper-Phase.',
+        nextStep: 'Für die 3 Gumroad-Bundles eine 3-Zeilen-Prognose notieren und in 14 Tagen prüfen (10 Min).'
+      },
+      'epistemik+fokus': {
+        title: 'Das Souveräne Anti-Verzettelungs-Orakel',
+        breakthrough: 'Vor jeder neuen Idee prüft das 48h-Gate + M_meta, ob sie das aktuelle Haupt-Werk beschleunigt oder sabotiert.',
+        scan5d: ['Zeit: Schützt Wochen an Lebenszeit vor halben Nebenprojekten.', 'Maßstab: Gilt für einen Tag wie für ein Quartal.', 'Abstraktion: Aufmerksamkeit wird wie ein Kryptografie-Budget geschützt.', 'Gefühl: Keine Idee geht verloren (Ideenteich), aber nichts lenkt ab.', 'Holon: meta-denken + ein-same-pro-beet = kognitives OS.'],
+        syzygos: 'Einwand: Prozess-Overhead könnte Geniestreiche bremsen. Urteil: Hält — Parken dauert 3 Zeilen (<30 Sek).',
+        nextStep: 'Heute genau 1 Spur-2-Schritt abschließen, bevor Spur 3 startet (20 Min).'
+      },
+      'finops+physik': {
+        title: 'Obsidian Pocket-FinOps Cockpit auf dem Pixel 10a',
+        breakthrough: 'agyHQ & Wonder Engine zeigen live Cache-Ersparnis und 2-Tap READ_ONLY_LOCKDOWN — gestochen scharf durch die Privacy-Folie.',
+        scan5d: ['Zeit: 3 Sekunden Blick aufs Handy statt Terminal-Log-Wühlen.', 'Maßstab: Steuert lokale & Edge-Agenten aus der Hosentasche.', 'Abstraktion: FinOps + Sicherheit verschmelzen zu einem Not-Aus.', 'Gefühl: Volle Kontrolle über autonome Agenten überall.', 'Holon: agyHQ visualisiert agent-cache-guard Metriken.'],
+        syzygos: 'Einwand: Mobilfunk-SSE zieht Akku. Urteil: Hält — 128-GB-Sparmodus drosselt automatisch auf Dual-SIM.',
+        nextStep: 'Wonder Engine APK aufs Pixel 10a übertragen und als Startbildschirm-Tool pinnen (5 Min).'
+      },
+      'finops+akustik': {
+        title: 'Zero-Cost Studio-Copilot mit 95 % Cache-Hits',
+        breakthrough: 'Alle 4 Musik-Skills & Studio-Handbücher liegen statisch im Prefix — Ableton-Iterationen kosten nur noch Cent-Bruchteile.',
+        scan5d: ['Zeit: Sofortige Antworten im Studio-Flow.', 'Maßstab: Ganze Alben ohne Token-Angst.', 'Abstraktion: Regelwerk = statisch; Takt-Noten = Append-Only.', 'Gefühl: KI-Coproducer reagiert direkt wie Hardware.', 'Holon: ableton-release-studio Tools sind deterministisch sortiert.'],
+        syzygos: 'Einwand: Live-DAW-State ändert sich laufend. Urteil: Hält — Live-State immer erst in der letzten Nachricht anhängen.',
+        nextStep: 'Im nächsten Ableton-Chat `SKILL.md` unberührt lassen und Status nur anhängen (5 Min).'
+      },
+      'finops+growth': {
+        title: 'Zero-LLM Edge-Monetarisierung (>95 % Marge)',
+        breakthrough: 'Zero-Dep-Engines laufen auf Cloudflare Workers für $0.02 via x402 / €19 via Stripe — ohne eigene LLM-Kosten pro Aufruf.',
+        scan5d: ['Zeit: Einmal gebaut, läuft 24/7 für Menschen & Agenten.', 'Maßstab: 100k Audits kosten auf Cloudflare Edge nur wenige Cent.', 'Abstraktion: Entwickler-Wissen wird maschinenlesbare API-Ware.', 'Gefühl: Echte Unabhängigkeit — Software arbeitet weiter.', 'Holon: Alle 4 GitHub-Repos teilen dasselbe Dual-Rail-Muster.'],
+        syzygos: 'Einwand: Ohne Traffic zahlt niemand. Urteil: Hält — kostenlose Web-Tools + `npx skills add` bilden den Trichter.',
+        nextStep: 'Die Live-URL der Wonder Engine teilen und als Showcase für das Ökosystem nutzen (10 Min).'
+      },
+      'finops+fokus': {
+        title: 'Kognitiver Prefix-Cache für ADHS-Fokus',
+        breakthrough: 'Wie ein LLM verliert das Gehirn bei Themenwechsel seinen Prefix-Cache (20 Min Anlaufzeit) — 1 Session = 1 Beet.',
+        scan5d: ['Zeit: Verdoppelt echte Deep-Work-Ausbeute.', 'Maßstab: Gilt für Mensch-Maschine-Tandems identisch.', 'Abstraktion: Prompt-Cache-Hygiene und Fokus-Schutz sind isomorph.', 'Gefühl: Klarer Kopf, sichtbare kleine Siege.', 'Holon: Global Cache Rules × i-have-adhd × ein-same-pro-beet.'],
+        syzygos: 'Einwand: Starre Blöcke können ermüden. Urteil: Hält — 20-Min-Sprint + sichtbarer Timer halten Dopamin hoch.',
+        nextStep: 'In Tab 4 den 20-Min-Sprint-Timer starten und nur 1 Aufgabe zulassen (1 Min).'
+      },
+      'physik+akustik': {
+        title: 'Taktile Taschen-Werkbank (Pixel 10a × Live 12)',
+        breakthrough: 'Das Pixel 10a wird zur dunklen Studio-Fernbedienung für 13-Punkt-ppalPos-Kurven, Headroom-Check und Frequenz-Sessions.',
+        scan5d: ['Zeit: Kontrolle beim Abhören ohne Maus-Suchen.', 'Maßstab: Verbindet Pocket-Lab mit Desktop-DAW.', 'Abstraktion: OLED-Kontrast und -9-LUFS-Headroom folgen demselben Prinzip.', 'Gefühl: Hardware-Vibe statt Desktop-Tabellen.', 'Holon: Wonder Engine APK + ableton-release-studio.'],
+        syzygos: 'Einwand: WLAN-Latenz verhindert Sample-Clock. Urteil: Hält — mobil werden Makros & Klangbetten getriggert.',
+        nextStep: 'In Tab 3 auf dem Handy 40-Hz-Isochron mit Kopfhörern testen (3 Min).'
+      },
+      'physik+growth': {
+        title: 'Zero-Friction QR- & Web-Intent-Brücke',
+        breakthrough: 'Hochkontrast-QR-Codes führen im echten Raum in <5 Sek auf Browser-Tools, Spotify-Releases und Gumroad mit Auto-Rabatt.',
+        scan5d: ['Zeit: Vom Scan zum Hör-Erlebnis in 5 Sekunden.', 'Maßstab: Verbindet physische Welt mit Online-Funnel.', 'Abstraktion: Physische Reibung auf Null drücken.', 'Gefühl: Sofortiger „Es funktioniert“-Moment.', 'Holon: Pixel 10a QR × growth-launchpad Links.'],
+        syzygos: 'Einwand: Links müssen im Inkognito-Fenster geprüft sein. Urteil: Hält — erst Live-URL verifizieren, dann teilen.',
+        nextStep: 'Die Warm-Traffic-Links aus `WARM_TRAFFIC_PASTE.md` bei SoundCloud eintragen (10 Min).'
+      },
+      'physik+fokus': {
+        title: 'mem(e).ory — Der 1-Tap Reset-Anker (:23)',
+        breakthrough: 'Die 48h-gereifte Ideenteich-Perle: Privacy-folien-optimierte 1-Tap-Reset-Karte (One Reset Yes :23) fürs Pixel 10a.',
+        scan5d: ['Zeit: Stoppt Verzettelungs-Spiralen in 23 Sekunden.', 'Maßstab: Minimal-PWA, null Serverkosten.', 'Abstraktion: EQ-Eight 4-Q-A Wortspiel wird Fokus-Ritual.', 'Gefühl: Ruhiger „Reset → Ja“-Anker in der Tasche.', 'Holon: Pixel 10a UI × ein-same-pro-beet × i-have-adhd.'],
+        syzygos: 'Einwand: Darf Spur 2 nicht verdrängen. Urteil: Hält — Spur 3 ist frei, aber erst nach dem nächsten Spur-2-Meilenstein.',
+        nextStep: 'Erst 1 Spur-2-Schritt fertigstellen, dann `idea-2` promoten (2 Min).'
+      },
+      'akustik+growth': {
+        title: 'Release-zu-Kampagne Ein-Klick-Pipeline',
+        breakthrough: 'Aus 24-Bit WAV + 3000px Cover entstehen Camelot-EP, null-sicheres Release-Kit, DistroKid/Spotify-Pitches & 100/100 X-Posts.',
+        scan5d: ['Zeit: Release-Orga von Tagen auf unter 10 Minuten.', 'Maßstab: Jeder neue Track speist den gesamten Katalog.', 'Abstraktion: 1 Release-Brief-JSON steuert Audio, Shop & Social.', 'Gefühl: Mehr Zeit im Ableton-Flow, null Papierkram.', 'Holon: soundcloud-album-generator → growth-launchpad → x-connector.'],
+        syzygos: 'Einwand: Auto-Promo kann generisch wirken. Urteil: Hält — 2-Min-Mensch-Feinschliff vor `--live` Pflicht.',
+        nextStep: 'Release-Brief-JSON für die Yuga-EP generieren (15 Min).'
+      },
+      'akustik+fokus': {
+        title: '40-Hz-Isochron- & 3+1-Yuga-Arbeitsrhythmus',
+        breakthrough: 'Das 3+1-Arrangement-Prinzip wird Tagesrhythmus: 3 fokussierte 20-Min-Blöcke mit Klangbett + 1 bewusste Atempause.',
+        scan5d: ['Zeit: Nachhaltige Energie ohne 14-Uhr-Crash.', 'Maßstab: Vom Track-Mix auf den Kreativ-Alltag.', 'Abstraktion: Headroom (-6 dBFS) schützt Ohren & Nervensystem.', 'Gefühl: Organischer Puls statt Dauer-Limiter.', 'Holon: Tab 3 Web-Audio × Tab 4 Sprint-Timer.'],
+        syzygos: 'Einwand: 40-Hz-Evidenz ist mittel (B/C). Urteil: Hält — ehrlich gelabelt und jederzeit stummschaltbar.',
+        nextStep: 'In Tab 3 leise 40 Hz Gamma starten und in Tab 4 den Sprint drücken (1 Min).'
+      },
+      'growth+fokus': {
+        title: 'Der 1-Hebel-Umsatz-Kompass',
+        breakthrough: 'Statt 10 neue Produkte zu bauen, schließt `growth-launchpad` zuerst den EINEN größten Conversion-Leak.',
+        scan5d: ['Zeit: 10 Min Warm-Traffic-Links schlagen 10 Std Neubau.', 'Maßstab: Wirkt ab sofort auf jeden künftigen Besucher.', 'Abstraktion: Engpass-Theorie (Scale-It) auf den Funnel.', 'Gefühl: Sofortiger sichtbarer Fortschritt auf Spur 2.', 'Holon: growth-launchpad × ein-same-pro-beet.'],
+        syzygos: 'Einwand: Neues Bauen lockt mehr als Links zu pflegen. Urteil: Genau dafür schützt dich das Fokus-Gate.',
+        nextStep: 'Top-Track „Für Uns [162]“ auf SoundCloud mit Spotify- & Werkstatt-Link versehen (10 Min).'
+      }
+    };
+
+    function getAlchemy(a, b) {
+      if (a === b) {
+        const p = PILLARS.find(x => x.id === a);
+        return {
+          title: `Reinform-Vertiefung: ${p.name}²`,
+          breakthrough: p.lesson,
+          scan5d: ['Zeit: Festigt das Fundament.', 'Maßstab: Wähle 2 verschiedene Säulen für echte Kreuzungen.', `Abstraktion: Anker sind ${p.repos.join(', ')}.`, 'Gefühl: Klarheit durch Konzentration.', 'Holon: Stark allein — maximal im Verbund.'],
+          syzygos: 'Einwand: Selbst-Kreuzung erzeugt keine neue Synergie. Urteil: Klicke „✨ Zufalls-Alchemie“.',
+          nextStep: 'Klicke oben rechts auf „✨ Zufalls-Alchemie“ (5 Sek).'
+        };
+      }
+      const order = PILLARS.map(p => p.id);
+      const key = [a, b].sort((x, y) => order.indexOf(x) - order.indexOf(y)).join('+');
+      return ALCHEMIES[key];
+    }
+
+    // Tabs
+    const TABS = ['atlas', 'alchemy', 'lab', 'beet'];
+    function selectTab(name) {
+      TABS.forEach(t => {
+        document.getElementById(`tab-${t}`).setAttribute('aria-selected', String(t === name));
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== name);
+      });
+      if (name === 'lab') { drawPpalCurve(); if (!isPlaying) drawScopeIdle(); }
+    }
+    TABS.forEach(t => document.getElementById(`tab-${t}`).addEventListener('click', () => selectTab(t)));
+
+    function cssVar(name, fallback) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    }
+
+    // Tab 1: Constellation
+    let selectedPillarIdx = 0;
+    let pulseRadius = 0, pulseAlpha = 0;
+    let mousePos = { x: -999, y: -999 };
+    const canvas = document.getElementById('constellationCanvas');
+    const ctx = canvas.getContext('2d');
+    const nodes = PILLARS.map((p, i) => {
+      const a = (i / PILLARS.length) * Math.PI * 2 - Math.PI / 2;
+      return { idx: i, pillar: p, baseAngle: a, x: 320 + Math.cos(a) * 124, y: 190 + Math.sin(a) * 124, phase: i * 1.15 };
+    });
+
+    function renderPillarDetail(idx) {
+      selectedPillarIdx = idx;
+      const p = PILLARS[idx];
+      document.getElementById('pillar-detail').innerHTML = `
+        <div>
+          <div class="row" style="margin-bottom:4px;">
+            <span class="mono" style="font-size:11px; font-weight:700; color:var(--primary);">SÄULE 0${idx + 1} / 06</span>
+            <span class="muted" style="font-size:11px;">${p.repos.length} aktive Anker</span>
+          </div>
+          <h3>${p.name}</h3>
+          <div style="font-size:12px; font-weight:600; color:var(--primary);">${p.tagline}</div>
+        </div>
+        <p style="font-size:13px;">${p.lesson}</p>
+        <div>
+          <div class="muted" style="font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Harte Invarianten</div>
+          <ul class="inv-list">
+            ${p.invariants.map(inv => `<li class="inv-item"><span style="color:var(--success); font-weight:800;">✓</span><span>${inv}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="subcard" style="font-size:12px;">
+          <div style="font-weight:700; color:var(--error); margin-bottom:3px;">Anti-Muster (Verbannt)</div>
+          <p class="muted">${p.antiPattern}</p>
+        </div>
+        <div class="pills">${p.repos.map(r => `<span class="badge-soft mono">${r}</span>`).join('')}</div>
+      `;
+      document.querySelectorAll('.pillar-qbtn').forEach((b, bi) => {
+        b.classList.toggle('btn-primary', bi === idx);
+      });
+    }
+
+    const qWrap = document.getElementById('pillar-quick-buttons');
+    PILLARS.forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm pillar-qbtn';
+      btn.textContent = `0${i + 1} ${p.short}`;
+      btn.addEventListener('click', () => { renderPillarDetail(i); triggerPulse(); });
+      qWrap.appendChild(btn);
+    });
+
+    function triggerPulse() { pulseRadius = 12; pulseAlpha = 0.85; }
+    document.getElementById('btn-pulse').addEventListener('click', triggerPulse);
+    document.getElementById('btn-send-to-alchemy').addEventListener('click', () => {
+      selA.value = PILLARS[selectedPillarIdx].id;
+      selB.value = PILLARS[(selectedPillarIdx + 1) % PILLARS.length].id;
+      renderAlchemy();
+      selectTab('alchemy');
+    });
+
+    function getCanvasCoords(ev) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) * (canvas.width / r.width), y: (ev.clientY - r.top) * (canvas.height / r.height) };
+    }
+    canvas.addEventListener('mousemove', ev => { mousePos = getCanvasCoords(ev); });
+    canvas.addEventListener('mouseleave', () => { mousePos = { x: -999, y: -999 }; });
+    canvas.addEventListener('click', ev => {
+      const pt = getCanvasCoords(ev);
+      let best = -1, dist = 48;
+      nodes.forEach((n, i) => {
+        const d = Math.hypot(pt.x - n.x, pt.y - n.y);
+        if (d < dist) { dist = d; best = i; }
+      });
+      if (best >= 0) { renderPillarDetail(best); triggerPulse(); }
+    });
+
+    let animTime = 0;
+    function drawConstellation() {
+      animTime += 0.012;
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+      const fg = cssVar('--fg', '#ffffff'), muted = cssVar('--muted', '#b6c2d6'), border = cssVar('--border', '#2c3a52');
+      const primary = cssVar('--primary', '#38bdf8'), cardBg = cssVar('--card', '#090d16'), pFg = cssVar('--primary-fg', '#000000');
+
+      ctx.clearRect(0, 0, w, h);
+      [72, 126, 170].forEach(r => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = border; ctx.globalAlpha = 0.45; ctx.lineWidth = 1; ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+
+      nodes.forEach(n => {
+        const a = n.baseAngle + Math.sin(animTime * 0.6 + n.phase) * 0.06;
+        const r = 126 + Math.cos(animTime * 0.8 + n.phase) * 7;
+        let tx = cx + Math.cos(a) * r, ty = cy + Math.sin(a) * r;
+        const md = Math.hypot(mousePos.x - tx, mousePos.y - ty);
+        if (md < 90 && md > 1) { tx += ((mousePos.x - tx) / md) * 8; ty += ((mousePos.y - ty) / md) * 8; }
+        n.x = tx; n.y = ty;
+      });
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const act = i === selectedPillarIdx || j === selectedPillarIdx;
+          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = act ? primary : border;
+          ctx.globalAlpha = act ? 0.65 : 0.25; ctx.lineWidth = act ? 2 : 1; ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      if (pulseAlpha > 0.01) {
+        pulseRadius += 3.5; pulseAlpha *= 0.95;
+        ctx.beginPath(); ctx.arc(cx, cy, pulseRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = primary; ctx.globalAlpha = pulseAlpha; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fillStyle = cardBg; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = primary; ctx.stroke();
+      ctx.fillStyle = fg; ctx.font = '700 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('WONDER', cx, cy - 6);
+      ctx.fillStyle = primary; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('CORE :23', cx, cy + 8);
+
+      nodes.forEach((n, i) => {
+        const sel = i === selectedPillarIdx;
+        const col = cssVar(n.pillar.colorVar, primary);
+        const rad = sel ? 27 : 21;
+        if (sel) {
+          ctx.beginPath(); ctx.arc(n.x, n.y, rad + 7 + Math.sin(animTime * 3) * 2, 0, Math.PI * 2);
+          ctx.strokeStyle = col; ctx.globalAlpha = 0.45; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+        ctx.beginPath(); ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = sel ? col : cardBg; ctx.fill(); ctx.lineWidth = sel ? 3 : 2; ctx.strokeStyle = col; ctx.stroke();
+        ctx.fillStyle = sel ? pFg : fg; ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillText(`0${i + 1}`, n.x, n.y);
+        ctx.fillStyle = sel ? fg : muted; ctx.font = sel ? '700 12px system-ui, sans-serif' : '500 11px system-ui, sans-serif';
+        ctx.fillText(n.pillar.short, n.x, n.y > cy ? n.y + rad + 15 : n.y - rad - 14);
+      });
+      requestAnimationFrame(drawConstellation);
+    }
+
+    // Tab 2: Alchemy
+    const selA = document.getElementById('alchemy-a');
+    const selB = document.getElementById('alchemy-b');
+    PILLARS.forEach((p, i) => {
+      selA.add(new Option(`0${i + 1} · ${p.name}`, p.id));
+      selB.add(new Option(`0${i + 1} · ${p.name}`, p.id));
+    });
+    selA.value = 'akustik'; selB.value = 'growth';
+
+    function renderAlchemy() {
+      const res = getAlchemy(selA.value, selB.value);
+      const pA = PILLARS.find(x => x.id === selA.value);
+      const pB = PILLARS.find(x => x.id === selB.value);
+      document.getElementById('alchemy-output').innerHTML = `
+        <div class="pills" style="align-items:center;">
+          <span class="badge-soft">${pA.short}</span>
+          <strong style="color:var(--primary);">×</strong>
+          <span class="badge-soft">${pB.short}</span>
+          <span class="muted" style="font-size:12px;">→ Make-Wonder Synthese</span>
+        </div>
+        <h3>${res.title}</h3>
+        <p style="font-size:13px;">${res.breakthrough}</p>
+        <div class="grid-5" style="font-size:12px;">
+          ${res.scan5d.map(l => {
+            const [h, ...r] = l.split(':');
+            return `<div class="card" style="padding:10px;"><div style="font-weight:700; color:var(--primary); margin-bottom:3px;">${h}</div><div class="muted">${r.join(':').trim()}</div></div>`;
+          }).join('')}
+        </div>
+        <div class="grid-2" style="gap:10px; font-size:12px;">
+          <div class="card" style="padding:12px;">
+            <div style="font-weight:700; color:var(--warning); margin-bottom:4px;">⚡ Syzygos-Gegenpol</div>
+            <p class="muted">${res.syzygos}</p>
+          </div>
+          <div class="card" style="padding:12px; border-color:var(--primary);">
+            <div style="font-weight:700; color:var(--success); margin-bottom:4px;">🎯 Genau 1 nächster Schritt (&lt; 30 Min)</div>
+            <p style="font-weight:600;">${res.nextStep}</p>
+          </div>
+        </div>
+      `;
+    }
+    selA.addEventListener('change', renderAlchemy);
+    selB.addEventListener('change', renderAlchemy);
+    document.getElementById('btn-random-alchemy').addEventListener('click', () => {
+      const i = Math.floor(Math.random() * PILLARS.length);
+      let j = Math.floor(Math.random() * (PILLARS.length - 1));
+      if (j >= i) j += 1;
+      selA.value = PILLARS[i].id; selB.value = PILLARS[j].id;
+      renderAlchemy();
+    });
+
+    // Tab 3A: si-algo + meta-denken
+    function updateSiSim() {
+      const conf = parseFloat(document.getElementById('sl-conf').value);
+      const crit = parseInt(document.getElementById('sl-crit').value, 10);
+      const block = parseInt(document.getElementById('sl-block').value, 10);
+      const drift = parseFloat(document.getElementById('sl-drift').value);
+      const brier = parseFloat(document.getElementById('sl-brier').value);
+      const fric = parseFloat(document.getElementById('sl-fric').value);
+      const gInv = document.getElementById('chk-inv').checked ? 1 : 0;
+      const ortho = document.getElementById('chk-ortho').checked ? 1 : 0;
+
+      document.getElementById('val-conf').textContent = conf.toFixed(2);
+      document.getElementById('val-crit').textContent = String(crit);
+      document.getElementById('val-block').textContent = String(block);
+      document.getElementById('val-drift').textContent = drift.toFixed(2);
+      document.getElementById('val-brier').textContent = (brier >= 0 ? '+' : '') + brier.toFixed(2);
+      document.getElementById('val-fric').textContent = fric.toFixed(1);
+
+      const collusion = (crit === 0 && conf > 0.75);
+      const sTriad = Math.max(0, Math.min(1, conf - block * 0.22 - (collusion ? 0.5 : 0)));
+      const iSi = gInv * Math.max(0, Math.min(1, sTriad * (1 - 0.8 * drift) + 0.35 * brier));
+
+      let verdict = 'SOVEREIGN_COMMIT', col = 'var(--success)', note = 'Alle Gates grün (I_SI ≥ 0.70)';
+      if (gInv === 0 || collusion || brier < -0.05 || drift > 0.35) {
+        verdict = 'VETO_REJECT'; col = 'var(--error)';
+        note = gInv === 0 ? 'Verfassungs-Gate G_inv = 0!' : collusion ? 'Echo-Kammer! 0 Einwände bei >0.75' : drift > 0.35 ? 'Goodhart-Drift > 0.35!' : 'Negatives Brier-Delta!';
+      } else if (block > 0) {
+        verdict = 'REVISE_WITH_CRITIQUE'; col = 'var(--warning)';
+        note = `${block} bestätigte Blocker gezielt beheben`;
+      } else if (iSi < 0.70) {
+        verdict = 'QUARANTINE_HUMAN_GATE'; col = 'var(--warning)';
+        note = 'Unter 0.70 → in Quarantäne prüfen';
+      }
+
+      const P = gInv ? 0.92 : 0.30, F = crit > 0 ? 0.90 : 0.45;
+      const mMeta = ortho * Math.max(0, Math.min(1, 0.35 * P + 0.30 * F + 0.35 * (1 / (1 + 0.25 * Math.max(0, fric - 1)))));
+      const metaNote = ortho === 0 ? 'COLLISION_ABORT!' : P < 0.5 ? 'PROBE_PREMISE_FIRST' : fric > 2.0 ? 'COMPRESS_TOOL_FRICTION' : 'EXECUTE_FOCUSED';
+
+      const b = document.getElementById('si-verdict-badge');
+      b.textContent = verdict; b.style.background = col;
+      document.getElementById('out-si').textContent = iSi.toFixed(3);
+      document.getElementById('out-si').style.color = col;
+      document.getElementById('out-si-note').textContent = note;
+      document.getElementById('out-meta').textContent = mMeta.toFixed(3);
+      document.getElementById('out-meta').style.color = (ortho === 0 || fric > 2.0) ? 'var(--error)' : 'var(--primary)';
+      document.getElementById('out-meta-note').textContent = metaNote;
+    }
+    ['sl-conf','sl-crit','sl-block','sl-drift','sl-brier','sl-fric','chk-inv','chk-ortho'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updateSiSim)
+    );
+
+    // Tab 3B: FinOps
+    function updateFinOps() {
+      const sysTok = parseInt(document.getElementById('sl-sys').value, 10);
+      const turns = parseInt(document.getElementById('sl-turns').value, 10);
+      const sess = parseInt(document.getElementById('sl-sess').value, 10);
+      const price = parseFloat(document.getElementById('sl-price').value);
+      document.getElementById('val-sys').textContent = sysTok.toLocaleString('de-DE');
+      document.getElementById('val-turns').textContent = String(turns);
+      document.getElementById('val-sess').textContent = String(sess);
+      document.getElementById('val-price').textContent = `$${price.toFixed(2)}`;
+
+      const bad = (sysTok * turns * sess / 1e6) * price;
+      const good = ((sysTok * 1.25 + sysTok * (turns - 1) * 0.10) * sess / 1e6) * price;
+      const save = Math.max(0, bad - good);
+      const mult = good > 0 ? bad / good : 1;
+      document.getElementById('cost-bad').textContent = `$${bad.toFixed(2)} / Mo`;
+      document.getElementById('cost-good').textContent = `$${good.toFixed(2)} / Mo`;
+      document.getElementById('bar-good').style.width = `${Math.max(4, Math.min(100, (good / bad) * 100)).toFixed(1)}%`;
+      document.getElementById('cost-save').textContent = `$${save.toFixed(2)} / Mo`;
+      document.getElementById('finops-mult').textContent = `${mult.toFixed(1)}× günstiger`;
+      document.getElementById('x402-equiv').textContent = `${Math.round(save / 0.02).toLocaleString('de-DE')} Audits`;
+    }
+    ['sl-sys','sl-turns','sl-sess','sl-price'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updateFinOps)
+    );
+
+    // Tab 3C: Web Audio + 13-point ppalPos
+    let audioCtx = null, analyser = null, masterGain = null, activeNodes = [], isPlaying = false, currentPreset = 'schumann', scopeRaf = null;
+
+    function stopAudio() {
+      if (masterGain && audioCtx) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+      }
+      setTimeout(() => {
+        activeNodes.forEach(n => { try { n.stop(); } catch {} try { n.disconnect(); } catch {} });
+        activeNodes = [];
+      }, 140);
+      isPlaying = false;
+      if (scopeRaf) cancelAnimationFrame(scopeRaf);
+      document.getElementById('btn-audio-toggle').textContent = '▶ Live-Klang starten (-12 dB)';
+      document.getElementById('audio-status').textContent = 'Gestoppt (stumm)';
+      drawScopeIdle();
+    }
+
+    function buildAudioGraph() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      activeNodes.forEach(n => { try { n.stop(); } catch {} try { n.disconnect(); } catch {} });
+      activeNodes = [];
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + 0.6);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      masterGain.connect(analyser);
+      analyser.connect(audioCtx.destination);
+
+      if (currentPreset === 'schumann') {
+        const oL = audioCtx.createOscillator(), oR = audioCtx.createOscillator();
+        const pL = audioCtx.createStereoPanner(), pR = audioCtx.createStereoPanner();
+        oL.frequency.value = 136.1; oR.frequency.value = 136.1 + 7.83;
+        pL.pan.value = -0.85; pR.pan.value = 0.85;
+        oL.connect(pL).connect(masterGain); oR.connect(pR).connect(masterGain);
+        oL.start(); oR.start();
+        activeNodes.push(oL, oR, pL, pR);
+        document.getElementById('audio-status').textContent = 'Aktiv: Schumann 7.83 Hz Binaural';
+      } else if (currentPreset === 'phi') {
+        const phi = 1.61803398875;
+        [110, 110 * phi, 110 * phi * 0.5].forEach((f, idx) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = idx === 2 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.value = idx === 0 ? 0.5 : 0.25;
+          o.connect(g).connect(masterGain); o.start(); activeNodes.push(o, g);
+        });
+        document.getElementById('audio-status').textContent = 'Aktiv: Goldener Schnitt φ (110 × 1.618)';
+      } else {
+        const car = audioCtx.createOscillator(), lfo = audioCtx.createOscillator();
+        const dep = audioCtx.createGain(), mod = audioCtx.createGain();
+        car.frequency.value = 200; lfo.frequency.value = 40; dep.gain.value = 0.35; mod.gain.value = 0.55;
+        lfo.connect(dep).connect(mod.gain); car.connect(mod).connect(masterGain);
+        car.start(); lfo.start(); activeNodes.push(car, lfo, dep, mod);
+        document.getElementById('audio-status').textContent = 'Aktiv: 40 Hz Isochron (>35 Hz Guard)';
+      }
+
+      if (document.getElementById('chk-pink').checked) {
+        const sz = audioCtx.sampleRate * 2, buf = audioCtx.createBuffer(1, sz, audioCtx.sampleRate), d = buf.getChannelData(0);
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+        for (let i = 0; i < sz; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
+          b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+          d[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.03; b6 = w*0.115926;
+        }
+        const n = audioCtx.createBufferSource(), ng = audioCtx.createGain();
+        n.buffer = buf; n.loop = true; ng.gain.value = 0.35;
+        n.connect(ng).connect(masterGain); n.start(); activeNodes.push(n, ng);
+      }
+      isPlaying = true;
+      document.getElementById('btn-audio-toggle').textContent = '⏹ Live-Klang stoppen';
+      drawScopeLive();
+    }
+
+    document.getElementById('btn-audio-toggle').addEventListener('click', () => isPlaying ? stopAudio() : buildAudioGraph());
+    document.getElementById('chk-pink').addEventListener('change', () => { if (isPlaying) buildAudioGraph(); });
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPreset = btn.dataset.preset;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === currentPreset));
+        if (isPlaying) buildAudioGraph();
+      });
+    });
+
+    function drawScopeIdle() {
+      const c = document.getElementById('scopeCanvas'), g = c.getContext('2d');
+      g.clearRect(0, 0, c.width, c.height);
+      g.strokeStyle = cssVar('--border', '#2c3a52');
+      g.beginPath(); g.moveTo(0, c.height/2); g.lineTo(c.width, c.height/2); g.stroke();
+      g.fillStyle = cssVar('--muted', '#b6c2d6'); g.font = '12px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText('Tippe „Live-Klang starten“ für Echtzeit-Oszilloskop', c.width/2, c.height/2 - 12);
+    }
+
+    function drawScopeLive() {
+      if (!isPlaying || !analyser) return;
+      const c = document.getElementById('scopeCanvas'), g = c.getContext('2d');
+      const buf = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(buf);
+      g.clearRect(0, 0, c.width, c.height);
+      g.strokeStyle = cssVar('--primary', '#38bdf8'); g.lineWidth = 2.2; g.beginPath();
+      const step = c.width / buf.length;
+      for (let i = 0; i < buf.length; i++) {
+        const y = ((buf[i] - 128) / 128) * (c.height * 0.42) + c.height / 2;
+        if (i === 0) g.moveTo(0, y); else g.lineTo(i * step, y);
+      }
+      g.stroke();
+      scopeRaf = requestAnimationFrame(drawScopeLive);
+    }
+
+    function drawPpalCurve() {
+      const c = document.getElementById('ppalCanvas'), g = c.getContext('2d');
+      const w = c.width, h = c.height, pad = 22;
+      g.clearRect(0, 0, w, h);
+      const pts = [[0,0.08],[0.1,0.11],[0.2,0.16],[0.3,0.24],[0.4,0.36],[0.5,0.52],[0.6,0.70],[0.68,0.62],[0.76,0.88],[0.83,0.86],[0.9,0.84],[0.95,0.80],[1,0.78]];
+      const border = cssVar('--border', '#2c3a52'), primary = cssVar('--primary', '#38bdf8'), warn = cssVar('--warning', '#f59e0b'), muted = cssVar('--muted', '#b6c2d6');
+      g.strokeStyle = border; g.lineWidth = 1;
+      [0.25, 0.5, 0.75].forEach(f => { const y = pad + (1-f)*(h-pad*2); g.beginPath(); g.moveTo(pad, y); g.lineTo(w-pad, y); g.stroke(); });
+      g.beginPath();
+      pts.forEach(([px, py], i) => {
+        const x = pad + px*(w-pad*2), y = pad + (1-py)*(h-pad*2);
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      });
+      g.strokeStyle = primary; g.lineWidth = 2.5; g.stroke();
+      pts.forEach(([px, py], i) => {
+        const x = pad + px*(w-pad*2), y = pad + (1-py)*(h-pad*2);
+        g.beginPath(); g.arc(x, y, (i === 7 || i === 8) ? 5 : 3.2, 0, Math.PI * 2);
+        g.fillStyle = i === 7 ? warn : primary; g.fill();
+      });
+      g.fillStyle = muted; g.font = '11px ui-monospace, monospace'; g.fillText('Anlauf', pad + 6, h - 6);
+      g.fillStyle = warn; g.fillText('Atem-Dip', pad + 0.60*(w-pad*2), h - 6);
+      g.fillStyle = primary; g.fillText('4 Q A Peak', pad + 0.73*(w-pad*2), 14);
+    }
+
+    // Tab 4: Sprint Timer
+    let timerSec = 20 * 60, timerHandle = null;
+    function renderTimer() {
+      document.getElementById('timer-display').textContent = `${String(Math.floor(timerSec/60)).padStart(2,'0')}:${String(timerSec%60).padStart(2,'0')}`;
+    }
+    document.getElementById('btn-timer-start').addEventListener('click', () => {
+      const b = document.getElementById('btn-timer-start');
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; b.textContent = 'Weiterführen'; }
+      else {
+        b.textContent = 'Pausieren';
+        timerHandle = setInterval(() => {
+          if (timerSec > 0) { timerSec -= 1; renderTimer(); }
+          else { clearInterval(timerHandle); timerHandle = null; b.textContent = 'Geschafft! ✓'; }
+        }, 1000);
+      }
+    });
+    document.getElementById('btn-timer-reset').addEventListener('click', () => {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      timerSec = 20 * 60; renderTimer();
+      document.getElementById('btn-timer-start').textContent = 'Sprint starten';
+    });
+    document.querySelectorAll('input[name="sprint"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.querySelectorAll('#sprint-choices .choice-card').forEach(lbl =>
+          lbl.classList.toggle('active', lbl.querySelector('input').checked)
+        );
+      });
+    });
+
+    // Init
+    renderPillarDetail(0);
+    renderAlchemy();
+    updateSiSim();
+    updateFinOps();
+    drawPpalCurve();
+    drawScopeIdle();
+    renderTimer();
+    requestAnimationFrame(drawConstellation);
+  </script>
+</body>
+</html>

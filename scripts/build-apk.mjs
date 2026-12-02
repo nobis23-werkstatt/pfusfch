@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -7,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mobileDir = path.join(root, "apps", "mobile");
 const androidDir = path.join(mobileDir, "android");
-const sdkDir = process.env.ANDROID_SDK_ROOT || "C:\\Users\\paulf\\AppData\\Local\\Android\\Sdk";
+const sdkDir = process.env.ANDROID_SDK_ROOT || path.join(os.homedir(), "AppData", "Local", "Android", "Sdk");
 
 function resolveJavaHome() {
   if (process.env.JAVA_HOME && fs.existsSync(process.env.JAVA_HOME)) {

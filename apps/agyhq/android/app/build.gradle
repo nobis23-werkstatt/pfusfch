@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace "dev.paul1064.agyhq"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "dev.paul1064.agyhq"
+        minSdk 26
+        targetSdk 36
+        versionCode (project.hasProperty('playVersionCode') ? project.property('playVersionCode').toInteger() : 2)
+        versionName (project.hasProperty('playVersionName') ? project.property('playVersionName') : "2.0.0")
+    }
+
+    def playStoreFile = System.getenv('PLAY_UPLOAD_STORE_FILE')
+    def playStorePassword = System.getenv('PLAY_UPLOAD_STORE_PASSWORD')
+    def playKeyAlias = System.getenv('PLAY_UPLOAD_KEY_ALIAS')
+    def playKeyPassword = System.getenv('PLAY_UPLOAD_KEY_PASSWORD')
+    def playSigningReady = playStoreFile && playStorePassword && playKeyAlias && playKeyPassword
+
+    if (playSigningReady) {
+        signingConfigs {
+            playUpload {
+                storeFile file(playStoreFile)
+                storePassword playStorePassword
+                keyAlias playKeyAlias
+                keyPassword playKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (playSigningReady) {
+                signingConfig signingConfigs.playUpload
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Lean 128-GB Storage Guard: pure Android SDK WebView + Foreground Telemetry Service (~1.2 MB APK)
+}

@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "path": ".agents/internal-skills"
+    },
+    {
+      "path": "apps/.agents/internal-skills"
+    }
+  ]
+}

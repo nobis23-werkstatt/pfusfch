@@ -1,0 +1,12 @@
+{
+  "name": "wonder-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "THE WONDER ENGINE — Offline-first PWA, Cloudflare Edge App & Pixel 10a Android APK distilling all 6 pillars of ai-agents-factory.",
+  "scripts": {
+    "deploy:dry": "cf deploy ./public --dry-run",
+    "deploy": "cf deploy ./public",
+    "android:sync": "node scripts/sync-android.mjs"
+  }
+}

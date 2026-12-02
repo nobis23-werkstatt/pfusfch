@@ -1,0 +1,254 @@
+{
+  "generatedFrom": "apps/growth-launchpad/src/catalog.mjs",
+  "note": "Launch sale code ends 2026-11-30 23:59 CET; list at priceEur (permanent price), not launchSaleEur.",
+  "offers": [
+    {
+      "id": "antigravity-duo",
+      "gumroadSlug": "antigravity-komplett-bundle",
+      "title": "Das Antigravity Duo – Einsteiger + Yodas Komplettpaket (2 PDFs)",
+      "priceEur": 24,
+      "launchSaleEur": 9.3,
+      "type": "digital-product",
+      "status": "READY_COPY__VERIFY_ASSETS",
+      "tags": [
+        "antigravity",
+        "ki agenten",
+        "mcp",
+        "multi agent",
+        "prompt caching",
+        "ai engineering",
+        "workflow",
+        "automation",
+        "deutsch",
+        "bundle"
+      ],
+      "descriptionHtml": "<p><strong>Beide deutschen Antigravity-Handbücher in einem Paket</strong> – vom sauberen ersten Agenten-Workspace bis zur geprüften Multi-Agenten-Architektur.</p>\n<ul>\n<li><strong>Teil 1 – Antigravity für Einsteiger:</strong> Workspace, Regeln, sichere Berechtigungen &amp; präzise Aufträge statt Rätselraten</li>\n<li><strong>Teil 2 – Antigravity für Yodas:</strong> Eigene Skills &amp; MCP-Server, Prompt-Cache-Hygiene, parallele Subagenten &amp; Syzygos-Gegenprobe</li>\n</ul>\n<p>📄 2 fertige PDFs auf Deutsch · sofort zum Download · kein Abo.</p>",
+      "receiptText": "Starkes Upgrade! Starte mit dem Einsteiger-Leitfaden für das Fundament und geh danach in Yodas für MCP, Cache-Hygiene & Syzygos-Verifikation. ⚡ – NOBIS23",
+      "assets": [
+        {
+          "file": "Gumroad_Antigravity_fuer_Einsteiger.pdf",
+          "where": "Google Drive (per catalog.mjs sourceAssetNote, 331,7 KB)",
+          "verified": false
+        },
+        {
+          "file": "Gumroad_Antigravity_fuer_Yodas.pdf",
+          "where": "Google Drive (per catalog.mjs sourceAssetNote, 352,1 KB)",
+          "verified": false
+        }
+      ],
+      "priceEurFormatted": "24,00 €",
+      "economics": {
+        "netDirectEur": 20.13,
+        "feeDirectEur": 3.87,
+        "netDiscoverEur": 16.8,
+        "unitsForPartner128": 299,
+        "feeFormula": "direct = gross x (1 - 0.129) - 0.77 EUR; discover = gross x 0.70 (assumptions from catalog.mjs; confirm in your Gumroad fee page)"
+      }
+    },
+    {
+      "id": "agent-pro-pack",
+      "gumroadSlug": "agent-pro-pack",
+      "title": "Agent Pro Pack - CI presets, policy templates & MCP App sources (cache guard, playtest gate, creator growth)",
+      "priceEur": 39,
+      "launchSaleEur": null,
+      "type": "digital-product",
+      "status": "PROPOSAL__ASSETS_NOT_BUILT",
+      "tags": [
+        "claude code",
+        "mcp",
+        "agent skills",
+        "prompt caching",
+        "github actions",
+        "ci",
+        "finops",
+        "cloudflare workers",
+        "x402",
+        "developer tools"
+      ],
+      "descriptionHtml": "<p><strong>Everything you need to run the three open-source agent toolkits in a team</strong> - agent-cache-guard, oracle-playtest-gate and creator-growth-mcp.</p>\n<ul>\n<li>Ready-to-copy GitHub Actions workflows and gate thresholds</li>\n<li>Annotated policy templates (read-only allowlists, lockdown rules)</li>\n<li>Editable sources of the three MCP App views</li>\n<li>Cloudflare Worker deployment checklist for the Stripe + x402 billing template</li>\n</ul>\n<p>The open-source repos stay free (MIT). This pack saves you the setup time. One-time purchase, no subscription.</p>",
+      "receiptText": "Thanks for supporting the toolkits! Start with the CI presets folder, then the deployment checklist.",
+      "assets": [
+        {
+          "file": "(to build)",
+          "where": "Pack files do not exist yet - do NOT publish until the folders above are real files",
+          "verified": false
+        }
+      ],
+      "blockers": [
+        "Contents above are a proposal derived from the three repos; no pack ZIP exists. Build and test it first."
+      ],
+      "priceEurFormatted": "39,00 €",
+      "economics": {
+        "netDirectEur": 33.2,
+        "feeDirectEur": 5.8,
+        "netDiscoverEur": 27.3,
+        "unitsForPartner128": 181,
+        "feeFormula": "direct = gross x (1 - 0.129) - 0.77 EUR; discover = gross x 0.70 (assumptions from catalog.mjs; confirm in your Gumroad fee page)"
+      }
+    },
+    {
+      "id": "kitchen-komplett",
+      "gumroadSlug": "kitchen-komplett-paket",
+      "title": "Das komplette Kitchen-Paket – Alle 15 Studio-, DAW- & KI-Rezeptbücher",
+      "priceEur": 42,
+      "launchSaleEur": 23.7,
+      "type": "digital-product",
+      "status": "READY_COPY__VERIFY_ASSETS",
+      "tags": [
+        "musikproduktion",
+        "ableton",
+        "mixing",
+        "mastering",
+        "sound design",
+        "suno",
+        "prompts",
+        "python",
+        "linux",
+        "bundle"
+      ],
+      "descriptionHtml": "<p><strong>Alle 15 Kitchen-Bücher in einem einzigen Download</strong> – statt 242,99 € im Einzelkauf.</p>\n<p>347 kompakte Praxis-Seiten ohne Fülltext: Jedes Kapitel ist genau eine Seite, jedes der 225 eigenständigen Rezepte (265 Buch-Gänge gesamt; <em>Mother of God</em> enthält die 40 Rezepte aus <em>God-Mode</em> plus 23 Agenten-Rezepte &amp; englische Ausgabe) ist in 10 bis 30 Minuten umgesetzt.</p>\n<h3>Enthaltene 15 Bücher (PDF, sofort verfügbar)</h3>\n<ul>\n<li><strong>Musik &amp; Klang (6 Bücher):</strong> Sound Design, Arrangement, Mix, Mastering, Finish &amp; Release Kitchen</li>\n<li><strong>DAW &amp; System (3 Bücher):</strong> Ableton Live 12, Linux Studio (PipeWire/Yabridge) &amp; REAPER Kitchen</li>\n<li><strong>KI, Prompts &amp; Automatisierung (6 Bücher):</strong> Mother of God (DE+EN, 65 S.), God-Mode, Producer, Suno, Script (Python/ffmpeg) &amp; Prompt Kitchen</li>\n</ul>\n<p>📄 15 PDFs · 225 eigenständige Rezepte (347 Seiten) · kein Abo · lebenslanger Zugriff.</p>",
+      "receiptText": "Danke für dein Vertrauen in die komplette Werkstatt! Starte mit The Producer Kitchen oder dem 10-Minuten-Rohmix in The Mix Kitchen. 🎛️ – NOBIS23",
+      "assets": [
+        {
+          "file": "15 Kitchen PDFs",
+          "where": "existing live Gumroad products (catalog.mjs GUMROAD_BOOKS); re-bundle the same files",
+          "verified": false
+        }
+      ],
+      "priceEurFormatted": "42,00 €",
+      "economics": {
+        "netDirectEur": 35.81,
+        "feeDirectEur": 6.19,
+        "netDiscoverEur": 29.4,
+        "unitsForPartner128": 168,
+        "feeFormula": "direct = gross x (1 - 0.129) - 0.77 EUR; discover = gross x 0.70 (assumptions from catalog.mjs; confirm in your Gumroad fee page)"
+      }
+    },
+    {
+      "id": "producer-ai-vault",
+      "gumroadSlug": "nobis23-producer-ai-vault",
+      "title": "NOBIS23 Complete Studio, MIDI & AI Vault (Alle 17 Bücher + 8 geprüfte Tekno-MIDIs + 24-Bit Reference Masters)",
+      "priceEur": 119,
+      "launchSaleEur": 44.7,
+      "type": "digital-product",
+      "status": "READY_COPY__VERIFY_ASSETS",
+      "tags": [
+        "ableton",
+        "tekno",
+        "midi",
+        "sound design",
+        "mixing",
+        "mastering",
+        "ai agents",
+        "antigravity",
+        "vst3",
+        "bundle"
+      ],
+      "descriptionHtml": "<p><strong>Das komplette NOBIS23 Produktions- &amp; KI-Archiv in einem Download</strong> – statt einzelner PDFs und verstreuter Einzelkäufe.</p>\n<ul>\n<li><strong>Alle 15 Kitchen-Bücher (347 Seiten / 225 eigenständige Rezepte):</strong> Sound Design, Arrangement, Mix, Mastering, Finish, Release, Ableton, Linux Studio, REAPER, Suno, Script, Prompt, Producer, God-Mode &amp; Mother of God</li>\n<li><strong>Beide Antigravity-KI-Bücher (DE):</strong> Einsteiger + Yodas Komplettpaket für echte Agenten-Workflows</li>\n<li><strong>8 binär geprüfte Tekno- &amp; Bridge-MIDI-Clips:</strong> Tribe-Basslines, Hook-Drops, Psy-Break-Arps, 909-Drums &amp; Übergangs-Bridges (162–180 BPM)</li>\n<li><strong>24-Bit Reference Masters &amp; Synth-DNA:</strong> Ungeschönte WAV-Referenzen (Yuga I &amp; Fragile Giants) plus optionaler Zugang zu den eigenen C++-VST3-Synths SHIFT23 &amp; SHIFT23 FX</li>\n</ul>\n<p>⚡ Einmaliger Kauf · lebenslanger Zugriff · kein Abo · jeder Kauf unterstützt direkt den Ausbau der lokalen KI- &amp; Audio-Workstation.</p>",
+      "receiptText": "Willkommen im kompletten NOBIS23 Vault! Alle 17 Studio- & KI-Bücher, die 8 geprüften Tekno-MIDIs und die 24-Bit Reference Masters warten im Download. Viel Druck im Studio! 🎛️ – NOBIS23",
+      "assets": [
+        {
+          "file": "15 Kitchen PDFs + 2 Antigravity PDFs",
+          "where": "see the two offers above",
+          "verified": false
+        },
+        {
+          "file": "01_kokaine_tribe_bass.mid",
+          "where": "apps/kokaine-variation-midi/01_kokaine_tribe_bass.mid",
+          "verified": true
+        },
+        {
+          "file": "02_kokaine_hook_drop1.mid",
+          "where": "apps/kokaine-variation-midi/02_kokaine_hook_drop1.mid",
+          "verified": true
+        },
+        {
+          "file": "03_kokaine_psy_break_arp.mid",
+          "where": "apps/kokaine-variation-midi/03_kokaine_psy_break_arp.mid",
+          "verified": true
+        },
+        {
+          "file": "04_kokaine_909_drop.mid",
+          "where": "apps/kokaine-variation-midi/04_kokaine_909_drop.mid",
+          "verified": true
+        },
+        {
+          "file": "05_bridge_bass_anlauf.mid",
+          "where": "apps/kokaine-variation-midi/05_bridge_bass_anlauf.mid",
+          "verified": true
+        },
+        {
+          "file": "06_bridge_automata_to_kok_lead.mid",
+          "where": "apps/kokaine-variation-midi/06_bridge_automata_to_kok_lead.mid",
+          "verified": true
+        },
+        {
+          "file": "07_bridge_pad_atem.mid",
+          "where": "apps/kokaine-variation-midi/07_bridge_pad_atem.mid",
+          "verified": true
+        },
+        {
+          "file": "08_bridge_909_tribal_roll.mid",
+          "where": "apps/kokaine-variation-midi/08_bridge_909_tribal_roll.mid",
+          "verified": true
+        },
+        {
+          "file": "24-bit WAV reference masters (Yuga I, Fragile Giants)",
+          "where": "local masters - path not in repo; add manually",
+          "verified": false
+        },
+        {
+          "file": "SHIFT23 / SHIFT23 FX VST3 (optional)",
+          "where": "local build - include only if you have the right to distribute binaries",
+          "verified": false
+        }
+      ],
+      "priceEurFormatted": "119,00 €",
+      "economics": {
+        "netDirectEur": 102.88,
+        "feeDirectEur": 16.12,
+        "netDiscoverEur": 83.3,
+        "unitsForPartner128": 59,
+        "feeFormula": "direct = gross x (1 - 0.129) - 0.77 EUR; discover = gross x 0.70 (assumptions from catalog.mjs; confirm in your Gumroad fee page)"
+      }
+    },
+    {
+      "id": "b2b-audit-setup",
+      "gumroadSlug": "agent-finops-audit",
+      "title": "1:1 Agent FinOps & Studio-AI Setup (audit + working configuration)",
+      "priceEur": 990,
+      "launchSaleEur": null,
+      "type": "service",
+      "status": "SERVICE__DEFINE_SCOPE_AND_CHECK_TAX_STATUS",
+      "tags": [
+        "claude code",
+        "prompt caching",
+        "finops",
+        "ai agents",
+        "consulting",
+        "setup"
+      ],
+      "descriptionHtml": "<p><strong>Your agent stack, measured and fixed in one engagement.</strong></p>\n<ul>\n<li>Run the open-source <em>agent-cache-guard</em> scorecard on your repository and prompt payloads</li>\n<li>Written findings: what breaks your prompt cache, which allowlist rules are too broad, which context files leak secrets</li>\n<li>Working fixes applied with you in a 1:1 session, plus a short hand-over document</li>\n</ul>\n<p>Fixed scope and price. No savings are promised; the report shows measured cache-hit rates before and after.</p>",
+      "receiptText": "Thank you! I will contact you within 2 working days to schedule the session and agree the repository access.",
+      "assets": [
+        {
+          "file": "(none - service)",
+          "where": "No file to upload; use a plain product and deliver by e-mail",
+          "verified": false
+        }
+      ],
+      "blockers": [
+        "Define exact scope, delivery time and number of sessions before listing.",
+        "Selling a service may need a business registration / tax treatment in Austria; check before the first sale (not legal advice)."
+      ],
+      "priceEurFormatted": "990,00 €",
+      "economics": {
+        "netDirectEur": 861.52,
+        "feeDirectEur": 128.48,
+        "netDiscoverEur": 693,
+        "unitsForPartner128": 7,
+        "feeFormula": "direct = gross x (1 - 0.129) - 0.77 EUR; discover = gross x 0.70 (assumptions from catalog.mjs; confirm in your Gumroad fee page)"
+      }
+    }
+  ]
+}

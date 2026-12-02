@@ -7,8 +7,9 @@ android {
         applicationId "dev.paul1064.oracle2035"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Play requires a strictly increasing versionCode per upload; override with -PplayVersionCode=N / -PplayVersionName=x.y.z
+        versionCode (project.hasProperty('playVersionCode') ? project.property('playVersionCode').toInteger() : 1)
+        versionName (project.hasProperty('playVersionName') ? project.property('playVersionName') : "1.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,11 +17,41 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Upload-key signing for Google Play. Secrets come ONLY from environment variables
+    // (PLAY_UPLOAD_STORE_FILE, PLAY_UPLOAD_STORE_PASSWORD, PLAY_UPLOAD_KEY_ALIAS, PLAY_UPLOAD_KEY_PASSWORD).
+    // Never commit a keystore or a password. If any variable is missing, the release bundle is built
+    // unsigned (Play App Signing needs a signed upload bundle, so build-play-aab.mjs fails fast before this).
+    def playStoreFile = System.getenv('PLAY_UPLOAD_STORE_FILE')
+    def playStorePassword = System.getenv('PLAY_UPLOAD_STORE_PASSWORD')
+    def playKeyAlias = System.getenv('PLAY_UPLOAD_KEY_ALIAS')
+    def playKeyPassword = System.getenv('PLAY_UPLOAD_KEY_PASSWORD')
+    def playSigningReady = playStoreFile && playStorePassword && playKeyAlias && playKeyPassword
+
+    if (playSigningReady) {
+        signingConfigs {
+            playUpload {
+                storeFile file(playStoreFile)
+                storePassword playStorePassword
+                keyAlias playKeyAlias
+                keyPassword playKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (playSigningReady) {
+                signingConfig signingConfigs.playUpload
+            }
         }
+    }
+
+    bundle {
+        language { enableSplit = true }
+        density { enableSplit = true }
+        abi { enableSplit = true }
     }
 }
 

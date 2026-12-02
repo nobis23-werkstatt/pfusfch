@@ -1,0 +1,34 @@
+{
+  "nextSeq": 3,
+  "lanes": {
+    "1": {
+      "name": "Fundament (Gesundheit, Wohnen, Basis-Cashflow)",
+      "permanent": true
+    },
+    "2": {
+      "name": "Haupt-Werk (1 Fokus-Projekt bis Finish)",
+      "active": {
+        "id": "idea-1",
+        "title": "NOBIS23 & Widerspruch23 Dez-Releases + Gumroad",
+        "lever": "Singles gemastert, Yuga-EP offen",
+        "startedAt": "2026-11-27T22:50:00Z",
+        "nextStep": "Track 3 / Kali-Track der Yuga-EP aus der Tekno Vorlage starten"
+      }
+    },
+    "3": {
+      "name": "Spiel-/Code-Abenteuer (max. 1 parallel)",
+      "active": null
+    }
+  },
+  "pond": [
+    {
+      "id": "idea-2",
+      "title": "mem(e).ory (.ory = One Reset Yes :23)",
+      "lane": 3,
+      "lever": "EQ-Eight 4-Q-A Wortspiel -> App/Namespace-Idee statt teurer ICANN-gTLD ($185k+)",
+      "createdAt": "2026-11-27T22:50:52+01:00",
+      "readyAfter": "2026-11-29T21:50:52.000Z"
+    }
+  ],
+  "archive": []
+}

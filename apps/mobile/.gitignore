@@ -1,0 +1,7 @@
+dist-play/
+play-upload/
+*.keystore
+*.jks
+*.aab
+*.apk
+local.properties

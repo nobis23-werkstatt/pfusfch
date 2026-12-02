@@ -1,0 +1,27 @@
+[
+  {
+    "id": "meta-denken-skill-rollout",
+    "reworkCost": "medium",
+    "assumptions": [
+      {
+        "statement": "Antigravity lädt .agents/skills/*/SKILL.md hierarchisch ab dem aktuellen Workspace",
+        "loadBearing": true,
+        "verified": true
+      },
+      {
+        "statement": "Pfad apps/.agents/skills/meta-denken kollidiert nicht mit apps/agyhq im Haupt-Chat",
+        "loadBearing": true,
+        "verified": true
+      }
+    ],
+    "lanes": [
+      { "id": "main-chat", "mode": "write", "paths": ["apps/agyhq"] },
+      { "id": "side-research", "mode": "write", "paths": ["apps/.agents/skills/meta-denken"] }
+    ],
+    "toolInteractions": 1,
+    "insightsGained": 2,
+    "falsifier": "scaffold.mjs lint findet Frontmatter-/Hygiene-Fehler oder node --test schlägt fehl",
+    "fastProbe": "scaffold.mjs lint + meta-probe.mjs selftest + node --test in einem Lauf prüfen",
+    "nextFocusedStep": "Lint, Selbsttest und Unit-Tests grün verifizieren."
+  }
+]

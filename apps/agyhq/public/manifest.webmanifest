@@ -1,0 +1,44 @@
+{
+  "name": "agyHQ — Antigravity Admin Deck (Pixel 10a Obsidian)",
+  "short_name": "agyHQ",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#080b11",
+  "description": "Mobile Command, Conversation Orchestration & Root Admin Deck für Google Antigravity — abgestimmt auf Google Pixel 10a (128 GB, Obsidian, Dual SIM, Privacy-Schutzfolie).",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Neue Agent-Mission",
+      "short_name": "Mission",
+      "url": "/?tab=command"
+    },
+    {
+      "name": "Admin & Kill-Switch",
+      "short_name": "Admin",
+      "url": "/?tab=admin"
+    },
+    {
+      "name": "Pixel 10a & Dual-SIM",
+      "short_name": "Pixel",
+      "url": "/?tab=pixel"
+    }
+  ]
+}
