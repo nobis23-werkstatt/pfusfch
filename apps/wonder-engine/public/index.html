@@ -213,6 +213,16 @@
       background: var(--content);
     }
 
+    input[type="text"], input:not([type]) {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 13px;
+    }
+
     select {
       width: 100%;
       padding: 10px 12px;
@@ -316,15 +326,15 @@
     <header class="card header">
       <div style="flex:1; min-width: 240px;">
         <div class="pills" style="align-items:center;">
-          <span class="badge">MAKE-WONDER v1.0</span>
-          <span class="badge-soft mono">Pixel 10a Obsidian · Privacy-Folie Ready</span>
+          <span class="badge">MAKE-WONDER v1.2</span>
+          <span class="badge-soft mono">Pixel 10a Obsidian · 100 % Offline</span>
           <a href="https://nobis23-werkstatt.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" style="text-decoration:none; border-color:var(--primary);">🎛 NOBIS23 Werkstatt ↗</a>
           <button id="btn-theme" type="button" class="btn btn-sm btn-secondary">☀ Hell / Obsidian</button>
-          <a id="btn-apk-dl" href="/wonder-engine-pixel-10a.apk" download class="btn btn-sm btn-primary" style="text-decoration:none;">⬇ Android APK</a>
+          <button id="btn-export-md" type="button" class="btn btn-sm btn-primary">📋 Fokus-Export</button>
         </div>
         <h1>THE WONDER ENGINE</h1>
         <p class="muted" style="font-size:13px; max-width: 640px;">
-          Alles Gelernte aus der <span class="mono" style="color:var(--fg);">ai-agents-factory</span> — offline-fähig, 0 externe Abhängigkeiten, direkt auf Cloudflare Edge &amp; als Native Android APK.
+          Interaktive Denkwerkzeuge, 6-Preset Psychoakustik-Labor &amp; persistenter Fokus-Kompass aus der <span class="mono" style="color:var(--fg);">ai-agents-factory</span> — 100 % offline, 0 externe Abhängigkeiten.
         </p>
       </div>
       <div class="stats">
@@ -337,8 +347,8 @@
           <div class="stat-lbl">Alchemien</div>
         </div>
         <div class="subcard">
-          <div class="stat-val mono" style="color:var(--warning);">0</div>
-          <div class="stat-lbl">Deps</div>
+          <div id="hdr-streak" class="stat-val mono" style="color:var(--warning);">6</div>
+          <div class="stat-lbl" id="hdr-streak-lbl">Klang-Modi</div>
         </div>
       </div>
     </header>
@@ -376,7 +386,12 @@
       </div>
 
       <div class="card stack">
-        <h2 style="font-size:14px;">Die 5 Goldenen System-Gesetze (destilliert aus allen Repos)</h2>
+        <div class="row">
+          <h2 style="font-size:14px;">Invarianten-Schnellsuche &amp; Die 5 Goldenen System-Gesetze</h2>
+          <span id="search-hit-count" class="badge-soft mono">24 Invarianten bereit</span>
+        </div>
+        <input id="inp-inv-search" type="text" placeholder="Suche in allen 6 Säulen &amp; 24 Invarianten (z. B. Cache, LUFS, Syzygos, 48h, QR)..." />
+        <div id="inv-search-results" class="stack hidden"></div>
         <div class="grid-5" style="font-size:12px;">
           <div class="subcard">
             <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">01 · Beleg &gt; Annahme</div>
@@ -410,7 +425,10 @@
             <h2>Make-Wonder Alchemie-Reaktor</h2>
             <p class="muted" style="font-size:12px;">Kreuzt 2 Säulen → 5D-Peak-in-Peak-Scan + Syzygos-Gegenpol + genau 1 &lt;30-Min-Zielschritt.</p>
           </div>
-          <button id="btn-random-alchemy" type="button" class="btn btn-sm btn-primary">✨ Zufalls-Alchemie</button>
+          <div class="pills">
+            <button id="btn-copy-alchemy" type="button" class="btn btn-sm btn-secondary">📋 Rezept kopieren</button>
+            <button id="btn-random-alchemy" type="button" class="btn btn-sm btn-primary">✨ Zufalls-Alchemie</button>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -556,15 +574,23 @@
       <div class="card stack">
         <div class="row">
           <div>
-            <h2>C · Live Psychoakustik-Labor &amp; 13-Punkt-ppalPos</h2>
-            <p class="muted" style="font-size:12px;">Web-Audio-API mit &le; -6 dBFS Headroom, Evidenz A–D &amp; automatischem &gt;35 Hz Isochron-Guard.</p>
+            <h2>C · Live Psychoakustik-Labor (6 Engines) &amp; 13-Punkt-ppalPos</h2>
+            <p class="muted" style="font-size:12px;">Web-Audio-API mit &le; -6 dBFS Safe-Headroom, ehrlicher Evidenz A–D, FFT-Spektrum &amp; &gt;35 Hz Isochron-Guard.</p>
           </div>
           <div class="pills" style="align-items:center;">
-            <button id="btn-audio-toggle" type="button" class="btn btn-sm btn-primary">▶ Live-Klang starten (-12 dB)</button>
+            <button id="btn-audio-toggle" type="button" class="btn btn-sm btn-primary">▶ Live-Klang starten (-14 dB)</button>
+            <button id="btn-scope-mode" type="button" class="btn btn-sm btn-secondary">📊 Welle / FFT</button>
             <label class="badge-soft" style="display:flex; align-items:center; gap:6px; cursor:pointer; padding:6px 10px;">
               <input id="chk-pink" type="checkbox" checked />
               <span>Pink-Noise</span>
             </label>
+          </div>
+        </div>
+
+        <div class="subcard row" style="font-size:12px;">
+          <span class="mono">Master-Headroom (Ohrenschutz &le; -6 dB): <strong id="val-audio-db" style="color:var(--primary);">-14 dB</strong></span>
+          <div style="flex:1; max-width:280px;">
+            <input id="sl-audio-db" type="range" min="-26" max="-6" step="1" value="-14" />
           </div>
         </div>
 
@@ -574,14 +600,14 @@
               <strong>Schumann 7,83 Hz</strong>
               <span class="badge mono" style="background:var(--warning);">Evidenz D</span>
             </div>
-            <span class="muted" style="font-size:12px;">136,1 Hz Träger · Binaural 7,83 Hz (stabil unter 35 Hz)</span>
+            <span class="muted" style="font-size:12px;">136,1 Hz Träger · Binaural 7,83 Hz (Kopfhörer)</span>
           </button>
-          <button data-preset="phi" type="button" class="preset-btn">
+          <button data-preset="alpha10" type="button" class="preset-btn">
             <div class="row">
-              <strong>Goldener Schnitt &phi;</strong>
-              <span class="badge mono" style="background:var(--warning);">Evidenz D</span>
+              <strong>10 Hz Alpha-Flow</strong>
+              <span class="badge mono" style="background:var(--primary);">Evidenz C</span>
             </div>
-            <span class="muted" style="font-size:12px;">110 Hz × 1,6180339 · Schwebender Fokus-Drone</span>
+            <span class="muted" style="font-size:12px;">196 Hz G3 · Ruhiger Lese- &amp; Code-Review-Fokus</span>
           </button>
           <button data-preset="gamma40" type="button" class="preset-btn">
             <div class="row">
@@ -589,6 +615,27 @@
               <span class="badge mono" style="background:var(--success);">Evidenz B/C</span>
             </div>
             <span class="muted" style="font-size:12px;">&gt;35 Hz Guard aktiv → klickfreie 40 Hz AM-Hüllkurve</span>
+          </button>
+          <button data-preset="theta6" type="button" class="preset-btn">
+            <div class="row">
+              <strong>6 Hz Theta (Monaural)</strong>
+              <span class="badge mono" style="background:var(--primary);">Evidenz C/D</span>
+            </div>
+            <span class="muted" style="font-size:12px;">144 + 150 Hz Überlagerung · Wirkt auch am Lautsprecher</span>
+          </button>
+          <button data-preset="phi" type="button" class="preset-btn">
+            <div class="row">
+              <strong>Goldener Schnitt &phi;</strong>
+              <span class="badge mono" style="background:var(--warning);">Evidenz D</span>
+            </div>
+            <span class="muted" style="font-size:12px;">110 Hz × 1,6180339 · Oberton-reicher Ambient-Drone</span>
+          </button>
+          <button data-preset="brownshield" type="button" class="preset-btn">
+            <div class="row">
+              <strong>Brownian Deep-Shield</strong>
+              <span class="badge mono" style="background:var(--success);">Evidenz B</span>
+            </div>
+            <span class="muted" style="font-size:12px;">Warmes Tiefpass-Rauschen ohne Tonhöhe gegen Ablenkung</span>
           </button>
         </div>
 
@@ -612,13 +659,13 @@
     </section>
 
     <!-- TAB 4: FOKUS-KOMPASS -->
-    <section id="panel-beet" role="tabpanel" aria-labelledby="tab-beet" class="hidden">
+    <section id="panel-beet" role="tabpanel" aria-labelledby="tab-beet" class="hidden stack">
       <div class="grid-12">
         <div class="card stack">
           <div class="row">
             <div>
-              <h2>Ein Same pro Beet — Aktueller Stand</h2>
-              <p class="muted" style="font-size:12px;">Direkt aus <span class="mono">.agents/paul-beet-board.json</span></p>
+              <h2>Ein Same pro Beet — Dein Live-Fokus-Board</h2>
+              <p class="muted" style="font-size:12px;">Lokal auf deinem Gerät gespeichert · Schützt vor Verzettelung</p>
             </div>
             <span class="badge" style="background:var(--success);">3-Spuren-Limit aktiv</span>
           </div>
@@ -626,67 +673,67 @@
           <div class="subcard row">
             <div>
               <div class="muted mono" style="font-size:11px;">SPUR 1 · FUNDAMENT</div>
-              <strong>Gesundheit, Wohnen, Basis-Cashflow</strong>
+              <strong id="lbl-spur1">Gesundheit, Schlaf, Wohnen &amp; Basis-Ruhe</strong>
             </div>
             <span class="badge-soft mono">PFLICHT</span>
           </div>
 
-          <div class="subcard stack" style="border: 2px solid var(--primary); gap:6px;">
+          <div class="subcard stack" style="border: 2px solid var(--primary); gap:8px;">
             <div class="row">
               <span class="mono" style="font-size:11px; color:var(--primary); font-weight:700;">SPUR 2 · HAUPT-WERK (AKTIV)</span>
-              <span class="badge mono">FOKUS</span>
+              <span class="badge mono">1 FOKUS</span>
             </div>
-            <strong style="font-size:15px;">NOBIS23 &amp; Widerspruch23 Dez-Releases + Gumroad</strong>
-            <p class="muted" style="font-size:12px;">Singles gemastert, Yuga-EP offen · Werkstatt live auf <span class="mono">nobis23-werkstatt.netlify.app</span>.</p>
-            <div style="font-size:12px; border-top:1px solid var(--border-soft); padding-top:8px;">
-              <strong>Nächster eingetragener Schritt:</strong>
-              <span class="muted"> Track 3 / Kali-Track der Yuga-EP aus der Tekno-Vorlage starten.</span>
-            </div>
+            <input id="inp-spur2-title" type="text" aria-label="Haupt-Werk Titel" />
+            <input id="inp-spur2-step" type="text" aria-label="Nächster konkreter Schritt" placeholder="Genau 1 nächster &lt;30-Min-Schritt..." />
           </div>
 
-          <div class="subcard stack" style="gap:6px;">
+          <div class="subcard stack" style="gap:8px;">
             <div class="row">
-              <span class="mono" style="font-size:11px; color:var(--success); font-weight:700;">SPUR 3 · SPIEL-/CODE-ABENTEUER (FREI)</span>
-              <span class="badge mono" style="background:var(--success);">48h-REIF</span>
+              <span class="mono" style="font-size:11px; color:var(--success); font-weight:700;">SPUR 3 · SPIEL-/CODE-ABENTEUER</span>
+              <span class="badge mono" style="background:var(--success);">MAX. 1</span>
             </div>
-            <strong>Ideenteich: <span class="mono">mem(e).ory</span> (.ory = One Reset Yes :23)</strong>
-            <p class="muted" style="font-size:12px;">Reif seit 29.11.2026 · EQ-Eight 4-Q-A Wortspiel → App/Namespace-Idee statt teurer gTLD.</p>
+            <input id="inp-spur3-title" type="text" aria-label="Spur 3 Abenteuer" />
+          </div>
+
+          <div class="subcard stack" style="gap:8px;">
+            <div class="row">
+              <strong style="font-size:13px;">🌊 48-Stunden-Ideenteich („Zwei Nächte schlafen“)</strong>
+              <span id="pond-count-badge" class="badge-soft mono">0 Ideen</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input id="inp-pond-new" type="text" placeholder="Spontane Idee hier parken statt Spur 2 abzubrechen..." />
+              <button id="btn-pond-add" type="button" class="btn btn-sm btn-primary" style="white-space:nowrap;">+ Parken</button>
+            </div>
+            <div id="pond-list" class="stack" style="gap:6px;"></div>
           </div>
         </div>
 
         <div class="card stack" style="justify-content:space-between;">
           <div class="stack">
-            <h2>Der Eine &lt;30-Min-Zielschritt</h2>
-            <p class="muted" style="font-size:12px;">Wähle genau EINE Tat für den nächsten 20-Min-Sprint.</p>
-            <div class="stack" id="sprint-choices" style="gap:8px;">
-              <label class="choice-card active">
-                <input type="radio" name="sprint" value="kali" checked />
-                <div>
-                  <strong>A · Yuga-EP Track 3 (Kali-Track) starten</strong>
-                  <div class="muted">180 BPM Blueprint + Acid-MIDI generieren (~20 Min).</div>
-                </div>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="sprint" value="werkstatt" />
-                <div>
-                  <strong>B · Warm-Traffic-Links (SoundCloud → Spotify/Gumroad)</strong>
-                  <div class="muted">Copy-Paste-Block unter „Für Uns [162]“ live setzen (~10 Min).</div>
-                </div>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="sprint" value="memory" />
-                <div>
-                  <strong>C · Spur 3 belegen: mem(e).ory promoten</strong>
-                  <div class="muted">Nach 48h-Reife per beet-waechter.mjs aktivieren (~15 Min).</div>
-                </div>
-              </label>
+            <div class="row">
+              <div>
+                <h2>Der Eine &lt;30-Min-Zielschritt</h2>
+                <p class="muted" style="font-size:12px;">Wähle oder ergänze genau EINE Tat für deinen Sprint.</p>
+              </div>
+              <span id="sprint-streak-badge" class="badge mono" style="background:var(--c4);">0 Sprints ✓</span>
             </div>
+            <div style="display:flex; gap:8px;">
+              <input id="inp-sprint-new" type="text" placeholder="Eigenen &lt;30-Min-Schritt anlegen..." />
+              <button id="btn-sprint-add" type="button" class="btn btn-sm btn-secondary" style="white-space:nowrap;">+ Schritt</button>
+            </div>
+            <div class="stack" id="sprint-choices" style="gap:8px;"></div>
           </div>
 
           <div class="subcard stack" style="align-items:center; padding:16px;">
+            <div class="pills" style="margin-bottom:4px;">
+              <button data-dur="1200" type="button" class="btn btn-sm btn-primary dur-btn">20m Fokus</button>
+              <button data-dur="1500" type="button" class="btn btn-sm btn-secondary dur-btn">25m Deep</button>
+              <button data-dur="300" type="button" class="btn btn-sm btn-secondary dur-btn">5m Atempause</button>
+            </div>
             <div id="timer-display" class="timer-big mono">20:00</div>
             <div class="pills">
               <button id="btn-timer-start" type="button" class="btn btn-primary">Sprint starten</button>
+              <button id="btn-timer-done" type="button" class="btn btn-secondary">✓ Abhaken</button>
               <button id="btn-timer-reset" type="button" class="btn btn-secondary">Reset</button>
             </div>
           </div>
@@ -736,17 +783,13 @@
     </section>
 
     <div class="footer-note mono">
-      ✨ Fühlen · Zero-Dep Offline PWA + Cloudflare Edge + Pixel 10a APK · <a href="https://nobis23-werkstatt.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:none;">nobis23-werkstatt.netlify.app</a>
+      ✨ Fühlen · Zero-Dep Offline Engine · <a href="https://nobis23-werkstatt.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:none;">nobis23-werkstatt.netlify.app</a>
     </div>
   </div>
 
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'wonderengine.local') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-    if (location.hostname === 'wonderengine.local') {
-      const dl = document.getElementById('btn-apk-dl');
-      if (dl) dl.classList.add('hidden');
     }
 
     // Theme toggle (Obsidian Pixel 10a default <-> High-Contrast Light)
@@ -1170,6 +1213,54 @@
       renderAlchemy();
     });
 
+    function copyTextSafe(txt, btnEl, okLabel) {
+      const orig = btnEl.textContent;
+      const done = () => { btnEl.textContent = okLabel; setTimeout(() => { btnEl.textContent = orig; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
+    document.getElementById('btn-copy-alchemy').addEventListener('click', (ev) => {
+      const res = getAlchemy(selA.value, selB.value);
+      const md = `# ${res.title}\n\n${res.breakthrough}\n\n## 5D-Scan\n${res.scan5d.map(s => '- ' + s).join('\n')}\n\n- **Syzygos:** ${res.syzygos}\n- **Nächster <30m Schritt:** ${res.nextStep}`;
+      copyTextSafe(md, ev.currentTarget, '✓ Kopiert!');
+    });
+
+    // Tab 1: Invariant Search
+    function escHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    document.getElementById('inp-inv-search').addEventListener('input', (ev) => {
+      const q = ev.target.value.trim().toLowerCase();
+      const box = document.getElementById('inv-search-results');
+      const cnt = document.getElementById('search-hit-count');
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        cnt.textContent = '24 Invarianten bereit';
+        return;
+      }
+      const hits = [];
+      PILLARS.forEach((p, idx) => {
+        p.invariants.forEach(inv => {
+          if (inv.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.lesson.toLowerCase().includes(q)) {
+            hits.push({ idx, short: p.short, inv });
+          }
+        });
+      });
+      cnt.textContent = `${hits.length} Treffer`;
+      box.classList.remove('hidden');
+      box.innerHTML = hits.length === 0
+        ? '<div class="subcard muted" style="font-size:12px;">Keine Invariante gefunden — probiere „Cache“, „Syzygos“, „LUFS“ oder „48h“.</div>'
+        : hits.slice(0, 8).map(h => `<button type="button" class="inv-item" data-jump-pillar="${h.idx}" style="width:100%; text-align:left; cursor:pointer;"><span class="badge-soft mono">${escHtml(h.short)}</span><span>${escHtml(h.inv)}</span></button>`).join('');
+      box.querySelectorAll('[data-jump-pillar]').forEach(b => {
+        b.addEventListener('click', () => { renderPillarDetail(Number(b.dataset.jumpPillar)); triggerPulse(); });
+      });
+    });
+
     // Tab 3A: si-algo + meta-denken
     function updateSiSim() {
       const conf = parseFloat(document.getElementById('sl-conf').value);
@@ -1247,10 +1338,16 @@
       document.getElementById(id).addEventListener('input', updateFinOps)
     );
 
-    // Tab 3C: Web Audio + 13-point ppalPos
-    let audioCtx = null, analyser = null, masterGain = null, activeNodes = [], isPlaying = false, currentPreset = 'schumann', scopeRaf = null;
+    // Tab 3C: Web Audio (6 Engines + dB Ceiling + Waveform/FFT) + 13-point ppalPos
+    let audioCtx = null, analyser = null, masterGain = null, activeNodes = [], isPlaying = false, currentPreset = 'schumann', scopeRaf = null, scopeMode = 'wave';
+
+    function currentTargetLinearGain() {
+      const db = Math.min(-6, Math.max(-30, parseFloat(document.getElementById('sl-audio-db').value || '-14')));
+      return Math.pow(10, db / 20);
+    }
 
     function stopAudio() {
+      const db = document.getElementById('sl-audio-db').value || '-14';
       if (masterGain && audioCtx) {
         masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
         masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
@@ -1261,7 +1358,7 @@
       }, 140);
       isPlaying = false;
       if (scopeRaf) cancelAnimationFrame(scopeRaf);
-      document.getElementById('btn-audio-toggle').textContent = '▶ Live-Klang starten (-12 dB)';
+      document.getElementById('btn-audio-toggle').textContent = `▶ Live-Klang starten (${db} dB)`;
       document.getElementById('audio-status').textContent = 'Gestoppt (stumm)';
       drawScopeIdle();
     }
@@ -1277,7 +1374,7 @@
 
       masterGain = audioCtx.createGain();
       masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      masterGain.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + 0.6);
+      masterGain.gain.linearRampToValueAtTime(currentTargetLinearGain(), audioCtx.currentTime + 0.5);
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 1024;
       masterGain.connect(analyser);
@@ -1292,6 +1389,22 @@
         oL.start(); oR.start();
         activeNodes.push(oL, oR, pL, pR);
         document.getElementById('audio-status').textContent = 'Aktiv: Schumann 7.83 Hz Binaural';
+      } else if (currentPreset === 'alpha10') {
+        const oL = audioCtx.createOscillator(), oR = audioCtx.createOscillator();
+        const pL = audioCtx.createStereoPanner(), pR = audioCtx.createStereoPanner();
+        oL.frequency.value = 196.0; oR.frequency.value = 206.0;
+        pL.pan.value = -0.80; pR.pan.value = 0.80;
+        oL.connect(pL).connect(masterGain); oR.connect(pR).connect(masterGain);
+        oL.start(); oR.start();
+        activeNodes.push(oL, oR, pL, pR);
+        document.getElementById('audio-status').textContent = 'Aktiv: 10.0 Hz Alpha-Flow (196/206 Hz)';
+      } else if (currentPreset === 'theta6') {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o1.frequency.value = 144.0; o2.frequency.value = 150.0; g.gain.value = 0.48;
+        o1.connect(g); o2.connect(g); g.connect(masterGain);
+        o1.start(); o2.start();
+        activeNodes.push(o1, o2, g);
+        document.getElementById('audio-status').textContent = 'Aktiv: 6.0 Hz Theta Monaural (Lautsprecher-fest)';
       } else if (currentPreset === 'phi') {
         const phi = 1.61803398875;
         [110, 110 * phi, 110 * phi * 0.5].forEach((f, idx) => {
@@ -1300,6 +1413,18 @@
           o.connect(g).connect(masterGain); o.start(); activeNodes.push(o, g);
         });
         document.getElementById('audio-status').textContent = 'Aktiv: Goldener Schnitt φ (110 × 1.618)';
+      } else if (currentPreset === 'brownshield') {
+        const sz = audioCtx.sampleRate * 3, buf = audioCtx.createBuffer(1, sz, audioCtx.sampleRate), d = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < sz; i++) {
+          const w = Math.random() * 2 - 1;
+          last = (last + 0.02 * w) / 1.02;
+          d[i] = last * 2.4;
+        }
+        const n = audioCtx.createBufferSource(), lp = audioCtx.createBiquadFilter(), ng = audioCtx.createGain();
+        n.buffer = buf; n.loop = true; lp.type = 'lowpass'; lp.frequency.value = 420; ng.gain.value = 0.75;
+        n.connect(lp).connect(ng).connect(masterGain); n.start(); activeNodes.push(n, lp, ng);
+        document.getElementById('audio-status').textContent = 'Aktiv: Brownian Deep-Shield (420 Hz Lowpass)';
       } else {
         const car = audioCtx.createOscillator(), lfo = audioCtx.createOscillator();
         const dep = audioCtx.createGain(), mod = audioCtx.createGain();
@@ -1309,7 +1434,7 @@
         document.getElementById('audio-status').textContent = 'Aktiv: 40 Hz Isochron (>35 Hz Guard)';
       }
 
-      if (document.getElementById('chk-pink').checked) {
+      if (document.getElementById('chk-pink').checked && currentPreset !== 'brownshield') {
         const sz = audioCtx.sampleRate * 2, buf = audioCtx.createBuffer(1, sz, audioCtx.sampleRate), d = buf.getChannelData(0);
         let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
         for (let i = 0; i < sz; i++) {
@@ -1328,6 +1453,18 @@
     }
 
     document.getElementById('btn-audio-toggle').addEventListener('click', () => isPlaying ? stopAudio() : buildAudioGraph());
+    document.getElementById('btn-scope-mode').addEventListener('click', () => {
+      scopeMode = scopeMode === 'wave' ? 'fft' : 'wave';
+      if (!isPlaying) drawScopeIdle();
+    });
+    document.getElementById('sl-audio-db').addEventListener('input', (ev) => {
+      const db = ev.target.value;
+      document.getElementById('val-audio-db').textContent = `${db} dB`;
+      if (!isPlaying) document.getElementById('btn-audio-toggle').textContent = `▶ Live-Klang starten (${db} dB)`;
+      if (isPlaying && masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(currentTargetLinearGain(), audioCtx.currentTime, 0.08);
+      }
+    });
     document.getElementById('chk-pink').addEventListener('change', () => { if (isPlaying) buildAudioGraph(); });
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1343,22 +1480,35 @@
       g.strokeStyle = cssVar('--border', '#2c3a52');
       g.beginPath(); g.moveTo(0, c.height/2); g.lineTo(c.width, c.height/2); g.stroke();
       g.fillStyle = cssVar('--muted', '#b6c2d6'); g.font = '12px ui-monospace, monospace'; g.textAlign = 'center';
-      g.fillText('Tippe „Live-Klang starten“ für Echtzeit-Oszilloskop', c.width/2, c.height/2 - 12);
+      g.fillText(`Modus: ${scopeMode === 'fft' ? 'FFT-Spektrum' : 'Wellenform'} · Tippe „Live-Klang starten“`, c.width/2, c.height/2 - 12);
     }
 
     function drawScopeLive() {
       if (!isPlaying || !analyser) return;
       const c = document.getElementById('scopeCanvas'), g = c.getContext('2d');
-      const buf = new Uint8Array(analyser.fftSize);
-      analyser.getByteTimeDomainData(buf);
       g.clearRect(0, 0, c.width, c.height);
-      g.strokeStyle = cssVar('--primary', '#38bdf8'); g.lineWidth = 2.2; g.beginPath();
-      const step = c.width / buf.length;
-      for (let i = 0; i < buf.length; i++) {
-        const y = ((buf[i] - 128) / 128) * (c.height * 0.42) + c.height / 2;
-        if (i === 0) g.moveTo(0, y); else g.lineTo(i * step, y);
+      if (scopeMode === 'fft') {
+        const bins = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(bins);
+        const count = 64;
+        const barW = (c.width / count) - 2;
+        g.fillStyle = cssVar('--primary', '#38bdf8');
+        for (let i = 0; i < count; i++) {
+          const val = bins[i] / 255;
+          const bh = Math.max(2, val * (c.height - 12));
+          g.fillRect(i * (barW + 2), c.height - bh, barW, bh);
+        }
+      } else {
+        const buf = new Uint8Array(analyser.fftSize);
+        analyser.getByteTimeDomainData(buf);
+        g.strokeStyle = cssVar('--primary', '#38bdf8'); g.lineWidth = 2.2; g.beginPath();
+        const step = c.width / buf.length;
+        for (let i = 0; i < buf.length; i++) {
+          const y = ((buf[i] - 128) / 128) * (c.height * 0.42) + c.height / 2;
+          if (i === 0) g.moveTo(0, y); else g.lineTo(i * step, y);
+        }
+        g.stroke();
       }
-      g.stroke();
       scopeRaf = requestAnimationFrame(drawScopeLive);
     }
 
@@ -1386,33 +1536,184 @@
       g.fillStyle = primary; g.fillText('4 Q A Peak', pad + 0.73*(w-pad*2), 14);
     }
 
-    // Tab 4: Sprint Timer
-    let timerSec = 20 * 60, timerHandle = null;
+    // Tab 4: Persistent Ein-Same-pro-Beet Board + 48h Ideenteich + Sprint Timer
+    const BEET_KEY = 'wonder_beet_v2';
+    const FORTY_EIGHT_H_MS = 48 * 3600 * 1000;
+    function loadBeetState() {
+      const fallback = {
+        spur2Title: 'NOBIS23 Releases & App-Feinschliff',
+        spur2Step: 'Einen klaren 20-Min-Baustein ohne Nebenbaustelle abschließen.',
+        spur3Title: 'mem(e).ory — 1-Tap Fokus-Anker (:23)',
+        completedSprints: 0,
+        activeSprintIdx: 0,
+        pond: [
+          { id: 'p1', text: 'mem(e).ory Namespace & Minimal-Reset-Karte', createdAt: Date.now() - 52 * 3600 * 1000 },
+          { id: 'p2', text: 'Live-MIDI Polyrhythmus-Generator', createdAt: Date.now() - 14 * 3600 * 1000 }
+        ],
+        sprints: [
+          { title: 'Haupt-Werk: Nächsten <20-Min-Meilenstein fertigstellen', sub: 'Voller Fokus auf Spur 2 ohne Tab-Wechsel' },
+          { title: '1 Engpass messen & gezielt lösen (Scale-It)', sub: 'Erst Zahlen erfassen, dann genau 1 Stelle schärfen' },
+          { title: 'Syzygos-Gegenprobe auf das heutige Ergebnis', sub: 'Prüfe ehrlich: Was könnte daran scheitern?' }
+        ]
+      };
+      try {
+        const raw = localStorage.getItem(BEET_KEY);
+        if (!raw) return fallback;
+        const p = JSON.parse(raw);
+        return { ...fallback, ...p, pond: Array.isArray(p.pond) ? p.pond : fallback.pond, sprints: Array.isArray(p.sprints) && p.sprints.length ? p.sprints : fallback.sprints };
+      } catch {
+        return fallback;
+      }
+    }
+    let beet = loadBeetState();
+    function saveBeet() {
+      try { localStorage.setItem(BEET_KEY, JSON.stringify(beet)); } catch {}
+    }
+
+    function renderBeetBoard() {
+      document.getElementById('inp-spur2-title').value = beet.spur2Title;
+      document.getElementById('inp-spur2-step').value = beet.spur2Step;
+      document.getElementById('inp-spur3-title').value = beet.spur3Title;
+      document.getElementById('sprint-streak-badge').textContent = `${beet.completedSprints} Sprints ✓`;
+      document.getElementById('pond-count-badge').textContent = `${beet.pond.length} im Teich`;
+
+      const pondEl = document.getElementById('pond-list');
+      pondEl.innerHTML = beet.pond.map((item) => {
+        const ageMs = Date.now() - item.createdAt;
+        const mature = ageMs >= FORTY_EIGHT_H_MS;
+        const hoursLeft = Math.max(1, Math.ceil((FORTY_EIGHT_H_MS - ageMs) / 3600000));
+        return `
+          <div class="inv-item" style="justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600;">${escHtml(item.text)}</div>
+              <div class="muted mono" style="font-size:10px;">${mature ? '✅ 48h-REIF — darf in Spur 3' : `⏳ Reift noch ${hoursLeft}h im Ideenteich`}</div>
+            </div>
+            <div class="pills" style="flex-shrink:0;">
+              ${mature ? `<button type="button" class="btn btn-sm btn-primary" data-promote-pond="${escHtml(item.id)}" style="padding:4px 8px; font-size:11px;">→ Spur 3</button>` : ''}
+              <button type="button" class="btn btn-sm btn-secondary" data-del-pond="${escHtml(item.id)}" style="padding:4px 8px; font-size:11px;">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      pondEl.querySelectorAll('[data-promote-pond]').forEach(b => {
+        b.addEventListener('click', () => {
+          const found = beet.pond.find(x => x.id === b.dataset.promotePond);
+          if (found) {
+            beet.spur3Title = found.text;
+            beet.pond = beet.pond.filter(x => x.id !== found.id);
+            saveBeet(); renderBeetBoard();
+          }
+        });
+      });
+      pondEl.querySelectorAll('[data-del-pond]').forEach(b => {
+        b.addEventListener('click', () => {
+          beet.pond = beet.pond.filter(x => x.id !== b.dataset.delPond);
+          saveBeet(); renderBeetBoard();
+        });
+      });
+
+      const choicesEl = document.getElementById('sprint-choices');
+      choicesEl.innerHTML = beet.sprints.map((sp, idx) => `
+        <label class="choice-card ${idx === beet.activeSprintIdx ? 'active' : ''}">
+          <input type="radio" name="sprint" value="${idx}" ${idx === beet.activeSprintIdx ? 'checked' : ''} />
+          <div style="flex:1;">
+            <strong>${escHtml(sp.title)}</strong>
+            <div class="muted">${escHtml(sp.sub)}</div>
+          </div>
+        </label>
+      `).join('');
+      choicesEl.querySelectorAll('input[name="sprint"]').forEach(r => {
+        r.addEventListener('change', () => {
+          beet.activeSprintIdx = Number(r.value);
+          saveBeet();
+          renderBeetBoard();
+        });
+      });
+    }
+
+    ['inp-spur2-title', 'inp-spur2-step', 'inp-spur3-title'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        beet.spur2Title = document.getElementById('inp-spur2-title').value;
+        beet.spur2Step = document.getElementById('inp-spur2-step').value;
+        beet.spur3Title = document.getElementById('inp-spur3-title').value;
+        saveBeet();
+      });
+    });
+
+    document.getElementById('btn-pond-add').addEventListener('click', () => {
+      const inp = document.getElementById('inp-pond-new');
+      const v = inp.value.trim();
+      if (!v) return;
+      beet.pond.unshift({ id: 'p_' + Date.now().toString(36), text: v, createdAt: Date.now() });
+      inp.value = '';
+      saveBeet(); renderBeetBoard();
+    });
+
+    document.getElementById('btn-sprint-add').addEventListener('click', () => {
+      const inp = document.getElementById('inp-sprint-new');
+      const v = inp.value.trim();
+      if (!v) return;
+      beet.sprints.unshift({ title: v, sub: 'Eigener <30-Min-Sprint' });
+      beet.activeSprintIdx = 0;
+      inp.value = '';
+      saveBeet(); renderBeetBoard();
+    });
+
+    document.getElementById('btn-export-md').addEventListener('click', (ev) => {
+      const activeSp = beet.sprints[beet.activeSprintIdx] || beet.sprints[0];
+      const md = [
+        '# Wonder Engine · Ein Same pro Beet',
+        `- **Spur 2 (Haupt-Werk):** ${beet.spur2Title}`,
+        `- **Nächster Schritt:** ${beet.spur2Step}`,
+        `- **Spur 3 (Abenteuer):** ${beet.spur3Title}`,
+        `- **Aktiver Sprint:** ${activeSp ? activeSp.title : ''} (${beet.completedSprints} abgeschlossen)`,
+        `- **48h-Ideenteich (${beet.pond.length}):** ${beet.pond.map(p => p.text).join(' | ')}`
+      ].join('\n');
+      copyTextSafe(md, ev.currentTarget, '✓ Board kopiert!');
+    });
+
+    let baseDurationSec = 20 * 60, timerSec = 20 * 60, timerHandle = null;
     function renderTimer() {
       document.getElementById('timer-display').textContent = `${String(Math.floor(timerSec/60)).padStart(2,'0')}:${String(timerSec%60).padStart(2,'0')}`;
     }
+    function completeSprint() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      beet.completedSprints += 1;
+      saveBeet();
+      renderBeetBoard();
+      if (isPlaying) stopAudio();
+      document.getElementById('btn-timer-start').textContent = 'Geschafft! ✓';
+    }
+    document.querySelectorAll('.dur-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+        baseDurationSec = Number(btn.dataset.dur);
+        timerSec = baseDurationSec;
+        document.querySelectorAll('.dur-btn').forEach(b => {
+          b.classList.toggle('btn-primary', b === btn);
+          b.classList.toggle('btn-secondary', b !== btn);
+        });
+        document.getElementById('btn-timer-start').textContent = 'Sprint starten';
+        renderTimer();
+      });
+    });
     document.getElementById('btn-timer-start').addEventListener('click', () => {
       const b = document.getElementById('btn-timer-start');
       if (timerHandle) { clearInterval(timerHandle); timerHandle = null; b.textContent = 'Weiterführen'; }
       else {
+        if (timerSec <= 0) timerSec = baseDurationSec;
         b.textContent = 'Pausieren';
         timerHandle = setInterval(() => {
-          if (timerSec > 0) { timerSec -= 1; renderTimer(); }
-          else { clearInterval(timerHandle); timerHandle = null; b.textContent = 'Geschafft! ✓'; }
+          if (timerSec > 1) { timerSec -= 1; renderTimer(); }
+          else { timerSec = 0; renderTimer(); completeSprint(); }
         }, 1000);
       }
     });
+    document.getElementById('btn-timer-done').addEventListener('click', completeSprint);
     document.getElementById('btn-timer-reset').addEventListener('click', () => {
       if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
-      timerSec = 20 * 60; renderTimer();
+      timerSec = baseDurationSec; renderTimer();
       document.getElementById('btn-timer-start').textContent = 'Sprint starten';
-    });
-    document.querySelectorAll('input[name="sprint"]').forEach(r => {
-      r.addEventListener('change', () => {
-        document.querySelectorAll('#sprint-choices .choice-card').forEach(lbl =>
-          lbl.classList.toggle('active', lbl.querySelector('input').checked)
-        );
-      });
     });
 
     // Init
@@ -1422,6 +1723,7 @@
     updateFinOps();
     drawPpalCurve();
     drawScopeIdle();
+    renderBeetBoard();
     renderTimer();
     requestAnimationFrame(drawConstellation);
   </script>

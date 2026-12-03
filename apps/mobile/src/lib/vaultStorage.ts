@@ -10,6 +10,7 @@ export interface AppSettings {
   firebaseProjectId: string;
   geminiApiKey: string;
   hapticsEnabled: boolean;
+  onlineEnrichmentEnabled: boolean;
 }
 
 export interface PersistedWorkspace {
@@ -57,6 +58,7 @@ function createDefaultSettings(): AppSettings {
     firebaseProjectId: "",
     geminiApiKey: "",
     hapticsEnabled: true,
+    onlineEnrichmentEnabled: true,
   };
 }
 

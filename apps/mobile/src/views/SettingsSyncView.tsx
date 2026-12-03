@@ -239,6 +239,20 @@ export default function SettingsSyncView({
             />
           </label>
         </div>
+        <label className="flex items-center justify-between gap-3 text-xs text-slate-200 pt-1.5 border-t border-slate-800/80">
+          <div>
+            <div className="font-medium text-white">Online-Anreicherung (PubChem / OpenAlex)</div>
+            <div className="text-[10px] text-slate-400">
+              Wenn aus, sendet ORACLE 2035 keinerlei Suchbegriffe ins Netz und nutzt nur Offline-Referenzdaten.
+            </div>
+          </div>
+          <input
+            type="checkbox"
+            checked={s.onlineEnrichmentEnabled}
+            onChange={(e) => onUpdateSettings({ ...s, onlineEnrichmentEnabled: e.target.checked })}
+            className="accent-teal shrink-0"
+          />
+        </label>
         <label className="flex items-center justify-between text-xs text-slate-300 pt-1">
           <span>Android Haptik bei Ziel / Falle</span>
           <input

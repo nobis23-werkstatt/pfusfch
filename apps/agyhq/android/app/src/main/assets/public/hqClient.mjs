@@ -37,6 +37,14 @@ export const SKILL_LAUNCHERS = [
   { id: "permission-allowlist", title: "Allowlist Härtung", prompt: "Prüfe Berechtigungen mit permission-allowlist auf gefährliche Wildcards." },
   { id: "ein-same-pro-beet", title: "Fokus-Wächter (<30m)", prompt: "Aktiviere ein-same-pro-beet und destilliere genau einen nächsten <30-Min-Schritt." },
   { id: "evolve-it", title: "Evolve-It Mutation", prompt: "Starte evolve-it: Röntgen, Engpass-Fokus, Varianten-Vergleich und Gegenprobe." },
+  { id: "scale-it", title: "Scale-It ×2 Welle", prompt: "Starte /scale-it -2: Ausgangslage messen, Engpass lösen und Faktor belegen." },
+  { id: "oracle-first-exploration", title: "Oracle-First BFS", prompt: "Baue ein Headless-Orakel, kalibriere 3 Fälle und suche Fallen per BFS." },
+  { id: "prompt-cache-check", title: "Prompt-Cache Lint", prompt: "Prüfe Request-Aufbau mit prompt-cache-check auf Breakpoints und Zeitstempel." },
+  { id: "variant-arena", title: "Variant-Arena A/B", prompt: "Vergleiche zwei Kandidaten deterministisch per variant-arena Benchmark." },
+  { id: "frequenz-labor-builder", title: "Frequenz-Labor Preset", prompt: "Erzeuge ein Phasen-stabiles Klang-Preset mit Evidenzstufe A–D." },
+  { id: "release-kit-builder", title: "Release-Kit Paket", prompt: "Erstelle zweisprachige Release-Metadaten ohne halluzinierte ISRCs." },
+  { id: "shop-csv-analyst", title: "Shop-CSV Auswertung", prompt: "Werte Verkaufs-CSVs PII-frei und währungsgetrennt per shop-csv-analyst aus." },
+  { id: "unified-memory-sync", title: "Memory-Sync Quarantäne", prompt: "Synchronisiere KI-Exporte mit Geheimnis-Quarantäne per unified-memory-sync." },
 ];
 
 export const MCP_CATALOG = [
@@ -89,7 +97,81 @@ export const DEFAULT_LOCAL_BLUEPRINTS = [
     template: "Prüfe {{target}} mit permission-allowlist und prompt-cache-check auf Wildcards und Zeitstempel-Leaks.",
     defaultVars: { target: "alle aktiven Skills & Rules" },
   },
+  {
+    id: "bp_evolve_distill",
+    title: "🧬 Evolve-It Rückwärtsdestillation",
+    category: "Evolution",
+    model: "pro",
+    tags: ["agyhq-pixel", "evolve-it"],
+    template: "/evolve-it Vermiss {{target}} per Baseline, löse den höchsten Engpass ohne Invariantenbruch und führe die Gegenprobe aus.",
+    defaultVars: { target: "apps/play-store-ready" },
+  },
+  {
+    id: "bp_scale_wave",
+    title: "📈 Scale-It ×2 Effizienzwelle",
+    category: "Skalierung",
+    model: "pro",
+    tags: ["agyhq-pixel", "scale-it"],
+    template: "/scale-it -2 Fokus auf {{target}} — erst messen, Engpass lösen, dann Faktor belegen.",
+    defaultVars: { target: "Umfang & Effizienz" },
+  },
+  {
+    id: "bp_oracle_bughunt",
+    title: "🔮 Oracle-First Fallen-Suche",
+    category: "Qualität",
+    model: "pro",
+    tags: ["agyhq-pixel", "oracle"],
+    template: "/oracle-first-exploration Extrahiere ein schnelles Headless-Orakel für {{target}}, kalibriere 3 Fälle und prüfe Fallen per BFS.",
+    defaultVars: { target: "den kritischen Kernpfad" },
+  },
+  {
+    id: "bp_play_preflight",
+    title: "📦 Play-Store AAB Preflight",
+    category: "Release",
+    model: "flash",
+    tags: ["android", "play-store"],
+    template: "Prüfe {{target}} auf targetSdk 36, Berechtigungs-Minimierung, Backup-Ausschlüsse und jarsigner-Zertifikat.",
+    defaultVars: { target: "alle Android Release-Bundles" },
+  },
 ];
+
+/**
+ * Validates that cleartext HTTP is restricted strictly to loopback, RFC1918 LAN,
+ * `.local`/`.ts.net`, or Tailscale CGNAT (`100.64.0.0/10`), while public hosts require HTTPS.
+ */
+export function validateBridgeUrlSecurity(rawUrl) {
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed) return { ok: true, normalized: "" };
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { ok: false, reason: "Ungültige Bridge-URL (z. B. http://192.168.178.25:4747)" };
+  }
+  if (parsed.protocol === "https:") {
+    return { ok: true, normalized: trimmed.replace(/\/+$/, "") };
+  }
+  if (parsed.protocol !== "http:") {
+    return { ok: false, reason: "Nur http:// (LAN/Tailscale) oder https:// erlaubt" };
+  }
+  const host = parsed.hostname.toLowerCase();
+  const isLoopback = host === "localhost" || host === "::1" || /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host);
+  const isRfc1918 =
+    /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host);
+  const cgnatMatch = /^100\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(host);
+  const isTailscaleCgnat = Boolean(cgnatMatch && Number(cgnatMatch[1]) >= 64 && Number(cgnatMatch[1]) <= 127);
+  const isPrivateMdnsOrTs = host.endsWith(".local") || host.endsWith(".ts.net") || host.endsWith(".internal") || host.endsWith(".lan");
+
+  if (isLoopback || isRfc1918 || isTailscaleCgnat || isPrivateMdnsOrTs) {
+    return { ok: true, normalized: trimmed.replace(/\/+$/, "") };
+  }
+  return {
+    ok: false,
+    reason: "Unverschlüsseltes HTTP ist nur im privaten Heim-WLAN oder Tailscale-VPN erlaubt — nutze https:// für öffentliche Server.",
+  };
+}
 
 export function escapeHtml(str) {
   return String(str ?? "")

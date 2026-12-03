@@ -112,11 +112,32 @@ export const wealthPceCartridge: OracleCartridge<WealthState> = {
       subtitle: "Vergleicht Preiserhöhung vs. Eitelkeits-Reichweite",
       payload: { monthlyIncomeEur: 3100, fixedCostsEur: 1600, debtBalanceEur: 0, targetFreeCashflowEur: 1900, maxLossEur: 400 },
     },
+    {
+      id: "freelance-buffer",
+      title: "Freelancer 3-Monats-Notgroschen (+1.400 €/Mo)",
+      subtitle: "Abo-Schnitt + 15 % Tagessatz-Anpassung ohne Fremdkapital",
+      payload: { monthlyIncomeEur: 2800, fixedCostsEur: 1650, debtBalanceEur: 900, targetFreeCashflowEur: 1400, maxLossEur: 250 },
+    },
+    {
+      id: "studio-release",
+      title: "Indie-Studio Katalog-Hebel (+1.200 €/Mo)",
+      subtitle: "Kombiniert Fixkosten-Disziplin mit 30-Tage-Produktlaunch",
+      payload: { monthlyIncomeEur: 2200, fixedCostsEur: 1350, debtBalanceEur: 0, targetFreeCashflowEur: 1200, maxLossEur: 350 },
+    },
+    {
+      id: "zero-buffer-trap",
+      title: "Null-Puffer Produktlaunch (Risiko-Falle)",
+      subtitle: "Zeigt warum Launch unter 150 € Reserve gestoppt wird",
+      payload: { monthlyIncomeEur: 1900, fixedCostsEur: 1820, debtBalanceEur: 1500, targetFreeCashflowEur: 900, maxLossEur: 80 },
+    },
   ],
   calibrations: [
     { id: "cal-debt", label: "Standard-Waterfall erreicht schuldenfreies Ziel", expectedFound: true, payload: { monthlyIncomeEur: 2400, fixedCostsEur: 1550, debtBalanceEur: 2800, targetFreeCashflowEur: 950, maxLossEur: 300 } },
     { id: "cal-gap", label: "Unterdeckung verhindert ungedeckten Hebel als Falle", expectedFound: false, expectedTrapCountMin: 1, payload: { monthlyIncomeEur: 1200, fixedCostsEur: 1500, debtBalanceEur: 3000, targetFreeCashflowEur: 800, maxLossEur: 100 } },
     { id: "cal-decoy", label: "Vanity-Reichweite ohne Cashflow als Köder markiert", expectedFound: true, expectedDecoyCountMin: 1, payload: { monthlyIncomeEur: 3100, fixedCostsEur: 1600, debtBalanceEur: 0, targetFreeCashflowEur: 1850, maxLossEur: 400 } },
+    { id: "cal-free", label: "Freelancer-Szenario erreicht +1.400 €/Mo Zielpfad", expectedFound: true, payload: { monthlyIncomeEur: 2800, fixedCostsEur: 1650, debtBalanceEur: 900, targetFreeCashflowEur: 1400, maxLossEur: 250 } },
+    { id: "cal-studio", label: "Indie-Studio erreicht +1.200 €/Mo ohne Verschuldung", expectedFound: true, payload: { monthlyIncomeEur: 2200, fixedCostsEur: 1350, debtBalanceEur: 0, targetFreeCashflowEur: 1200, maxLossEur: 350 } },
+    { id: "cal-zbuf", label: "Unter-150-EUR-Reserve meldet Launch-Falle", expectedFound: true, expectedTrapCountMin: 1, payload: { monthlyIncomeEur: 1900, fixedCostsEur: 1400, debtBalanceEur: 0, targetFreeCashflowEur: 750, maxLossEur: 80 } },
   ],
   buildGoalContract(payload): GoalSignalContract {
     const sc = parseScenario(payload);

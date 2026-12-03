@@ -15,6 +15,7 @@ export type WorkerRequest =
       payload: Record<string, unknown>;
       edgeBaseUrl?: string;
       edgeAuthToken?: string;
+      allowOnline?: boolean;
       maxDepth?: number;
       maxNodes?: number;
       godMode?: boolean;
@@ -37,6 +38,7 @@ export type WorkerRequest =
       cartridgeId: string;
       edgeBaseUrl?: string;
       edgeAuthToken?: string;
+      allowOnline?: boolean;
     }
   | { type: "ABORT"; runId: string };
 
@@ -59,6 +61,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       const adapter = await cartridge.createAdapter(msg.payload, {
         edgeBaseUrl: msg.edgeBaseUrl,
         edgeAuthToken: msg.edgeAuthToken,
+        allowOnline: msg.allowOnline !== false,
       });
 
       if (msg.godMode) {
@@ -131,7 +134,8 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
         snapshot.tickCount,
         msg.godMode,
         msg.edgeBaseUrl,
-        msg.edgeAuthToken
+        msg.edgeAuthToken,
+        msg.allowOnline !== false
       );
       self.postMessage({ type: "AUTO_DONE", runId: msg.runId, snapshot, combo });
     } catch (err) {

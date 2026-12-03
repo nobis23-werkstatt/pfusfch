@@ -152,6 +152,6 @@ export interface OracleCartridge<TState = Record<string, unknown>> {
   buildGoalContract: (payload: Record<string, unknown>) => GoalSignalContract;
   createAdapter: (
     payload: Record<string, unknown>,
-    options?: { edgeBaseUrl?: string; edgeAuthToken?: string }
+    options?: { edgeBaseUrl?: string; edgeAuthToken?: string; allowOnline?: boolean }
   ) => Promise<OracleAdapter<TState, string>> | OracleAdapter<TState, string>;
 }

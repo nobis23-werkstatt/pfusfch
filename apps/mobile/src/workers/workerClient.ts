@@ -35,6 +35,7 @@ export async function runOracleInWorker(params: {
   payload: Record<string, unknown>;
   edgeBaseUrl?: string;
   edgeAuthToken?: string;
+  allowOnline?: boolean;
   maxNodes?: number;
   maxDepth?: number;
   godMode?: boolean;
@@ -53,6 +54,7 @@ export async function runOracleInWorker(params: {
     const adapter = await cartridge.createAdapter(params.payload, {
       edgeBaseUrl: params.edgeBaseUrl,
       edgeAuthToken: params.edgeAuthToken,
+      allowOnline: params.allowOnline !== false,
     });
     if (params.godMode) {
       const collapsed = await collapseNondeterministicOracle(adapter as never, {
@@ -132,6 +134,7 @@ export async function runAutoTicksInWorker(params: {
   cartridgeId: string;
   edgeBaseUrl?: string;
   edgeAuthToken?: string;
+  allowOnline?: boolean;
 }): Promise<{ snapshot: AutoEvolutionSnapshot; combo: CartridgeComboCandidate }> {
   const worker = getWorker();
   const runId = `auto-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -146,7 +149,8 @@ export async function runAutoTicksInWorker(params: {
       snapshot.tickCount,
       params.godMode,
       params.edgeBaseUrl,
-      params.edgeAuthToken
+      params.edgeAuthToken,
+      params.allowOnline !== false
     );
     return { snapshot, combo };
   }

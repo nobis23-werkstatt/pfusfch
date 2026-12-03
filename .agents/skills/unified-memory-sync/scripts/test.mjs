@@ -61,9 +61,11 @@ test("scanPath durchsucht auch .zip- und .html-Dateien ohne externe Abhängigkei
   try {
     fs.writeFileSync(path.join(tmp, "export.zip"), buildStoredZip("auth.json", '{"apiKeyHash":"abcdef1234567890"}'));
     fs.writeFileSync(path.join(tmp, "page.html"), "<script>const SECRET_TOKEN = 'mysecretvalue99999';</script>");
+    fs.writeFileSync(path.join(tmp, "config.json"), '{"title":"safe note","api_key":"live_secret_value_12345"}');
     const hits = scanPath(tmp);
     assert.ok(hits.some((h) => h.file.includes("export.zip::auth.json") && h.kind === "env-secret"));
     assert.ok(hits.some((h) => h.file.includes("page.html") && h.kind === "env-secret"));
+    assert.ok(hits.some((h) => h.file.includes("config.json") && h.kind === "env-secret"));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

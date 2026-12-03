@@ -28,7 +28,7 @@ ORACLE 2035 is a pocket workbench for exploring decision problems the systematic
 
 WHAT YOU CAN DO
 
-• Oracle search – pick a cartridge, run a parallel breadth-first search and get the shortest path to the goal plus every trap, decoy and dead action it found. Five built-in cartridges: bio-chemistry look-ups, cash-flow planning, source and truth checking, architecture scaling and the Genesis lab.
+• Oracle search – pick a cartridge, run a parallel breadth-first search and get the shortest path to the goal plus every trap, decoy and dead action it found. Five built-in cartridges: biochemical look-ups, cash-flow planning, source and truth checking, architecture scaling and the Genesis lab.
 • GENESIS lab – evolve prompts, hooks, skills, workflows and agents across 6 species with 6 evolution operators, run a 12-round recursive evolution and export the result in 12 formats (SKILL.md, rule files, hooks JSON, workflow script, TSV and more).
 • Scale-It radar – measure a project on 5 axes and see which bottleneck to fix first.
 • Self-Improve vault – every skill text is protected by a SHA-256 fingerprint. Changes need logged evidence, the protected invariant block cannot be altered, and a regression rolls back automatically.
@@ -44,7 +44,7 @@ BUILT FOR PRIVACY
 
 GOOD TO KNOW
 
-• Results are decision aids, not facts. The bio-chemistry and truth-checking cartridges are demonstrations of an exploration method and are not medical, legal or financial advice. Always verify important findings in the primary source.
+• Results are decision aids, not facts. The biochemical and truth-checking cartridges are demonstrations of an exploration method and are not medical, legal or financial advice. Always verify important findings in the primary source.
 • Offline demo data is included, so every cartridge works without a connection.
 • Requires Android 5.1 or newer.
 

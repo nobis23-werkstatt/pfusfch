@@ -55,18 +55,14 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        settings.setSupportMultipleWindows(false);
 
         webView.addJavascriptInterface(new AgyHqNativeBridge(this), "AgyHqNativeBridge");
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
-                Uri origin = request.getOrigin();
-                if (origin != null && VIRTUAL_HOST.equalsIgnoreCase(origin.getHost())) {
-                    runOnUiThread(() -> request.grant(request.getResources()));
-                } else {
-                    request.deny();
-                }
+                request.deny();
             }
         });
 

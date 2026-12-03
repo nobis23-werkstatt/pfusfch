@@ -24,7 +24,7 @@ const SECRET_RULES = [
   ["github-token", /\bgh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}/],
   ["google-api-key", /\bAIza[0-9A-Za-z_-]{35}\b/],
   ["jwt-token", /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/],
-  ["env-secret", /\b([a-z0-9_]*?(?:api[_-]?key|secret|token|passwor[dt]|seed[_ -]?phrase|mnemonic|private[_-]?key|apikeyhash))\b\s*[:=]\s*['"]?[A-Za-z0-9_./+-]{10,}/i],
+  ["env-secret", /\b([a-z0-9_]*?(?:api[_-]?key|secret|token|passwor[dt]|seed[_ -]?phrase|mnemonic|private[_-]?key|apikeyhash))\b["']?\s*[:=]\s*['"]?[A-Za-z0-9_./+-]{10,}/i],
   ["iban", /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b/],
   ["local-user-path", /(?:[A-Za-z]:\\Users\\[A-Za-z0-9_.-]+|\/(?:Users|home)\/[A-Za-z0-9_.-]+\/)/],
   [

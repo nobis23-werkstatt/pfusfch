@@ -18,12 +18,15 @@ import { DEFAULT_BLUEPRINTS, renderBlueprintPrompt } from "../bridge/blueprints.
 import { readBrainArtifactContent, readBrainTranscript } from "../bridge/lsClient.mjs";
 import { createAgyHqServer } from "../bridge/server.mjs";
 import {
+  DEFAULT_LOCAL_BLUEPRINTS,
   HARDWARE_PROFILE,
+  SKILL_LAUNCHERS,
   bridgeFetch,
   checkCommandLocal,
   defaultClientState,
   extractPairingFromText,
   loadClientState,
+  validateBridgeUrlSecurity,
 } from "../src/hqClient.mjs";
 import { syncAndroidAssets } from "../scripts/sync-android.mjs";
 import { scanTransformation } from "../../.agents/skills/transform-it/scripts/transform-audit.mjs";
@@ -272,4 +275,34 @@ test("10. Transform-It Invariant: zero legacy residuals WITHOUT --exclude & exec
   });
   assert.deepEqual(audit.residualHits, []);
   assert.deepEqual(audit.missingAnchors, []);
+});
+
+test("11. Play Store Security: no RECORD_AUDIO, Speech <queries>, Backup exclusions, and Android 15 onTimeout", () => {
+  const manifest = fs.readFileSync(path.join(AGYHQ_ROOT, "android", "app", "src", "main", "AndroidManifest.xml"), "utf8");
+  assert.doesNotMatch(manifest, /RECORD_AUDIO/, "RECORD_AUDIO must not be declared for RecognizerIntent");
+  assert.match(manifest, /android\.speech\.action\.RECOGNIZE_SPEECH/, "Android 11+ speech intent visibility required");
+  assert.match(manifest, /android:dataExtractionRules="@xml\/data_extraction_rules"/);
+  assert.match(manifest, /android:fullBackupContent="@xml\/backup_rules"/);
+
+  const fgs = fs.readFileSync(
+    path.join(AGYHQ_ROOT, "android", "app", "src", "main", "java", "dev", "paul1064", "agyhq", "AgyHqTelemetryService.java"),
+    "utf8"
+  );
+  assert.match(fgs, /public void onTimeout\(int startId,\s*int fgsType\)/, "Android 15 dataSync 6h timeout handler required");
+  assert.match(fgs, /FOREGROUND_SERVICE_TYPE_DATA_SYNC/);
+
+  const appJs = fs.readFileSync(path.join(AGYHQ_ROOT, "src", "app.mjs"), "utf8");
+  assert.doesNotMatch(appJs, /webkitSpeechRecognition/, "must not use direct WebView microphone capture");
+});
+
+test("12. Cleartext Guard & 2x Blueprint/Skill Scale", () => {
+  assert.equal(validateBridgeUrlSecurity("http://192.168.178.25:4747").ok, true);
+  assert.equal(validateBridgeUrlSecurity("http://100.90.12.4:4747").ok, true);
+  assert.equal(validateBridgeUrlSecurity("http://my-pc.tailnet.ts.net:4747").ok, true);
+  assert.equal(validateBridgeUrlSecurity("https://bridge.example.com").ok, true);
+  assert.equal(validateBridgeUrlSecurity("http://public.example.com:4747").ok, false);
+
+  assert.equal(DEFAULT_LOCAL_BLUEPRINTS.length, 8);
+  assert.equal(SKILL_LAUNCHERS.length, 16);
+  assert.equal(DEFAULT_BLUEPRINTS.length, 10);
 });

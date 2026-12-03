@@ -84,6 +84,7 @@ export default function App() {
           cartridgeId,
           edgeBaseUrl: workspace.settings.edgeBaseUrl || undefined,
           edgeAuthToken: workspace.settings.edgeAuthToken || undefined,
+          allowOnline: workspace.settings.onlineEnrichmentEnabled,
         });
         const now = Date.now();
         lastTickAtRef.current = now;
@@ -226,6 +227,16 @@ export default function App() {
             onSelectCartridge={setCartridgeId}
             edgeBaseUrl={workspace.settings.edgeBaseUrl}
             edgeAuthToken={workspace.settings.edgeAuthToken}
+            onlineEnrichmentEnabled={workspace.settings.onlineEnrichmentEnabled}
+            onToggleOnlineEnrichment={() =>
+              persistWorkspace({
+                ...workspace,
+                settings: {
+                  ...workspace.settings,
+                  onlineEnrichmentEnabled: !workspace.settings.onlineEnrichmentEnabled,
+                },
+              })
+            }
             hapticsEnabled={workspace.settings.hapticsEnabled}
             godMode={godMode}
             autoEnabled={autoEnabled}

@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import type { Atom3D, BioChemEntity } from "@oracle/cartridges";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { computeCnsMpoHeuristic, computeLipinskiPassCount, type Atom3D, type BioChemEntity } from "@oracle/cartridges";
 
 interface MoleculeViewer3DProps {
   entity: BioChemEntity;
@@ -47,6 +47,8 @@ export default function MoleculeViewer3D({ entity }: MoleculeViewer3DProps) {
   const [autoSpin, setAutoSpin] = useState(true);
   const [colorByPlddt, setColorByPlddt] = useState(!!entity.uniprotId);
   const dragRef = useRef<{ x: number; y: number } | null>(null);
+  const mpo = useMemo(() => computeCnsMpoHeuristic(entity), [entity]);
+  const lipinski = useMemo(() => computeLipinskiPassCount(entity), [entity]);
 
   useEffect(() => {
     setColorByPlddt(!!entity.uniprotId);
@@ -168,6 +170,30 @@ export default function MoleculeViewer3D({ entity }: MoleculeViewer3DProps) {
         <div className="bg-slate-900/80 rounded-lg py-1">TPSA {entity.tpsa}</div>
         <div className="bg-slate-900/80 rounded-lg py-1">pLDDT {entity.plddtMean}</div>
         <div className="bg-slate-900/80 rounded-lg py-1">Bio {entity.bioavailabilityPct}%</div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-1.5 text-[10px] font-mono text-center">
+        <div className="bg-teal/10 border border-teal/30 rounded-lg py-1 text-teal">
+          MPO {mpo}/6
+        </div>
+        <div className="bg-slate-900/80 border border-slate-800 rounded-lg py-1 text-slate-200">
+          Lipinski {lipinski}/4 · XLogP {entity.xLogP}
+        </div>
+        <div
+          className={`rounded-lg py-1 border ${
+            entity.painsAlerts.length === 0
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              : "bg-rose-500/15 border-rose-500/40 text-rose-300"
+          }`}
+        >
+          {entity.painsAlerts.length === 0 ? "0 PAINS" : `${entity.painsAlerts.length} PAINS`}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+        <span className="truncate">SMILES: {entity.smiles}</span>
+        <span className="shrink-0 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+          {entity.source === "live-api" ? "Live API" : "Offline"}
+        </span>
       </div>
     </div>
   );

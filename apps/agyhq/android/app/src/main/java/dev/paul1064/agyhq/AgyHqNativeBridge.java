@@ -59,7 +59,15 @@ public class AgyHqNativeBridge {
             speechIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             speechIntent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.GERMANY.toLanguageTag());
             speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, "agyHQ Sprachbefehl (Google Pixel 10a)");
-            activity.runOnUiThread(() -> activity.startActivityForResult(speechIntent, REQ_VOICE_DICTATION));
+            if (speechIntent.resolveActivity(context.getPackageManager()) == null) {
+                return false;
+            }
+            activity.runOnUiThread(() -> {
+                try {
+                    activity.startActivityForResult(speechIntent, REQ_VOICE_DICTATION);
+                } catch (Exception ignored) {
+                }
+            });
             return true;
         } catch (Exception e) {
             return false;

@@ -12,6 +12,7 @@ import {
   syncNativeDaemon,
   triggerHaptic,
   trimLocalCaches,
+  validateBridgeUrlSecurity,
 } from "./hqClient.mjs";
 import { renderCommandView } from "./views/commandView.mjs";
 import { renderSessionsView } from "./views/sessionsView.mjs";
@@ -463,25 +464,21 @@ function attachDelegatedListeners(root) {
       render();
     }
     if (action === "voice-dictate" || action === "quick-voice") {
-      if (window.AgyHqNativeBridge?.startVoiceInput && window.AgyHqNativeBridge.startVoiceInput()) {
-        return showToast("🎙️ Pixel Sprachaufnahme gestartet...", "tap");
+      if (window.AgyHqNativeBridge) {
+        if (window.AgyHqNativeBridge.startVoiceInput && window.AgyHqNativeBridge.startVoiceInput()) {
+          return showToast("🎙️ System-Spracherkennung gestartet...", "tap");
+        }
+        return showToast("⚠️ Keine Android-Spracherkennung gefunden — bitte Gboard-Mikrofon nutzen oder tippen.", "warn");
       }
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) return showToast("Nutze das Pixel Gboard-Sprachmikrofon.", "warn");
-      const rec = new SpeechRec();
-      rec.lang = "de-DE";
-      state.dictating = true;
-      render();
-      rec.onresult = (e) => {
-        const txt = e.results?.[0]?.[0]?.transcript || "";
-        if (txt) state.missionPrompt = (state.missionPrompt ? `${state.missionPrompt} ` : "") + txt;
-      };
-      rec.onend = () => {
-        state.dictating = false;
-        render();
-      };
-      rec.start();
-      return;
+      return showToast("🎙️ Nutze das System-Tastaturmikrofon zum Diktieren.", "tap");
+    }
+    if (action === "copy-prompt") {
+      const txt = state.missionPrompt.trim();
+      if (!txt) return showToast("Prompt-Feld ist leer.", "warn");
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      return showToast("📋 Cache-sicherer Prompt kopiert!", "success");
     }
     if (action === "dispatch-mission") return void dispatchMission();
     if (action === "save-blueprint") {
@@ -655,8 +652,15 @@ function attachDelegatedListeners(root) {
     }
 
     if (action === "save-bridge") {
-      state.client.bridgeUrl = state.bridgeUrlInput.trim() || state.client.bridgeUrl;
-      state.client.fallbackSimUrl = state.fallbackSimUrlInput.trim();
+      const candPrimary = state.bridgeUrlInput.trim() || state.client.bridgeUrl;
+      const candSim = state.fallbackSimUrlInput.trim();
+      const checkPrimary = validateBridgeUrlSecurity(candPrimary);
+      if (!checkPrimary.ok) return showToast(`⛔ ${checkPrimary.reason}`, "warn");
+      const checkSim = validateBridgeUrlSecurity(candSim);
+      if (!checkSim.ok) return showToast(`⛔ Fallback-URL: ${checkSim.reason}`, "warn");
+
+      state.client.bridgeUrl = checkPrimary.normalized;
+      state.client.fallbackSimUrl = checkSim.normalized;
       state.client.adminToken = state.adminTokenInput.trim();
       state.client.deviceLabel = state.deviceLabelInput.trim() || "Paul-Pixel-10a-Obsidian";
       saveClientState(state.client);

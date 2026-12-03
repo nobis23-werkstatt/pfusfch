@@ -22,15 +22,37 @@ export function computeCnsMpoHeuristic(e: BioChemEntity): number {
   return Number(Math.min(6, score).toFixed(2));
 }
 
+const LIVE_BIOCHEM_CACHE = new Map<string, BioChemEntity>();
+
+export function computeLipinskiPassCount(e: BioChemEntity): number {
+  let ok = 0;
+  if (e.mw <= 500) ok++;
+  if (e.xLogP <= 5) ok++;
+  if (e.hbd <= 5) ok++;
+  if (e.hba <= 10) ok++;
+  return ok;
+}
+
 async function resolveBioChemEntity(
   queryRaw: string,
   edgeBaseUrl?: string,
-  edgeAuthToken?: string
+  edgeAuthToken?: string,
+  allowOnline: boolean = true
 ): Promise<BioChemEntity> {
   const key = queryRaw.trim().toLowerCase();
   if (OFFLINE_BIOCHEM_FIXTURES[key]) return OFFLINE_BIOCHEM_FIXTURES[key];
+  if (LIVE_BIOCHEM_CACHE.has(key)) return LIVE_BIOCHEM_CACHE.get(key)!;
 
-  // Attempt live PubChem / UniProt lookup when online or via Cloudflare Edge proxy
+  if (!allowOnline) {
+    return {
+      ...OFFLINE_BIOCHEM_FIXTURES.caffeine,
+      query: queryRaw,
+      name: `${queryRaw} (Offline-Referenzprofil)`,
+      source: "offline-calibration",
+    };
+  }
+
+  // Attempt live PubChem lookup when online enrichment is enabled
   try {
     const base = edgeBaseUrl ? `${edgeBaseUrl.replace(/\/$/, "")}/api/proxy/pubchem` : "https://pubchem.ncbi.nlm.nih.gov/rest/pug";
     const url = `${base}/compound/name/${encodeURIComponent(queryRaw.trim())}/property/MolecularFormula,MolecularWeight,XLogP,TPSA,CanonicalSMILES,HBondDonorCount,HBondAcceptorCount/JSON`;
@@ -43,7 +65,7 @@ async function resolveBioChemEntity(
       };
       const p = data.PropertyTable?.Properties?.[0];
       if (p) {
-        return {
+        const entity: BioChemEntity = {
           query: queryRaw,
           cid: Number(p.CID ?? 0),
           name: `${queryRaw} (Live PubChem CID ${p.CID})`,
@@ -63,6 +85,8 @@ async function resolveBioChemEntity(
           atoms: OFFLINE_BIOCHEM_FIXTURES.caffeine.atoms,
           bonds: OFFLINE_BIOCHEM_FIXTURES.caffeine.bonds,
         };
+        LIVE_BIOCHEM_CACHE.set(key, entity);
+        return entity;
       }
     }
   } catch {
@@ -80,25 +104,49 @@ export const biochemCartridge: OracleCartridge<BioChemState> = {
   id: "biochem",
   name: "Bio-Chem & 3D Target Oracle",
   shortName: "Bio-Chem",
-  tagline: "PubChem + ChEMBL + AlphaFold pLDDT + OpenFDA + ClinicalTrials Orakel",
+  tagline: "PubChem + AlphaFold pLDDT + PAINS/ADMET Lern- & Struktur-Orakel",
   presets: [
     {
       id: "ibuprofen",
-      title: "Ibuprofen (Sicherheits- & Bio-Pfad)",
-      subtitle: "Lipinski + OpenFDA + Phase-IV Evidenz",
+      title: "Ibuprofen (Struktur- & ADMET-Pfad)",
+      subtitle: "Lipinski 4/4 + Phase-IV Referenzdaten",
       payload: { query: "ibuprofen" },
+    },
+    {
+      id: "caffeine",
+      title: "Koffein (ZNS-MPO 6.0 Referenz)",
+      subtitle: "Niedriges MW, TPSA 58.4 & 99 % Bioverfügbarkeit",
+      payload: { query: "caffeine" },
+    },
+    {
+      id: "aspirin",
+      title: "Acetylsalicylat (Salicylat-Profil)",
+      subtitle: "Klassisches Lipinski- & Kristallstruktur-Beispiel",
+      payload: { query: "aspirin" },
     },
     {
       id: "p04637",
       title: "TP53 Target (P04637 AlphaFold)",
-      subtitle: "3D-Konfidenz pLDDT & Binding Pocket",
+      subtitle: "3D-Konfidenz pLDDT & Taschen-Geometrie",
       payload: { query: "P04637" },
+    },
+    {
+      id: "p00533",
+      title: "EGFR Kinase (P00533 AlphaFold)",
+      subtitle: "Hohe Taschen-Konfidenz (pLDDT 91.7)",
+      payload: { query: "P00533" },
     },
     {
       id: "rhodanine-trap",
       title: "Rhodanine-Azo (PAINS Falle)",
-      subtitle: "Demonstriert harte Toxizitäts- & OpenFDA-Abwehr",
+      subtitle: "Demonstriert Assay-Artefakt- & Signal-Abwehr",
       payload: { query: "rhodanine-trap" },
+    },
+    {
+      id: "quercetin-pains",
+      title: "Quercetin-Catechol (Redox-Falle)",
+      subtitle: "Entlarvt promiskuitive Redox-Zyklen im Screening",
+      payload: { query: "quercetin-pains" },
     },
     {
       id: "curcumin-decoy",
@@ -108,27 +156,31 @@ export const biochemCartridge: OracleCartridge<BioChemState> = {
     },
   ],
   calibrations: [
-    { id: "cal-ibu", label: "Ibuprofen erreicht verifiziertes Ziel", expectedFound: true, payload: { query: "ibuprofen" } },
-    { id: "cal-trap", label: "Rhodanine wird als PAINS/FDA Falle blockiert", expectedFound: false, expectedTrapCountMin: 1, payload: { query: "rhodanine-trap" } },
+    { id: "cal-ibu", label: "Ibuprofen erreicht verifiziertes Struktur-Ziel", expectedFound: true, payload: { query: "ibuprofen" } },
+    { id: "cal-caf", label: "Koffein erreicht Top-MPO Referenzpfad", expectedFound: true, payload: { query: "caffeine" } },
+    { id: "cal-egfr", label: "EGFR P00533 bestätigt stabile AlphaFold-Tasche", expectedFound: true, payload: { query: "P00533" } },
+    { id: "cal-trap", label: "Rhodanine wird als PAINS/Signal-Falle blockiert", expectedFound: false, expectedTrapCountMin: 1, payload: { query: "rhodanine-trap" } },
+    { id: "cal-qtrap", label: "Quercetin-Catechol wird als Redox-PAINS-Falle gestoppt", expectedFound: false, expectedTrapCountMin: 1, payload: { query: "quercetin-pains" } },
     { id: "cal-decoy", label: "Roh-Curcumin wird als Bioverfügbarkeits-Köder markiert", expectedFound: false, expectedDecoyCountMin: 1, payload: { query: "curcumin-decoy" } },
   ],
   buildGoalContract(payload): GoalSignalContract {
     const q = String(payload.query ?? "ibuprofen");
     return {
-      goalSummary: `Bewerte '${q}' entlang Physikochemie, AlphaFold-Konfidenz, OpenFDA-Signalen und klinischer Evidenz`,
-      hardSignalDescription: "MPO >= 3.5, Phase >= 2, pLDDT >= 75, 0 PAINS & FDA-Safety OK",
+      goalSummary: `Analysiere '${q}' als Lernmodell entlang Physikochemie, AlphaFold-Konfidenz und Assay-Qualität`,
+      hardSignalDescription: "MPO >= 3.0, Phase >= 2, pLDDT >= 70, 0 PAINS & Assay-Signale konsistent",
       writableScope: "read-only",
       maxNodes: 250,
       maxDepth: 5,
-      counterProbeAction: `PubChem/ClinicalTrials Primäreintrag für ${q} öffnen`,
-      abortCriterion: "Abbruch bei PAINS-Alert oder OpenFDA Serious Signal >= 10",
+      counterProbeAction: `PubChem/UniProt Primärdatensatz für ${q} gegenlesen`,
+      abortCriterion: "Abbruch bei PAINS-Artefakt oder Risikosignal >= 10",
     };
   },
   async createAdapter(payload, options): Promise<OracleAdapter<BioChemState, string>> {
     const entity = await resolveBioChemEntity(
       String(payload.query ?? "ibuprofen"),
       options?.edgeBaseUrl,
-      options?.edgeAuthToken
+      options?.edgeAuthToken,
+      options?.allowOnline !== false
     );
     const mpo = computeCnsMpoHeuristic(entity);
     return {

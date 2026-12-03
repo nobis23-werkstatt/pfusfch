@@ -58,6 +58,42 @@ export const DEFAULT_BLUEPRINTS = [
     template: "Prüfe Entwurf für {{target}} per x_seo_audit auf <=280 gewichtete Zeichen und Link-Hygiene (dry_run: true).",
     defaultVars: { target: "Release-Ankündigung" },
   },
+  {
+    id: "bp_evolve_distill",
+    title: "🧬 Evolve-It Rückwärtsdestillation",
+    category: "Evolution",
+    model: "pro",
+    tags: ["evolve-it", "audit"],
+    template: "/evolve-it Vermiss {{target}} per Baseline, löse den höchsten Engpass ohne Invariantenbruch und führe die Gegenprobe aus.",
+    defaultVars: { target: "apps/play-store-ready" },
+  },
+  {
+    id: "bp_oracle_bughunt",
+    title: "🔮 Oracle-First Zustands- & Fallen-Suche",
+    category: "Qualität",
+    model: "pro",
+    tags: ["oracle", "bfs"],
+    template: "/oracle-first-exploration Extrahiere ein schnelles Headless-Orakel für {{target}}, kalibriere 3 Fälle und prüfe alle Fallen per BFS.",
+    defaultVars: { target: "den kritischen Kernpfad" },
+  },
+  {
+    id: "bp_play_preflight",
+    title: "📦 Play-Store AAB & Manifest Preflight",
+    category: "Release",
+    model: "flash",
+    tags: ["android", "play-store"],
+    template: "Prüfe {{target}} auf targetSdk 36, Berechtigungs-Minimierung, Backup-Ausschlüsse, jarsigner-Zertifikat und Listing-Limits.",
+    defaultVars: { target: "alle Android Release-Bundles" },
+  },
+  {
+    id: "bp_variant_arena",
+    title: "⚔️ Variant-Arena A/B Benchmark",
+    category: "Performance",
+    model: "pro",
+    tags: ["arena", "benchmark"],
+    template: "Lass zwei Implementierungen für {{target}} in variant-arena gegeneinander antreten (Exit-Code + Median-Laufzeit).",
+    defaultVars: { target: "den Performance-Engpass" },
+  },
 ];
 
 /**

@@ -44,6 +44,33 @@ const PRESET_PROFILES: Record<string, RepoSystemProfile> = {
     hasStableCachePrefix: true,
     maxFileLines: 290,
   },
+  "agyhq-pixel": {
+    name: "apps/agyhq (Pixel 10a)",
+    targetFactor: 2,
+    hasWorkerOffload: true,
+    hasTests: true,
+    usesSharedProtocol: true,
+    hasStableCachePrefix: true,
+    maxFileLines: 480,
+  },
+  "wonder-pwa": {
+    name: "apps/wonder-engine",
+    targetFactor: 4,
+    hasWorkerOffload: false,
+    hasTests: true,
+    usesSharedProtocol: true,
+    hasStableCachePrefix: true,
+    maxFileLines: 650,
+  },
+  "legacy-monolith": {
+    name: "monolith-without-tests",
+    targetFactor: 8,
+    hasWorkerOffload: false,
+    hasTests: false,
+    usesSharedProtocol: false,
+    hasStableCachePrefix: false,
+    maxFileLines: 2400,
+  },
 };
 
 export function toLinearIssuesJson(profile: RepoSystemProfile): string {
@@ -73,11 +100,17 @@ export const scaleArchitectCartridge: OracleCartridge<ArchState> = {
     { id: "mockup2035", title: "mockup2035-design auf ×6 skalieren", subtitle: "Keine Tests, Event-Kopplung, kein Worker", payload: { repo: "mockup2035-design" } },
     { id: "ult-ie", title: "paul1064/ult-ie auf ×12 skalieren", subtitle: "Vom CLI-Skript zur 6-Spezies-App", payload: { repo: "ult-ie" } },
     { id: "aetheros", title: "AetherOS Governance-Audit ×3", subtitle: "Prüft Subagent-Isolation & Cache-Prefix", payload: { repo: "AetherOS" } },
+    { id: "agyhq-pixel", title: "agyHQ Pixel 10a Deck ×2", subtitle: "Dual-SIM Failover + Play-Store Härtung", payload: { repo: "agyhq-pixel" } },
+    { id: "wonder-pwa", title: "Wonder Engine Offline-PWA ×4", subtitle: "Web-Audio & Beet-Persistenz ohne Deps", payload: { repo: "wonder-pwa" } },
+    { id: "legacy-mono", title: "2.400-Zeilen Monolith ×8 (Falle)", subtitle: "Erzwingt Tests + Worker vor Masse-Ausrollung", payload: { repo: "legacy-monolith" } },
   ],
   calibrations: [
     { id: "cal-m2035", label: "mockup2035 findet Tests+Worker als Engpass vor Masse", expectedFound: true, expectedTrapCountMin: 1, payload: { repo: "mockup2035-design" } },
     { id: "cal-ult", label: "ult-ie erreicht Faktor ×12 Wellenplan", expectedFound: true, payload: { repo: "ult-ie" } },
     { id: "cal-aether", label: "AetherOS passiert Architektur-Audit", expectedFound: true, payload: { repo: "AetherOS" } },
+    { id: "cal-agyhq", label: "agyHQ erreicht ×2 Release-Readiness", expectedFound: true, payload: { repo: "agyhq-pixel" } },
+    { id: "cal-wonder", label: "Wonder Engine isoliert Worker-Schritt vor ×4", expectedFound: true, expectedTrapCountMin: 1, payload: { repo: "wonder-pwa" } },
+    { id: "cal-mono", label: "Ungetesteter Monolith fängt Masse-vor-Fundament Falle", expectedFound: true, expectedTrapCountMin: 1, expectedDecoyCountMin: 1, payload: { repo: "legacy-monolith" } },
   ],
   buildGoalContract(payload): GoalSignalContract {
     const repo = String(payload.repo ?? "ult-ie");

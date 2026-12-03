@@ -30,7 +30,7 @@ const COMBO_POOL: Record<string, Array<{ label: string; payload: Record<string, 
   ],
   "chronos-truth": [
     { label: "Augustus Epigraphik Corpus-Match", payload: { mode: "epigraphy", text: "[...] DIVI F [...] COS XI" } },
-    { label: "SGLT2 Phase-III Primär-Evidenz", payload: { mode: "truth", text: "SGLT2 inhibitors heart failure phase 3" } },
+    { label: "Bell-Ungleichung Primär-Replikation", payload: { mode: "truth", text: "loophole-free Bell inequality test" } },
   ],
   "scale-architect": [
     { label: "ult-ie ×12 Worker + Cache-Pin", payload: { repo: "ult-ie" } },
@@ -47,13 +47,14 @@ export async function explorePlausibleCartridgeCombinations(
   stepIndex: number,
   godMode: boolean,
   edgeBaseUrl?: string,
-  edgeAuthToken?: string
+  edgeAuthToken?: string,
+  allowOnline: boolean = true
 ): Promise<CartridgeComboCandidate> {
   const cartridge = getCartridgeById(cartridgeId);
   const candidates = COMBO_POOL[cartridge.id] ?? COMBO_POOL["genesis-lab"];
   const picked = candidates[stepIndex % candidates.length];
   const contract = cartridge.buildGoalContract(picked.payload);
-  const adapter = await cartridge.createAdapter(picked.payload, { edgeBaseUrl, edgeAuthToken });
+  const adapter = await cartridge.createAdapter(picked.payload, { edgeBaseUrl, edgeAuthToken, allowOnline });
 
   if (godMode) {
     const collapsed = await collapseNondeterministicOracle(adapter as never, {

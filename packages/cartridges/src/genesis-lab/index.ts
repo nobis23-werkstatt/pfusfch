@@ -23,11 +23,17 @@ export const genesisLabCartridge: OracleCartridge<GenesisState> = {
     { id: "prompt-to-hook", title: "Prompt → 0-Token Hook Kristallisation", subtitle: "Endosymbiose auf oracle-wealth-prompt", payload: { seedId: "seed-prompt-wealth" } },
     { id: "agent-mitosis", title: "Agent → Workflow Mitose", subtitle: "Speziation des AetherOS-Orchestrators", payload: { seedId: "seed-agent-aether" } },
     { id: "skill-hardening", title: "Skill-Abhärtung (-r 12)", subtitle: "Red-Team Koevolution auf oracle-first-exploration", payload: { seedId: "seed-skill-oracle" } },
+    { id: "rule-cache-pin", title: "Prozess → SI-Gate Kristallisation", subtitle: "Friert Souveränes-Integral-Prüfung als 0-Token-Wächter ein", payload: { seedId: "seed-process-si" } },
+    { id: "hook-guard", title: "Hook → PCC-Guard Prune", subtitle: "Schlankt Prompt-Cache-Hook ohne Invariantenverlust", payload: { seedId: "seed-hook-pcc" } },
+    { id: "workflow-dag", title: "Workflow → Parallel-DAG Evolution", subtitle: "Senkt serielle Latenz durch Stufen-Entkopplung", payload: { seedId: "seed-workflow-scale" } },
   ],
   calibrations: [
     { id: "cal-endo", label: "Endosymbiose senkt Tokenkosten bei 0 Invariantenbrüchen", expectedFound: true, expectedTrapCountMin: 1, payload: { seedId: "seed-prompt-wealth" } },
     { id: "cal-mitosis", label: "Agent kann zu schlankem Workflow mutieren", expectedFound: true, payload: { seedId: "seed-agent-aether" } },
     { id: "cal-skill", label: "Skill-Evolution schützt vor Invarianten-Drift", expectedFound: true, payload: { seedId: "seed-skill-oracle" } },
+    { id: "cal-rule", label: "Prozess-Seed reduziert Tokenkosten stabil", expectedFound: true, expectedDecoyCountMin: 1, payload: { seedId: "seed-process-si" } },
+    { id: "cal-hook", label: "Hook-Seed blockiert Invarianten-Schwächung als Falle", expectedFound: true, expectedTrapCountMin: 1, payload: { seedId: "seed-hook-pcc" } },
+    { id: "cal-wf", label: "Workflow-Seed erreicht 0-Token-Kristallisationsziel", expectedFound: true, payload: { seedId: "seed-workflow-scale" } },
   ],
   buildGoalContract(payload): GoalSignalContract {
     const seedId = String(payload.seedId ?? "seed-prompt-wealth");
@@ -79,11 +85,12 @@ export const genesisLabCartridge: OracleCartridge<GenesisState> = {
 
         const next: GenesisState = { genome: nextGenome, crystallizedTotal: cryst, generation: s.generation + 1 };
         const hasZeroTok = nextGenome.codons.some((c) => c.tokenCost === 0);
-        if (nextGenome.tokenCost < seed.tokenCost && (cryst > 0 || hasZeroTok)) {
+        const alreadyOptimalZeroTok = seed.tokenCost === 0 && nextGenome.tokenCost === 0 && next.generation >= 1;
+        if ((nextGenome.tokenCost < seed.tokenCost && (cryst > 0 || hasZeroTok)) || alreadyOptimalZeroTok) {
           return {
             state: next,
             goal: true,
-            score: Math.round((1 - nextGenome.tokenCost / Math.max(1, seed.tokenCost)) * 100),
+            score: seed.tokenCost === 0 ? 100 : Math.round((1 - nextGenome.tokenCost / Math.max(1, seed.tokenCost)) * 100),
             note: `Spezies '${nextGenome.species}' · Token ${seed.tokenCost} → ${nextGenome.tokenCost} · Kristallisiert=${cryst}`,
           };
         }

@@ -39,14 +39,17 @@ export function renderCommandView(state) {
 
       <input id="inp-mission-tags" data-bind="missionTags" class="mono" placeholder="Tags (Komma-getrennt)" value="${escapeHtml(state.missionTags)}" />
 
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" data-click="voice-dictate" style="flex:0 0 auto;">
           ${state.dictating ? "🔴 Höre zu..." : "🎙️ Diktat"}
+        </button>
+        <button type="button" data-click="copy-prompt" class="btn-ghost" style="flex:0 0 auto;" title="Prompt in Zwischenablage kopieren">
+          📋 Kopieren
         </button>
         <button type="button" data-click="save-blueprint" class="btn-ghost" style="flex:0 0 auto;" title="Als Makro-Blueprint speichern">
           💾 Makro+
         </button>
-        <button type="button" data-click="dispatch-mission" class="btn-primary" style="flex:1;">
+        <button type="button" data-click="dispatch-mission" class="btn-primary" style="flex:1; min-width:110px;">
           🚀 Senden
         </button>
       </div>

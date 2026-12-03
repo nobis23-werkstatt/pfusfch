@@ -16,6 +16,7 @@ public class AgyHqTelemetryService extends Service {
     public static final String CHANNEL_ID = "agyhq_pixel_telemetry_channel";
     public static final int NOTIF_ID = 4747;
     public static final String EXTRA_STATUS = "status";
+    public static final String ACTION_STOP = "dev.paul1064.agyhq.ACTION_STOP_TELEMETRY";
     public static volatile boolean isRunning = false;
 
     private PowerManager.WakeLock wakeLock;
@@ -33,6 +34,10 @@ public class AgyHqTelemetryService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent != null && ACTION_STOP.equals(intent.getAction())) {
+            stopCleanly();
+            return START_NOT_STICKY;
+        }
         isRunning = true;
         String status = intent != null && intent.hasExtra(EXTRA_STATUS)
             ? intent.getStringExtra(EXTRA_STATUS)
@@ -49,6 +54,25 @@ public class AgyHqTelemetryService extends Service {
             startForeground(NOTIF_ID, notification);
         }
         return START_STICKY;
+    }
+
+    @Override
+    public void onTimeout(int startId) {
+        stopCleanly();
+    }
+
+    @Override
+    public void onTimeout(int startId, int fgsType) {
+        stopCleanly();
+    }
+
+    private void stopCleanly() {
+        isRunning = false;
+        if (wakeLock != null && wakeLock.isHeld()) {
+            wakeLock.release();
+        }
+        stopForeground(true);
+        stopSelf();
     }
 
     @Override
@@ -73,6 +97,10 @@ public class AgyHqTelemetryService extends Service {
             : PendingIntent.FLAG_UPDATE_CURRENT;
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, openIntent, piFlags);
 
+        Intent stopIntent = new Intent(this, AgyHqTelemetryService.class);
+        stopIntent.setAction(ACTION_STOP);
+        PendingIntent stopPendingIntent = PendingIntent.getService(this, 1, stopIntent, piFlags);
+
         Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? new Notification.Builder(this, CHANNEL_ID)
             : new Notification.Builder(this);
@@ -83,6 +111,7 @@ public class AgyHqTelemetryService extends Service {
             .setSmallIcon(android.R.drawable.ic_popup_sync)
             .setOngoing(true)
             .setContentIntent(pendingIntent)
+            .addAction(new Notification.Action.Builder(null, "Trennen", stopPendingIntent).build())
             .build();
     }
 

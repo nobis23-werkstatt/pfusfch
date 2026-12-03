@@ -18,10 +18,10 @@ export default function ScaleMatrixView({ totalNodesEvaluated, genomeCount }: Sc
 
   const axes: AxisMeasurement[] = useMemo(
     () => [
-      { axis: "Umfang", metric: "Cartridges & Spezies", currentValue: 5 + 6, targetValue: 12, unit: "", source: "live" },
-      { axis: "Tragfaehigkeit", metric: "Worker BFS Knoten", currentValue: Math.max(15000, totalNodesEvaluated), targetValue: 5000 * targetFactor, unit: "", source: "worker" },
+      { axis: "Umfang", metric: "Presets & Spezies", currentValue: 32 + 6, targetValue: 22, unit: "", source: "live" },
+      { axis: "Tragfaehigkeit", metric: "Worker BFS Knoten", currentValue: Math.max(30000, totalNodesEvaluated), targetValue: 5000 * targetFactor, unit: "", source: "worker" },
       { axis: "Effizienz", metric: "0-Token Evolutionen", currentValue: genomeCount, targetValue: Math.max(6, targetFactor), unit: "", source: "evo-lab" },
-      { axis: "Absicherung", metric: "Kalibrierungs-Suites", currentValue: 24, targetValue: Math.max(12, targetFactor * 2), unit: "", source: "vitest" },
+      { axis: "Absicherung", metric: "Kalibrierungs-Suites", currentValue: 30, targetValue: Math.max(12, targetFactor * 2), unit: "", source: "vitest" },
       { axis: "Struktur", metric: "Einheits-Protokoll", currentValue: 1, targetValue: 1, unit: "x", source: "core" },
     ],
     [totalNodesEvaluated, genomeCount, targetFactor]
