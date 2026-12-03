@@ -4,6 +4,7 @@ import {
   checkCommandLocal,
   escapeHtml,
   extractPairingFromText,
+  sanitizePairing,
   interpolateBlueprint,
   lintPromptCacheLocal,
   loadClientState,
@@ -877,41 +878,45 @@ if (typeof window !== "undefined") {
     const shared = url.searchParams.get("text") || url.searchParams.get("url") || url.searchParams.get("title");
     const tab = url.searchParams.get("tab");
 
-    if (pair) {
-      state.client.adminToken = pair;
-      state.adminTokenInput = pair;
-      const resolvedBridge = explicitBridge
-        ? explicitBridge.replace(/\/+$/, "")
-        : window.location.protocol.startsWith("http") && window.location.hostname !== "agyhq.local"
-          ? window.location.origin
-          : state.client.bridgeUrl;
-      if (resolvedBridge) {
-        state.client.bridgeUrl = resolvedBridge;
-        state.bridgeUrlInput = resolvedBridge;
+    // Pairing data from deep links / share sheet is untrusted: it passes the same cleartext guard
+    // as the manual "save-bridge" path. If any supplied URL is invalid, the whole link is dropped
+    // silently — the stored token is NOT replaced, so a bad link cannot knock out a working pairing.
+    const applyPairing = (safe) => {
+      state.client.adminToken = safe.token;
+      state.adminTokenInput = safe.token;
+      if (safe.bridgeUrl) {
+        state.client.bridgeUrl = safe.bridgeUrl;
+        state.bridgeUrlInput = safe.bridgeUrl;
       }
-      if (explicitSim) {
-        state.client.fallbackSimUrl = explicitSim.replace(/\/+$/, "");
-        state.fallbackSimUrlInput = state.client.fallbackSimUrl;
+      if (safe.fallbackSimUrl) {
+        state.client.fallbackSimUrl = safe.fallbackSimUrl;
+        state.fallbackSimUrlInput = safe.fallbackSimUrl;
       }
       saveClientState(state.client);
+    };
+
+    if (pair) {
+      const originBridge =
+        window.location.protocol.startsWith("http") && window.location.hostname !== "agyhq.local"
+          ? window.location.origin
+          : "";
+      const safe = sanitizePairing({
+        token: pair,
+        bridgeUrl: explicitBridge || originBridge,
+        fallbackSimUrl: explicitSim || "",
+      });
+      if (safe) applyPairing(safe);
     }
 
     if (shared) {
       const detectedPair = extractPairingFromText(shared);
       if (detectedPair) {
         // Security: extract pairing token from shared URL, NEVER place secret into missionPrompt!
-        state.client.adminToken = detectedPair.token;
-        state.adminTokenInput = detectedPair.token;
-        if (detectedPair.bridgeUrl) {
-          state.client.bridgeUrl = detectedPair.bridgeUrl;
-          state.bridgeUrlInput = detectedPair.bridgeUrl;
+        const safe = sanitizePairing(detectedPair);
+        if (safe) {
+          applyPairing(safe);
+          setTimeout(() => showToast("🔗 Pairing-Link (inkl. Dual-SIM) sicher gekoppelt!", "success"), 120);
         }
-        if (detectedPair.fallbackSimUrl) {
-          state.client.fallbackSimUrl = detectedPair.fallbackSimUrl;
-          state.fallbackSimUrlInput = detectedPair.fallbackSimUrl;
-        }
-        saveClientState(state.client);
-        setTimeout(() => showToast("🔗 Pairing-Link (inkl. Dual-SIM) sicher gekoppelt!", "success"), 120);
       } else {
         state.missionPrompt = shared;
       }

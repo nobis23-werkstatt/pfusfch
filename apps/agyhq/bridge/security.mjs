@@ -196,8 +196,22 @@ function splitShellSegments(cmd) {
   return segments;
 }
 
+const NETWORK_DEPLOY_RE =
+  /\b(curl|wget|Invoke-RestMethod|Invoke-WebRequest|ssh|scp|npx\s+wrangler\s+deploy|cf\s+deploy)\b/i;
+
+function networkVerdict(policy) {
+  const netPolicy = policy.internetAccessPolicy || "ask";
+  return {
+    tier: "ELEVATED_REVIEW",
+    allowed: netPolicy === "allow" && policy.toolExecutionPolicy === "always-proceed",
+    reason: `Network/deployment command governed by internetAccessPolicy="${netPolicy}"`,
+  };
+}
+
 function evaluateSingleSegment(seg, policy, allowlist) {
   if (/[<>]/.test(seg)) {
+    // Redirection must never downgrade a network/deploy command below ELEVATED_REVIEW.
+    if (NETWORK_DEPLOY_RE.test(seg)) return networkVerdict(policy);
     return {
       tier: "WORKSPACE_WRITE",
       allowed: policy.toolExecutionPolicy !== "strict",
@@ -221,14 +235,7 @@ function evaluateSingleSegment(seg, policy, allowlist) {
       reason: "Standard read-only inspection or test command",
     };
   }
-  if (/\b(curl|wget|Invoke-RestMethod|Invoke-WebRequest|ssh|scp|npx\s+wrangler\s+deploy|cf\s+deploy)\b/i.test(seg)) {
-    const netPolicy = policy.internetAccessPolicy || "ask";
-    return {
-      tier: "ELEVATED_REVIEW",
-      allowed: netPolicy === "allow" && policy.toolExecutionPolicy === "always-proceed",
-      reason: `Network/deployment command governed by internetAccessPolicy="${netPolicy}"`,
-    };
-  }
+  if (NETWORK_DEPLOY_RE.test(seg)) return networkVerdict(policy);
   return {
     tier: "WORKSPACE_WRITE",
     allowed: policy.toolExecutionPolicy !== "strict",

@@ -287,7 +287,7 @@ export function createAgyHqServer(options = {}) {
     }
   }
 
-  const server = http.createServer(async (req, res) => {
+  const handleRequest = async (req, res) => {
     if (req.method === "OPTIONS") {
       res.writeHead(204, {
         "Access-Control-Allow-Origin": "*",
@@ -298,7 +298,14 @@ export function createAgyHqServer(options = {}) {
       return;
     }
 
-    const urlObj = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+    // Only path + query are needed; never build the base from the client-controlled Host header.
+    let urlObj;
+    try {
+      urlObj = new URL(req.url || "/", "http://localhost");
+    } catch {
+      sendJson(res, 400, { ok: false, error: "Bad Request" });
+      return;
+    }
     const pathname = urlObj.pathname;
     const actor = String(req.headers["x-agyhq-device"] || "pixel-10a");
     const clientIp = req.socket?.remoteAddress || "unknown";
@@ -923,6 +930,19 @@ export function createAgyHqServer(options = {}) {
     sendJson(res, 404, {
       ok: false,
       error: "dist/ noch nicht gebaut — führe `npm run build` in apps/agyhq aus.",
+    });
+  };
+
+  // A throwing handler must never become an unhandled rejection (that would kill the bridge).
+  const server = http.createServer((req, res) => {
+    handleRequest(req, res).catch((err) => {
+      console.error("[agyHQ] Request-Handler-Fehler:", err?.message || err);
+      try {
+        if (!res.headersSent) sendJson(res, 500, { ok: false, error: "Internal Server Error" });
+        else res.destroy();
+      } catch {
+        res.destroy();
+      }
     });
   });
 

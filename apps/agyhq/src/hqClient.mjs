@@ -349,6 +349,20 @@ export function extractPairingFromText(rawText) {
 }
 
 /**
+ * Gate for pairing data that arrives from outside the app (deep link, share sheet, URL params).
+ * Returns normalized URLs, or null if ANY supplied bridge/fallback URL fails the cleartext guard —
+ * the caller must then drop the whole pairing (token included) without applying anything.
+ */
+export function sanitizePairing(pairing) {
+  const token = String(pairing?.token || "").trim();
+  if (!token) return null;
+  const bridge = validateBridgeUrlSecurity(pairing?.bridgeUrl);
+  const sim = validateBridgeUrlSecurity(pairing?.fallbackSimUrl);
+  if (!bridge.ok || !sim.ok) return null;
+  return { token, bridgeUrl: bridge.normalized, fallbackSimUrl: sim.normalized };
+}
+
+/**
  * Saves client state while enforcing the 128 GB Storage-Lean ring-buffer budget.
  */
 export function saveClientState(state) {
@@ -460,11 +474,15 @@ export function checkCommandLocal(cmd, policies) {
 
   for (const seg of segments) {
     let segRes;
-    if (/[<>]/.test(seg)) {
+    const isNetwork = /\b(curl|wget|Invoke-RestMethod|Invoke-WebRequest|ssh|scp|cf\s+deploy|npx\s+wrangler\s+deploy)\b/i.test(seg);
+    if (/[<>]/.test(seg) && isNetwork) {
+      // Redirection must never downgrade a network/deploy segment below ELEVATED_REVIEW.
+      segRes = { tier: "ELEVATED_REVIEW", allowed: false, reason: "Netzwerk-/Deploy-Segment erfordert Freigabe" };
+    } else if (/[<>]/.test(seg)) {
       segRes = { tier: "WORKSPACE_WRITE", allowed: policies?.toolExecutionPolicy !== "strict", reason: "Shell-Redirection (> / <)" };
     } else if ((policies?.commandAllowlist || []).some((a) => a && seg.toLowerCase().startsWith(a.toLowerCase()))) {
       segRes = { tier: "SAFE_READ", allowed: true, reason: "Alle Segmente in Allowlist" };
-    } else if (/\b(curl|wget|Invoke-RestMethod|Invoke-WebRequest|ssh|scp|cf\s+deploy|npx\s+wrangler\s+deploy)\b/i.test(seg)) {
+    } else if (isNetwork) {
       segRes = { tier: "ELEVATED_REVIEW", allowed: false, reason: "Netzwerk-/Deploy-Segment erfordert Freigabe" };
     } else {
       segRes = {
