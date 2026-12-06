@@ -202,10 +202,6 @@ export const OffensivTilgerPage: React.FC = () => {
   const pwaHref = buildMonetizedUrl(FINTECH_PWA_LINKS.offensivTilgerPwaUrl, {
     campaign: "offensiv_tilger_route",
     content: highlightMode,
-    extraParams: {
-      strategy: highlightMode,
-      extra_monthly: String(extraMonthly),
-    },
   });
 
   return (
@@ -234,7 +230,7 @@ export const OffensivTilgerPage: React.FC = () => {
               rel="noopener noreferrer"
               className="btn-acid"
             >
-              <span>In Offensiv-Tilger PWA übernehmen</span>
+              <span>Financial Freedom Cockpit öffnen</span>
               <ArrowUpRight size={15} />
             </a>
           </div>
@@ -506,7 +502,7 @@ export const OffensivTilgerPage: React.FC = () => {
                     <strong>{sim.snowball.firstPayoffMonth}</strong> den ersten Vertrag komplett eliminiert.
                   </span>
                 ) : (
-                  <span>Beide Strategien führen gleich schnell ans Ziel — starte mit deiner Lieblingsmethode in der PWA.</span>
+                  <span>Beide Strategien führen gleich schnell ans Ziel — rechne mit deiner Lieblingsmethode im Financial Freedom Cockpit weiter.</span>
                 )}
               </div>
 
@@ -517,7 +513,7 @@ export const OffensivTilgerPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn-acid"
                 >
-                  <span>Tilgungsplan in der Offensiv-Tilger PWA starten</span>
+                  <span>Im Financial Freedom Cockpit weiterrechnen</span>
                   <ArrowUpRight size={15} />
                 </a>
                 <a href="/abo-tilger" className="btn-outline">

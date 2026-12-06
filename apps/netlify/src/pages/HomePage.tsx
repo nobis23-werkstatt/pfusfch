@@ -524,7 +524,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ul className="check-list">
                 <li><span className="check-bullet">[+]</span><span>Sofort-Berechnung von Monats-, Jahres- und 5-Jahres-Ersparnis</span></li>
                 <li><span className="check-bullet">[+]</span><span>100 % lokal im Browser berechnet — keine Konto-Verknüpfung nötig</span></li>
-                <li><span className="check-bullet">[+]</span><span>Direkter Übergang in die Abo-Tilger PWA &amp; Wechsel-Slots</span></li>
+                <li><span className="check-bullet">[+]</span><span>Direkter Übergang ins Financial Freedom Cockpit</span></li>
               </ul>
               <div style={{ marginTop: "auto", paddingTop: 10, display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a href="/abo-tilger" className="btn-acid">
@@ -554,7 +554,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ul className="check-list">
                 <li><span className="check-bullet">[+]</span><span>Echtzeit-Kurvenvergleich für Restschuld, Zinslast &amp; Laufzeit</span></li>
                 <li><span className="check-bullet">[+]</span><span>Kombinierbar mit deiner Ersparnis aus dem Abo-Tilger</span></li>
-                <li><span className="check-bullet">[+]</span><span>Nahtloser Absprung in die vollständige Offensiv-Tilger PWA</span></li>
+                <li><span className="check-bullet">[+]</span><span>Nahtloser Absprung ins Financial Freedom Cockpit</span></li>
               </ul>
               <div style={{ marginTop: "auto", paddingTop: 10, display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a href="/offensiv-tilger" className="btn-cyan">

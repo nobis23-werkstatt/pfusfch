@@ -71,7 +71,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
     route: "/abo-tilger",
     title: "Abo-Tilger & Abo-Leck-Rechner | Jährliche Fixkosten senken | NOBIS23 Werkstatt",
     description:
-      "Interaktiver Abo-Leck-Rechner: Entdecke versteckte Fixkosten bei Streaming, Mobilfunk, Software sowie Strom & Internet, berechne deine Jahres-Ersparnis sofort und starte die Abo-Tilger PWA.",
+      "Interaktiver Abo-Leck-Rechner: Entdecke versteckte Fixkosten bei Streaming, Mobilfunk, Software sowie Strom & Internet, berechne deine Jahres-Ersparnis sofort und rechne im Financial Freedom Cockpit weiter.",
     canonical: "https://nobis23.com/abo-tilger",
     ogTitle: "Abo-Tilger | Interaktiver Abo-Leck-Rechner & Wechsel-Cockpit",
     ogDescription:
@@ -93,7 +93,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
     route: "/offensiv-tilger",
     title: "Offensiv-Tilger | Schneeball- vs. Lawinen-Prinzip Simulation | NOBIS23 Werkstatt",
     description:
-      "Interaktive Tilgungs-Simulation: Vergleiche Schneeball- und Lawinen-Prinzip visuell in Echtzeit, sieh Zinsersparnis sowie Schuldenfrei-Datum und wechsle direkt in die Offensiv-Tilger PWA.",
+      "Interaktive Tilgungs-Simulation: Vergleiche Schneeball- und Lawinen-Prinzip visuell in Echtzeit, sieh Zinsersparnis sowie Schuldenfrei-Datum und rechne im Financial Freedom Cockpit weiter.",
     canonical: "https://nobis23.com/offensiv-tilger",
     ogTitle: "Offensiv-Tilger | Visuelle Tilgungs-Simulation (Schneeball vs. Lawine)",
     ogDescription:

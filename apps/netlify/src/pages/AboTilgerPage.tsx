@@ -119,10 +119,7 @@ export const AboTilgerPage: React.FC = () => {
 
   const pwaHref = buildMonetizedUrl(FINTECH_PWA_LINKS.aboTilgerPwaUrl, {
     campaign: "abo_tilger_route",
-    content: "hero_pwa_cta",
-    extraParams: {
-      annual_save: String(metrics.annualSavings),
-    },
+    content: "hero_cockpit_cta",
   });
 
   const groupIcon = (group: LeakPreset["group"]) => {
@@ -162,7 +159,7 @@ export const AboTilgerPage: React.FC = () => {
               rel="noopener noreferrer"
               className="btn-acid"
             >
-              <span>Abo-Tilger PWA öffnen</span>
+              <span>Financial Freedom Cockpit öffnen</span>
               <ArrowUpRight size={15} />
             </a>
           </div>
@@ -328,7 +325,7 @@ export const AboTilgerPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn-acid"
                 >
-                  <span>Jetzt in der Abo-Tilger PWA kündigen &amp; tracken</span>
+                  <span>Im Financial Freedom Cockpit weiterrechnen</span>
                   <ArrowUpRight size={15} />
                 </a>
 
