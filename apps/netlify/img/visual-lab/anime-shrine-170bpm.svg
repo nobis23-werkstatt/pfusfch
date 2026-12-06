@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09050d"/>
+      <stop offset="55%" stop-color="#160a1c"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg4)"/>
+  <!-- Cyber Torii Gate + Waveform -->
+  <g stroke="#ff2a85" stroke-width="4" fill="none">
+    <path d="M150,280 Q450,225 750,280"/>
+    <line x1="190" y1="335" x2="710" y2="335"/>
+    <line x1="265" y1="275" x2="245" y2="825"/>
+    <line x1="635" y1="275" x2="655" y2="825"/>
+  </g>
+  <!-- Vertical Acid Oscilloscope Column -->
+  <g stroke="#ccff00" stroke-width="2.5" fill="none">
+    <polyline points="450,180 450,350 385,385 515,425 360,468 545,512 395,556 495,596 450,635 450,860"/>
+  </g>
+  <!-- Cloaked Ronin Silhouette at Gate -->
+  <path d="M375,860 L405,650 L450,610 L495,650 L525,860 Z" fill="#07070a" stroke="#00f0ff" stroke-width="2.2"/>
+  <circle cx="450" cy="572" r="28" fill="#07070a" stroke="#ccff00" stroke-width="2.5"/>
+  <line x1="330" y1="715" x2="595" y2="545" stroke="#f4f4f6" stroke-width="3.5"/>
+  <rect x="36" y="36" width="828" height="1053" fill="none" stroke="#2b3544" stroke-width="1.5"/>
+  <text x="64" y="88" fill="#ff2a85" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="4">VISUAL LAB // VL-04</text>
+  <text x="64" y="1020" fill="#f4f4f6" font-family="sans-serif" font-size="44" font-weight="900" letter-spacing="2">SHRINE OF 170 BPM</text>
+  <text x="64" y="1055" fill="#9ca3af" font-family="monospace" font-size="18" letter-spacing="3">MENTAL SHIFT · AMEN BREAK &amp; ACID GATEWAY</text>
+</svg>

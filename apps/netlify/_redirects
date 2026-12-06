@@ -1,0 +1,19 @@
+# Alte Netlify-Adresse dauerhaft auf die eigene Domain umleiten
+https://nobis23-werkstatt.netlify.app/*  https://nobis23.com/:splat  301!
+
+# Bestehende Regeln (aus dem Live-Stand gemessen)
+/privacy          /datenschutz   301
+/privacy-policy   /datenschutz   301
+/imprint          /impressum     301
+/blog             /anomalien     301
+/blog/*           /anomalien     301
+
+# Kurze Adressen für die neuen Landingpages
+/shift23          /plugins          301
+/shift23-fx       /plugins          301
+/vst3             /plugins          301
+/buecher          /kitchen-buecher  301
+/kitchen          /kitchen-buecher  301
+/shop             /kitchen-buecher  301
+/spiel            /portal-gun       301
+/portals          /portal-gun       301

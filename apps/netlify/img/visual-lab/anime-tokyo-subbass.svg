@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04070d"/>
+      <stop offset="60%" stop-color="#0a1624"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="cyanNeon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#ccff00"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg2)"/>
+  <!-- Perspective Cyber Grid Horizon -->
+  <g stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="0" y1="680" x2="900" y2="680"/>
+    <line x1="0" y1="730" x2="900" y2="730"/>
+    <line x1="0" y1="795" x2="900" y2="795"/>
+    <line x1="0" y1="880" x2="900" y2="880"/>
+    <line x1="0" y1="990" x2="900" y2="990"/>
+    <line x1="450" y1="620" x2="-120" y2="1125"/>
+    <line x1="450" y1="620" x2="160" y2="1125"/>
+    <line x1="450" y1="620" x2="450" y2="1125"/>
+    <line x1="450" y1="620" x2="740" y2="1125"/>
+    <line x1="450" y1="620" x2="1020" y2="1125"/>
+  </g>
+  <!-- Giant Neon Moon & Skyline -->
+  <circle cx="450" cy="370" r="215" fill="#ff2a85" opacity="0.18"/>
+  <circle cx="450" cy="370" r="185" fill="none" stroke="#ff2a85" stroke-width="3"/>
+  <rect x="110" y="380" width="85" height="300" fill="#070b12" stroke="#1e293b"/>
+  <rect x="215" y="310" width="95" height="370" fill="#070b12" stroke="#00f0ff" stroke-opacity="0.4"/>
+  <rect x="595" y="290" width="105" height="390" fill="#070b12" stroke="#ccff00" stroke-opacity="0.4"/>
+  <rect x="720" y="395" width="78" height="285" fill="#070b12" stroke="#1e293b"/>
+  <!-- Anime Headphone DJ / Synth Rider Profile -->
+  <g transform="translate(450, 515)">
+    <circle cx="0" cy="-25" r="145" fill="#090d16" stroke="url(#cyanNeon)" stroke-width="2.5"/>
+    <!-- Oversized Studio Mecha Headphones -->
+    <rect x="-168" y="-65" width="46" height="108" rx="14" fill="#0f172a" stroke="#ccff00" stroke-width="3"/>
+    <rect x="122" y="-65" width="46" height="108" rx="14" fill="#0f172a" stroke="#ccff00" stroke-width="3"/>
+    <path d="M-145,-65 C-145,-195 145,-195 145,-65" fill="none" stroke="#00f0ff" stroke-width="8"/>
+    <!-- Anime Eyes Neon -->
+    <path d="M-82,-22 L-22,-12 L-32,8 L-78,2 Z" fill="#00f0ff"/>
+    <path d="M82,-22 L22,-12 L32,8 L78,2 Z" fill="#00f0ff"/>
+    <!-- Soundwave Mask -->
+    <path d="M-75,48 L-45,48 L-30,22 L-12,74 L8,16 L28,68 L45,48 L75,48" fill="none" stroke="#ccff00" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <rect x="36" y="36" width="828" height="1053" fill="none" stroke="#2b3544" stroke-width="1.5"/>
+  <text x="64" y="88" fill="#00f0ff" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="4">VISUAL LAB // VL-02</text>
+  <text x="64" y="1020" fill="#f4f4f6" font-family="sans-serif" font-size="44" font-weight="900" letter-spacing="2">SUBBASS SECTOR // 303</text>
+  <text x="64" y="1055" fill="#9ca3af" font-family="monospace" font-size="18" letter-spacing="3">MIND SHIFT · NEO-TIROL NIGHTWAVE ARTWORK</text>
+</svg>

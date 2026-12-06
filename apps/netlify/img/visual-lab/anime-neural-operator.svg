@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060608"/>
+      <stop offset="50%" stop-color="#10130c"/>
+      <stop offset="100%" stop-color="#060b12"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg3)"/>
+  <!-- Neural Node Graph Lines -->
+  <g stroke="#ccff00" stroke-width="1.5" opacity="0.55">
+    <line x1="160" y1="220" x2="450" y2="390"/>
+    <line x1="740" y1="220" x2="450" y2="390"/>
+    <line x1="140" y1="560" x2="450" y2="390"/>
+    <line x1="760" y1="560" x2="450" y2="390"/>
+    <line x1="250" y1="790" x2="450" y2="570"/>
+    <line x1="650" y1="790" x2="450" y2="570"/>
+  </g>
+  <g fill="#0b0f14" stroke="#ccff00" stroke-width="2.5">
+    <circle cx="160" cy="220" r="24"/>
+    <circle cx="740" cy="220" r="24"/>
+    <circle cx="140" cy="560" r="20"/>
+    <circle cx="760" cy="560" r="20"/>
+    <circle cx="250" cy="790" r="22"/>
+    <circle cx="650" cy="790" r="22"/>
+  </g>
+  <!-- Central Android / Cyborg Anime Bust -->
+  <g transform="translate(450, 480)">
+    <polygon points="0,-240 210,-90 155,180 -155,180 -210,-90" fill="#0c1017" stroke="#2e3a4d" stroke-width="2"/>
+    <path d="M-110,-85 C-110,-175 110,-175 110,-85 L95,65 L0,125 L-95,65 Z" fill="#111827" stroke="#f4f4f6" stroke-width="2.5"/>
+    <!-- Third-Eye Sovereign Integral Core -->
+    <polygon points="0,-115 26,-75 -26,-75" fill="#ccff00"/>
+    <!-- Cybernetic Cheek Seams -->
+    <path d="M-92,10 L-36,28 M92,10 L36,28" stroke="#ff2a85" stroke-width="2.5"/>
+    <!-- Glowing Dual Pupils -->
+    <rect x="-66" y="-32" width="42" height="14" rx="4" fill="#ccff00"/>
+    <rect x="24" y="-32" width="42" height="14" rx="4" fill="#00f0ff"/>
+    <!-- Neck Cables -->
+    <path d="M-45,105 L-65,245 M0,125 L0,255 M45,105 L65,245" stroke="#ccff00" stroke-width="4"/>
+  </g>
+  <rect x="36" y="36" width="828" height="1053" fill="none" stroke="#2b3544" stroke-width="1.5"/>
+  <text x="64" y="88" fill="#ccff00" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="4">VISUAL LAB // VL-03</text>
+  <text x="64" y="1020" fill="#f4f4f6" font-family="sans-serif" font-size="44" font-weight="900" letter-spacing="2">SYZYGOS // AGENT ZERO</text>
+  <text x="64" y="1055" fill="#9ca3af" font-family="monospace" font-size="18" letter-spacing="3">MICROFLOW AI · AUTONOMOUS TRIAD ARCHITECT</text>
+</svg>

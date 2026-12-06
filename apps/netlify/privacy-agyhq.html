@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy / Datenschutz — agyHQ | NOBIS23 Werkstatt</title>
+<meta name="description" content="Datenschutzerklärung &amp; Privacy Policy für die Android-App agyHQ (dev.paul1064.agyhq).">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nobis23.com/privacy-agyhq">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/Archivo-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050505;color:#f4f4f4;font-family:Archivo,system-ui,sans-serif;line-height:1.6;padding:56px 24px 80px}
+main{max-width:720px;margin:0 auto}
+.mono{font-family:monospace;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:#9a9a9a}
+.mono a{color:#9a9a9a;text-decoration:none}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(2.2rem,8vw,4rem);line-height:1;text-transform:uppercase;margin:18px 0 24px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:1.5rem;text-transform:uppercase;margin:34px 0 10px}
+p,address,li{color:#cfcfcf;font-size:1rem;font-style:normal;margin-bottom:12px}
+ul{padding-left:22px}
+a{color:#f4f4f4}
+code{background:#151515;padding:2px 6px;border-radius:4px;font-size:.92em}
+hr{border:0;border-top:1px solid #262626;margin:40px 0}
+.bar{height:4px;margin-top:48px;background:linear-gradient(90deg,#38bdf8,#34d399)}
+</style>
+</head>
+<body>
+<main>
+  <div class="mono"><a href="/datenschutz">← NOBIS23 Datenschutz</a> · <a href="/terms-agyhq.html">Nutzungsbedingungen</a></div>
+  <h1>agyHQ — Datenschutz &amp; Privacy Policy</h1>
+  <p><strong>App:</strong> agyHQ (<code>dev.paul1064.agyhq</code>) · <strong>Stand / Effective:</strong> Dezember 2026</p>
+
+  <h2>Verantwortlicher / Developer Contact</h2>
+  <address>
+    Paul Christoph Feichtinger<br>
+    Schlinglberg 10, 6130 Schwaz, Österreich (Austria)<br>
+    E-Mail: <a href="mailto:mintpaul93@gmail.com">mintpaul93@gmail.com</a>
+  </address>
+
+  <h2>Deutsch — Datenschutzerklärung</h2>
+  <ul>
+    <li><strong>Selbst gehostete Bridge, keine Entwickler-Server:</strong> agyHQ verbindet sich ausschließlich mit der von dir selbst betriebenen lokalen Bridge in deinem eigenen WLAN oder privaten VPN/Tailscale-Netzwerk. Es werden keine Daten an den Entwickler oder an externe Werbe-/Analyse-Dienste übertragen.</li>
+    <li><strong>Kein externes Konto, keine Werbung, kein Tracking:</strong> Die App enthält keine Werbung, nutzt keine Werbe-ID (<code>AD_ID</code>), keine Analyse-SDKs und kein Tracking.</li>
+    <li><strong>Lokale Speicherung &amp; Cloud-Backup-Ausschluss:</strong> Kopplungs-Token, Routen und lokale Audit-Caches bleiben ausschließlich auf deinem Gerät und sind über <code>data_extraction_rules.xml</code> / <code>backup_rules.xml</code> vom automatischen Cloud-Backup ausgeschlossen.</li>
+    <li><strong>Berechtigungen &amp; Diktat:</strong> <code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> (Verbindung zur eigenen Bridge; öffentliches unverschlüsseltes HTTP ist gesperrt), <code>VIBRATE</code> (Haptik), <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_DATA_SYNC</code> / <code>WAKE_LOCK</code> / <code>POST_NOTIFICATIONS</code> (sichtbare Status-Synchronisierung zur eigenen Bridge mit sofortiger „Trennen“-Aktion). Für die optionale Spracheingabe ruft agyHQ lediglich die System-Spracherkennung (<code>RecognizerIntent</code>) auf und benötigt <strong>keine</strong> eigene Mikrofon-Berechtigung (<code>RECORD_AUDIO</code>).</li>
+    <li><strong>Vertrieb &amp; Webhosting:</strong> Beim Download über Google Play verarbeitet Google Ireland Limited Daten in eigener Verantwortung. Beim Aufruf dieser Webseite über Netlify fallen technisch notwendige Server-Logdaten an (Art. 6 Abs. 1 lit. f DSGVO).</li>
+    <li><strong>Datenlöschung &amp; Betroffenenrechte:</strong> Du kannst alle gespeicherten Tokens und Caches jederzeit direkt in der App (Cache-Bereinigung), über die Android-App-Einstellungen oder durch Deinstallation löschen. Dir stehen die Rechte nach Art. 15–21 DSGVO sowie das Beschwerderecht bei der österreichischen Datenschutzbehörde (<a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>) zu.</li>
+  </ul>
+
+  <hr>
+
+  <h2>English — Privacy Policy</h2>
+  <ul>
+    <li><strong>Self-hosted bridge, no developer servers:</strong> agyHQ connects exclusively to a local bridge server operated by you on your own Wi-Fi or private VPN/Tailscale network. No data is transmitted to the developer or third-party analytics/advertising providers.</li>
+    <li><strong>No external account, no ads, no tracking:</strong> The app contains no ads, no tracking, and no third-party telemetry SDKs.</li>
+    <li><strong>Local storage &amp; cloud-backup exclusion:</strong> Pairing tokens, routes, and audit caches stay strictly on your device and are excluded from automatic cloud backups.</li>
+    <li><strong>Permissions &amp; voice input:</strong> <code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> (connection to your own bridge), <code>VIBRATE</code> (haptics), <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_DATA_SYNC</code> / <code>WAKE_LOCK</code> / <code>POST_NOTIFICATIONS</code> (persistent visible connection notification with disconnect action). Optional voice input delegates to the Android system speech recognizer (<code>RecognizerIntent</code>) and requires <strong>no</strong> <code>RECORD_AUDIO</code> permission.</li>
+    <li><strong>Data deletion:</strong> Clear stored tokens and caches at any time inside the app, via Android App Settings, or by uninstalling the app.</li>
+  </ul>
+
+  <p style="margin-top:32px">Nutzungsbedingungen / Terms: <a href="/terms-agyhq.html">terms-agyhq.html</a> · Bei Fragen oder DSGVO-Anfragen / For privacy inquiries: <a href="mailto:mintpaul93@gmail.com">mintpaul93@gmail.com</a></p>
+  <div class="bar"></div>
+</main>
+</body>
+</html>

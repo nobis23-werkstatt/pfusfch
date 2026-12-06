@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anomalien-Archiv | NOBIS23 Werkstatt</title>
+<meta name="description" content="Feldberichte und Dossiers der NOBIS23 Werkstatt über akustische Täuschungen, Frequenz-Paradoxa, KI-Glitches im Vektorraum und reale physikalische Anomalien.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nobis23.com/anomalien">
+<link rel="alternate" type="application/rss+xml" title="NOBIS23 Anomalien-Archiv (RSS)" href="https://nobis23.com/anomalien.xml">
+
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOBIS23 Werkstatt">
+<meta property="og:locale" content="de_AT">
+<meta property="og:url" content="https://nobis23.com/anomalien">
+<meta property="og:title" content="Anomalien-Archiv | NOBIS23 Werkstatt">
+<meta property="og:description" content="Berichte über Geistertöne unter 45 Hz, schwebende Tal-Plasmen, Gleitkomma-Risse und seltsame Echos im KI-Vektorraum.">
+<meta property="og:image" content="https://nobis23.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOBIS23 Werkstatt: Anomalien-Archiv mit WebAudio-Hörlabor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anomalien-Archiv | NOBIS23 Werkstatt">
+<meta name="twitter:description" content="Berichte über Geistertöne unter 45 Hz, schwebende Tal-Plasmen, Gleitkomma-Risse und seltsame Echos im KI-Vektorraum.">
+<meta name="twitter:image" content="https://nobis23.com/og-image.png">
+<meta name="twitter:image:alt" content="NOBIS23 Werkstatt: Anomalien-Archiv mit WebAudio-Hörlabor">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://nobis23.com/anomalien#blog",
+  "url": "https://nobis23.com/anomalien",
+  "name": "NOBIS23 Anomalien-Archiv",
+  "description": "Feldberichte und Dossiers über akustische Phänomene, KI- und Simulations-Glitches sowie reale physikalische Anomalien.",
+  "inLanguage": "de",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NOBIS23 Werkstatt",
+    "url": "https://nobis23.com/"
+  }
+}
+</script>
+
+<style>
+@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.woff2) format("woff2"),url(/fonts/Anton-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/Archivo-Bold.woff2) format("woff2"),url(/fonts/Archivo-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Regular.woff2) format("woff2"),url(/fonts/SpaceMono-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Bold.woff2) format("woff2"),url(/fonts/SpaceMono-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --bg:#050505;--panel:#0e0e0e;--panel2:#131313;--line:#262626;--text:#f4f4f4;--dim:#9a9a9a;
+  --spectrum:linear-gradient(90deg,#ff453a,#ff9f0a,#ffd60a,#a8e05f,#32d7c8,#0a84ff,#bf5af2);
+  --red:#ff3b30;--cyan:#32d7c8;--amber:#ffd60a;--violet:#bf5af2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif;line-height:1.6;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;padding:12px 18px;background:#fff;color:#000;font-family:"Space Mono",monospace;font-weight:700;font-size:.78rem;text-transform:uppercase;text-decoration:none}
+.skip-link:focus{left:12px;top:12px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.stripes{height:12px;background:repeating-linear-gradient(-45deg,#fff 0 6px,transparent 6px 12px)}
+.spectrum{height:4px;background:var(--spectrum)}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:Anton;font-size:1.6rem;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.spiral{width:30px;height:30px;border-radius:50%;background:repeating-radial-gradient(circle,#fff 0 3px,#000 3px 6px)}
+nav ul{list-style:none;display:flex;gap:24px;align-items:center}
+nav a.mono{text-decoration:none;color:var(--dim)}
+nav a.mono:hover,nav a.mono.active{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-toggle{display:none;padding:8px 12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;user-select:none}
+.nav-toggle:hover{border-color:#fff}
+.dot-red{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 10px var(--red);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:88px 0 72px}
+.hero .op{position:absolute;right:-160px;top:-140px;width:580px;height:580px;border-radius:50%;
+  background:repeating-radial-gradient(circle,#fff 0 12px,#000 12px 24px);opacity:.12;animation:spin 70s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{color:var(--dim);margin-bottom:12px}
+.hero h1{font-family:Anton;font-weight:400;font-size:clamp(3rem,9.5vw,7.6rem);line-height:.92;text-transform:uppercase;position:relative}
+.hero h1 span{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:690px;margin-top:24px;font-size:1.12rem;color:#cfcfcf;position:relative}
+
+/* Telemetry Strip */
+.telemetry{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);margin-top:40px;position:relative}
+.telemetry > div{padding:16px 18px;border-right:1px solid var(--line)}
+.telemetry > div:last-child{border-right:0}
+.telemetry .k{color:var(--dim);font-size:.68rem}
+.telemetry .v{font-family:"Space Mono",monospace;font-weight:700;font-size:1.05rem;margin-top:4px}
+.telemetry .v.red{color:var(--red)}
+
+/* Controls */
+.controls{padding:28px 0;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:15;background:rgba(5,5,5,.94);backdrop-filter:blur(8px)}
+.ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{padding:9px 14px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;transition:.15s;user-select:none}
+.fbtn:hover{border-color:#777;color:var(--text)}
+.fbtn.on{border-color:#fff;background:#fff;color:#000}
+.search-box{display:flex;gap:10px;align-items:center;flex:1;max-width:340px}
+.search-box input{width:100%;padding:9px 12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:"Space Mono",monospace;font-size:.78rem}
+.search-box input:focus{border-color:#fff}
+
+/* Feed / Dossiers */
+.feed{padding:56px 0 88px}
+.count-line{color:var(--dim);margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.dossier{position:relative;background:var(--panel);border:1px solid var(--line);margin-bottom:36px;scroll-margin-top:150px;transition:border-color .15s}
+.dossier:hover{border-color:#444}
+.dossier::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--spectrum)}
+.d-head{padding:26px 28px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.d-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pill{padding:3px 8px;border:1px solid #444;font-family:"Space Mono",monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#ddd}
+.pill.akustik{border-color:var(--cyan);color:var(--cyan)}
+.pill.ki{border-color:var(--violet);color:var(--violet)}
+.pill.physik{border-color:var(--amber);color:var(--amber)}
+.d-id{color:var(--dim);font-family:"Space Mono",monospace;font-size:.74rem;letter-spacing:.1em}
+.dossier h2{font-family:Anton;font-weight:400;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.02;text-transform:uppercase}
+.d-sub{color:#bcbcbc;font-size:1.05rem;margin-top:8px;max-width:780px}
+.d-stat{text-align:right;font-family:"Space Mono",monospace;font-size:.72rem;color:var(--dim);min-width:150px}
+.d-stat b{display:block;font-size:1.25rem;color:var(--text);margin-bottom:2px}
+
+.d-body{padding:26px 28px;display:grid;grid-template-columns:1.65fr 1fr;gap:34px;align-items:start}
+.d-prose p{color:#d8d8d8;font-size:1.02rem;margin-bottom:16px}
+.d-prose p:last-child{margin-bottom:0}
+.d-prose strong{color:#fff}
+.d-prose code{font-family:"Space Mono",monospace;font-size:.86em;background:#000;border:1px solid var(--line);padding:1px 6px;color:#fff}
+
+.d-side{background:#080808;border:1px solid var(--line);padding:18px}
+.d-side .stitle{color:var(--dim);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.kv{list-style:none}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #191919;font-size:.86rem}
+.kv li:last-child{border-bottom:0}
+.kv span{color:var(--dim)}
+.kv b{font-family:"Space Mono",monospace;font-size:.78rem;text-align:right;color:#fff}
+
+/* Interactive Lab Box inside acoustic dossiers */
+.lab-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lab-btn{width:100%;padding:11px 14px;border:1px solid #fff;background:transparent;color:#fff;font-family:"Space Mono",monospace;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:.15s;margin-top:8px;text-align:left;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.lab-btn:hover,.lab-btn.playing{background:#fff;color:#000}
+.lab-note{color:var(--dim);font-size:.78rem;margin-top:8px;line-height:1.45}
+canvas.scope{width:100%;height:54px;background:#030303;border:1px solid #1d1d1d;display:block;margin-top:10px}
+
+.d-foot{padding:12px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#090909}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tags span{font-family:"Space Mono",monospace;font-size:.68rem;color:var(--dim)}
+.share-link{font-family:"Space Mono",monospace;font-size:.72rem;color:var(--dim);text-decoration:none;cursor:pointer;background:none;border:0;text-transform:uppercase;letter-spacing:.1em;user-select:none}
+.share-link:hover{color:#fff}
+
+/* Field Logger (35mm Notebook for Nubia Z80 Ultra / Mobile) */
+.logger-sec{padding:72px 0;border-top:1px solid var(--line);background:#080808}
+.logger-card{border:1px solid var(--line);background:var(--panel);padding:28px;margin-top:28px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.field label{display:block;margin-bottom:6px;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;background:#050505;border:1px solid var(--line);color:var(--text);font:inherit;font-size:.92rem}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#fff}
+.btn{display:inline-block;padding:13px 20px;border:1px solid #fff;background:transparent;color:#fff;text-decoration:none;font-family:"Space Mono",monospace;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:.15s;user-select:none}
+.btn.solid{background:#fff;color:#000}
+.btn:hover{background:#fff;color:#000}
+.btn.solid:hover{background:transparent;color:#fff}
+.out-pre{margin-top:18px;padding:16px;background:#030303;border:1px solid var(--line);font-family:"Space Mono",monospace;font-size:.76rem;color:#cfcfcf;overflow-x:auto;white-space:pre-wrap;display:none}
+.draft-status{margin-top:12px;color:var(--dim);font-size:.72rem}
+
+footer{border-top:1px solid var(--line);padding:52px 0 40px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--text);text-decoration:none;margin-right:18px}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+  .nav-toggle{display:inline-flex;align-items:center}
+  nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(5,5,5,.98);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  nav ul.open{display:flex}
+  nav ul a.mono{display:block;padding:10px 0;border-bottom:1px solid #181818}
+  nav ul li:last-child a.mono{border-bottom:0}
+  .telemetry{grid-template-columns:repeat(2,1fr)}
+  .telemetry > div:nth-child(2){border-right:0}
+  .telemetry > div:nth-child(1),.telemetry > div:nth-child(2){border-bottom:1px solid var(--line)}
+  .d-head{grid-template-columns:1fr}
+  .d-stat{text-align:left}
+  .d-body{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.hero .op,.dot-red{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<nav aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="spiral" aria-hidden="true"></span>NOBIS23</a>
+    <ul id="nav-menu">
+      <li><a class="mono" href="/plugins">Plugins</a></li>
+      <li><a class="mono" href="/#sound-lab">Songs</a></li>
+      <li><a class="mono" href="/portal-gun">Spiel</a></li>
+      <li><a class="mono active" href="/anomalien" aria-current="page"><span class="dot-red" aria-hidden="true"></span>Anomalien</a></li>
+      <li><a class="mono" href="/kitchen-buecher">Kitchen-Bücher</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="mono" href="/" style="text-decoration:none;color:#cfcfcf">← Werkstatt</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menü ☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="op" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="mono kicker"><span class="dot-red"></span>Feldlabor · Logbuch · 35-mm-Optik &amp; Spektralanalyse</div>
+    <h1>Berichte über<br><span>Anomalien</span></h1>
+    <p class="lead">Wo Physik, Gehör und Berechnung sich seltsam verhalten: Bässe, die kein Lautsprecher spielt und man trotzdem hört. Täler, über denen kaltes Plasma schwebt. Koordinaten, an denen 3D-Welten und Sprachmodelle aus dem Takt geraten. Keine Esoterik – nur dokumentierte Ausreißer.</p>
+
+    <div class="telemetry">
+      <div>
+        <div class="mono k">Offene Akten</div>
+        <div class="v" id="stat-total">06 DOSSIERS</div>
+      </div>
+      <div>
+        <div class="mono k">Referenz-Optik</div>
+        <div class="v red">35 MM · UDC FULLSCREEN</div>
+      </div>
+      <div>
+        <div class="mono k">Hörlabor im Browser</div>
+        <div class="v">WEBAUDIO AKTIV</div>
+      </div>
+      <div>
+        <div class="mono k">Feed-Protokoll</div>
+        <div class="v"><a href="/anomalien.xml" style="text-decoration:underline">RSS / XML →</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="stripes"></div>
+
+<div class="controls">
+  <div class="wrap ctrl-row">
+    <div class="filters" role="group" aria-label="Kategorien filtern">
+      <button class="fbtn on" data-cat="all" type="button" aria-pressed="true">Alle (6)</button>
+      <button class="fbtn" data-cat="akustik" type="button" aria-pressed="false">Akustik &amp; Frequenz</button>
+      <button class="fbtn" data-cat="ki" type="button" aria-pressed="false">KI &amp; Dimensionen</button>
+      <button class="fbtn" data-cat="physik" type="button" aria-pressed="false">Reale Physik</button>
+    </div>
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Suche: 41 Hz, Hessdalen, RV-493 …" aria-label="Dossiers durchsuchen">
+    </div>
+  </div>
+</div>
+
+<main class="feed" id="main">
+  <div class="wrap">
+    <div class="mono count-line">
+      <span id="visible-count" aria-live="polite">Zeige alle 6 Berichte · chronologisch absteigend</span>
+      <a href="#feldnotiz" style="text-decoration:underline">+ Neue 35-mm-Feldnotiz anlegen</a>
+    </div>
+
+    <!-- AKTE 001 -->
+    <article class="dossier" id="akte-001" data-cat="akustik" data-search="tartini geisterbass 41 hz fehlender grundton psychoakustik subbass kick">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">AKTE #001 · 28.11.2026</span>
+            <span class="pill akustik">Akustik &amp; Frequenz</span>
+          </div>
+          <h2>Der 41-Hz-Geisterbass, den kein Lautsprecher spielt</h2>
+          <p class="d-sub">Warum du auf winzigen Handy-Lautsprechern eine tiefe Tekno-Subwelle in E1 spürst, obwohl unter 120 Hz physikalisch Funkstille herrscht.</p>
+        </div>
+        <div class="d-stat">
+          <b>41,20 Hz</b>
+          PHANTOM-GRUNDTON (E1)
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Dreht man im Studio einen steilen Hochpassfilter bei <code>110 Hz</code> in die Bassspur, verschwindet auf dem Spektrumanalysator das komplette Fundament. Schickt man exakt dieses Signal aber durch eine gezielte Röhrensättigung, die den dritten (<code>123,6 Hz</code>), vierten (<code>164,8 Hz</code>) und fünften Oberton (<code>206,0 Hz</code>) stehen lässt, passiert im Kopf etwas Merkwürdiges: Die Tonhöhe springt nicht nach oben. Man hört weiterhin glasklar den tiefen Grundton bei <strong>41,2 Hz</strong>.</p>
+          <p>Der Geiger Giuseppe Tartini stolperte schon 1714 über einen Verwandten dieses Effekts, als er zwei laute Doppelgriffe strich und plötzlich eine dritte, tiefe Geisterstimme im Raum stand, die niemand spielte. Heute weiß man: Sowohl die nichtlineare Mechanik der Basilarmembran im Innenohr als auch die Mustererkennung im Hörkortex rechnen aus dem konstanten Abstand der Obertöne (<code>Δf = 41,2 Hz</code>) den fehlenden Ursprung rückwärts aus.</p>
+          <p><strong>Werkstatt-Befund:</strong> Genau deshalb drückt eine sauber gesättigte Acid-Bassline selbst auf einem 6,85-Zoll-Smartphone in der Nachtbahn noch wie eine Anlage, während ein nackter Sinus-Sub auf kleinen Membranen spurlos im Nichts verschwindet.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Messprotokoll · Hörlabor #01</div>
+          <ul class="kv">
+            <li><span>Phänomen</span><b>Missing Fundamental</b></li>
+            <li><span>Gespielte Frequenzen</span><b>123,6 / 164,8 / 206,0 / 247,2 Hz</b></li>
+            <li><span>Energie bei 41,2 Hz</span><b>0,00 % (−∞ dBFS)</b></li>
+            <li><span>Gehörtes Fundament</span><b>41,2 Hz (tiefes E1)</b></li>
+          </ul>
+          <div class="lab-box">
+            <div class="mono" style="color:#fff">Selbsttest direkt am Gerät</div>
+            <canvas class="scope" id="scope-tartini" width="320" height="54"></canvas>
+            <button class="lab-btn" type="button" data-synth="tartini" aria-pressed="false">
+              <span>▶ Geisterton-Test starten</span><span class="mono">0 Hz Sub</span>
+            </button>
+            <p class="lab-note">Spielt nur Obertöne ab 123,6 Hz (123,6 / 164,8 / 206 / 247,2 Hz – kein Anteil unter 120 Hz). Halte das Handy ans Ohr: Dein Gehirn erfindet den tiefen 41-Hz-Bass dazu.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#PSYCHOAKUSTIK</span><span>#TARTINI</span><span>#41HZ</span><span>#SHIFT23-PRAXIS</span></div>
+        <button class="share-link" type="button" data-copy="#akte-001">Link zur Akte kopieren ↗</button>
+      </div>
+    </article>
+
+    <!-- AKTE 002 -->
+    <article class="dossier" id="akte-002" data-cat="physik" data-search="hessdalen norwegen lichter plasma tal batterie radar spektrometer 35mm">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">AKTE #002 · 27.11.2026</span>
+            <span class="pill physik">Reale Physik</span>
+          </div>
+          <h2>Die schwebende Tal-Batterie von Hessdalen</h2>
+          <p class="d-sub">In Mittelnorwegen filmt eine automatische Messstation seit Jahrzehnten leuchtende Plasmakugeln über den Kiefern – mit Radar-Echo, aber ohne Wärmesignatur.</p>
+        </div>
+        <div class="d-stat">
+          <b>62°50′ N</b>
+          HESSDALEN · NORWEGEN
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Die meisten Berichte über unbekannte Lichter lösen sich in Luft auf, sobald jemand ein Stativ, ein Beugungsgitter und ein Radar aufstellt. Im zwölf Kilometer langen <strong>Hessdalen-Tal</strong> südlich von Trondheim geschah das Gegenteil: Als Ingenieure der Hochschule Østfold 1984 (und ab 1998 mit der vollautomatischen <em>Blue Box</em>-Station) Kameras, Magnetometer und Radar installierten, zeichneten die Geräte die Lichter erst recht auf.</p>
+          <p>Manche Erscheinungen stehen über eine Stunde reglos knapp über dem Bergrücken, andere beschleunigen laut Radarmessung auf über <code>8.000 m/s</code>, ohne einen Überschallknall zu hinterlassen. Noch kurioser wurde es bei der geologischen Kartierung des Tals: Die Westflanke besteht aus zink- und eisenhaltigem Gestein, die Ostflanke aus Kupfererz, und dazwischen fließt der Fluss Hesja mit schwefelsaurem Wasser aus alten Minen.</p>
+          <p><strong>Physik-Hypothese (Monari / Teodorani):</strong> Das gesamte Tal bildet eine kilometerbreite galvanische Zelle – eine natürliche Erdbatterie. Unter tektonischer Spannung steigen ionisierte Staub- und Gasblasen an den Feldlinien auf und zünden kaltes Cluster-Plasma. Kein Raumschiff, sondern Geologie, die nachts zu leuchten beginnt.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Stationsdaten · AMS Blue Box</div>
+          <ul class="kv">
+            <li><span>Koordinaten</span><b>62.833° N, 11.200° E</b></li>
+            <li><span>Dauer pro Ereignis</span><b>1 Sek. bis &gt; 90 Min.</b></li>
+            <li><span>Radar-Querschnitt</span><b>Stark reflektierend</b></li>
+            <li><span>Geologie West / Ost</span><b>Zn-Fe / Cu + H₂SO₄</b></li>
+            <li><span>Status</span><b>Reproduzierbar gemessen</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#GEOPHYSIK</span><span>#PLASMA</span><span>#HESSDALEN</span><span>#RADAR</span></div>
+        <button class="share-link" type="button" data-copy="#akte-002">Link zur Akte kopieren ↗</button>
+      </div>
+    </article>
+
+    <!-- AKTE 003 -->
+    <article class="dossier" id="akte-003" data-cat="ki" data-search="ki latenter raum glitch token vektorraum echo kammer multie syzygos si-algo">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">AKTE #003 · 26.11.2026</span>
+            <span class="pill ki">KI &amp; Dimensionen</span>
+          </div>
+          <h2>Tote Koordinaten im Vektorraum (Anomalie am Ursprung)</h2>
+          <p class="d-sub">Was passiert, wenn ein Sprachmodell auf ein Token trifft, das im Tokenizer existiert, im Training aber nie betreten wurde – und warum KIs sich gegenseitig hypnotisieren.</p>
+        </div>
+        <div class="d-stat">
+          <b>‖v‖ → 0</b>
+          CENTROID-DRIFT
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Ein Sprachmodell denkt nicht in Buchstaben, sondern in Richtungen eines mehrtausenddimensionalen Raums. Normalerweise wird jedes Vokabel-Stück während des Trainings millionenfach verschoben, bis es seinen festen Platz hat. Doch manchmal geraten Zeichenketten in das Wörterbuch des Tokenizers – etwa alte Zähl-Artefakte oder verwaiste Log-Kürzel –, die im bereinigten Trainingskorpus <strong>kein einziges Mal</strong> mehr vorkommen.</p>
+          <p>Ihre Vektoren frieren nahe am geometrischen Schwerpunkt aller Wörter ein. Zwingt man ein Modell dazu, genau ein solches „untrainiertes“ Token zu wiederholen, stürzt seine Aufmerksamkeits-Matrix in eine Art Kurzschluss: Es behauptet plötzlich, das Wort sei unaussprechlich, gibt völlig fremde Bibelverse aus oder verfällt in starre Silbenschleifen.</p>
+          <p><strong>Beobachtung aus der Multie-Werkbank:</strong> Eine zweite Anomalie zeigt sich, wenn man zwei KIs ungebremst miteinander reden lässt. Schon nach vier Runden schnurrt ihre lexikalische Vielfalt zusammen (<em>Mode Collapse / Echo-Kammer</em>) – sie bestätigen sich höflich bis in den völligen Unsinn. Genau gegen diesen Sog misst das <code>si-algo</code>-Gate die Jaccard-Überlappung und schickt einen gegenpoligen Skeptiker (Syzygos) dazwischen.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Telemetrie · Vektor-Anomalie</div>
+          <ul class="kv">
+            <li><span>Ursache 1</span><b>Tokenizer-Korpus-Spalt</b></li>
+            <li><span>Geometrie</span><b>Nahe L2-Schwerpunkt</b></li>
+            <li><span>Ursache 2 (Multi-Agent)</span><b>Syzygos-freier Konsens</b></li>
+            <li><span>Gegenmittel</span><b>Jaccard-Wächter &lt; 0,62</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#EMBEDDINGS</span><span>#GLITCH-TOKENS</span><span>#MULTIE</span><span>#SI-ALGO</span></div>
+        <button class="share-link" type="button" data-copy="#akte-003">Link zur Akte kopieren ↗</button>
+      </div>
+    </article>
+
+    <!-- AKTE 004 -->
+    <article class="dossier" id="akte-004" data-cat="akustik" data-search="shepard risset riser endlos 164 bpm fahrt akustische täuschung oktave">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">AKTE #004 · 24.11.2026</span>
+            <span class="pill akustik">Akustik &amp; Frequenz</span>
+          </div>
+          <h2>Die endlose Fahrt: Ein Riser, der 10 Minuten steigt, ohne höher zu werden</h2>
+          <p class="d-sub">Die akustische Entsprechung der Penrose-Treppe – gebaut aus sechs gleichzeitig wandernden Oktaven unter einer Glockenkurve.</p>
+        </div>
+        <div class="d-stat">
+          <b>∞ OKTAVEN</b>
+          SHEPARD-RISSET-GLISSANDO
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Jeder gewöhnliche Synth-Riser hat ein eingebautes Ablaufdatum: Zieht man den Pitch über 16 Takte bei <code>164 BPM</code> nach oben, wird er erst schrill und verschwindet dann im Ultraschall. Jean-Claude Risset erweiterte 1968 eine Idee von Roger Shepard zu einem kontinuierlichen Glissando, das diese Grenze komplett aushebelt.</p>
+          <p>Der Trick ist bestechend schlicht: Man schichtet sechs bis acht Oszillatoren im exakten Oktavabstand übereinander und legt eine feststehende spektrale Glockenkurve darüber. Während alle Stimmen langsam nach oben gleiten, blendet die höchste unhörbar sanft aus, während ganz unten unbemerkt eine neue Oktave nachwächst. Weil das menschliche Ohr relative Tonhöhenschritte viel stärker gewichtet als die absolute Oktavlage, meldet das Nervensystem pausenlos: <strong>Es geht weiter bergauf.</strong></p>
+          <p><strong>Praxis-Notiz:</strong> Mischt man diese Endlos-Schleife leise (<code>−18 dB</code>) unter einen echten 8-Takt-Riser aus <em>SHIFT23 FX</em>, entsteht kurz vor der Eins ein Sog, bei dem der Körper unwillkürlich Luft anhält.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Messprotokoll · Hörlabor #02</div>
+          <ul class="kv">
+            <li><span>Struktur</span><b>6 Oktav-Stimmen, log-Glocke</b></li>
+            <li><span>Zyklusdauer</span><b>12,0 Sek. (nahtlos)</b></li>
+            <li><span>Realer Frequenzraum</span><b>55 Hz – 3.520 Hz konstant</b></li>
+            <li><span>Wahrnehmung</span><b>Endloser Aufstieg</b></li>
+          </ul>
+          <div class="lab-box">
+            <div class="mono" style="color:#fff">Endlos-Riser anhören</div>
+            <canvas class="scope" id="scope-shepard" width="320" height="54"></canvas>
+            <button class="lab-btn" type="button" data-synth="shepard" aria-pressed="false">
+              <span>▶ Shepard-Fahrt starten</span><span class="mono">Loop ∞</span>
+            </button>
+            <p class="lab-note">Hör 20 Sekunden am Stück hin: Nach 12 Sekunden ist der Klang exakt wieder am Ausgangspunkt – ohne dass der Aufstieg je abbricht.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#SHEPARD-TONE</span><span>#RISSET</span><span>#164BPM</span><span>#FAHRT</span></div>
+        <button class="share-link" type="button" data-copy="#akte-004">Link zur Akte kopieren ↗</button>
+      </div>
+    </article>
+
+    <!-- AKTE 005 -->
+    <article class="dossier" id="akte-005" data-cat="ki" data-search="rv-493 gleitkomma ieee 754 far lands präzision 3d welt portal gun jitter">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">AKTE #005 · 21.11.2026</span>
+            <span class="pill ki">KI &amp; Dimensionen</span>
+          </div>
+          <h2>Das Zittern jenseits von Koordinate 16.777.216</h2>
+          <p class="d-sub">Warum 3D-Welten weit draußen am Kartenrand plötzlich im Sekundentakt einrasten, Wände aufreißen und aus Rundungen nackte Würfel werden.</p>
+        </div>
+        <div class="d-stat">
+          <b>2²⁴ = 16,77M</b>
+          FLOAT32-GRENZE
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Nahe am Nullpunkt <code>(0, 0, 0)</code> einer 3D-Szene kann eine normale 32-Bit-Gleitkommazahl (IEEE 754) Positionen auf Bruchteile eines Tausendstelmillimeters genau auflösen. Doch eine Float32-Zahl besitzt nur 23 explizite Mantissen-Bits. Je größer die Zahl vor dem Komma wird, desto gröber wird das Raster hinter dem Komma.</p>
+          <p>Bei <code>8.388.608</code> Einheiten vom Ursprung beträgt der kleinste darstellbare Schritt plötzlich einen halben Meter. Ab exakt <strong>16.777.216 (2²⁴)</strong> existieren überhaupt keine Nachkommastellen mehr: Jede Ecke eines Körpers, jeder Kameraschwenk und jeder Lichtstrahl springt hart von einer ganzen Zahl zur nächsten. Aus einer ruhigen Welt wird ein zuckendes Stroboskop aus zerrissenen Polygonen – in frühen Sandbox-Engines berühmt geworden als die <em>Far Lands</em>.</p>
+          <p><strong>Bezug zu Portal Gun &amp; Triad Forge:</strong> Wer durch hunderte Dimensionen wie <code>RV-493</code> fliegt, bewegt in Wahrheit nicht den Spieler immer weiter ins All hinaus, sondern verschiebt bei jedem Portaldurchgang den gesamten Kosmos zurück auf <code>(0, 0, 0)</code> (<em>Floating Origin</em>). Vergisst man diesen Reset, frisst die Arithmetik die Geometrie.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Präzisions-Verfall · IEEE 754</div>
+          <ul class="kv">
+            <li><span>Bei 100 m Distanz</span><b>± 0,000008 m Raster</b></li>
+            <li><span>Bei 1.048.576 m</span><b>± 0,125 m (sichtbares Zittern)</b></li>
+            <li><span>Ab 16.777.216 m (2²⁴)</span><b>± 1,000 m (keine Dezimalen)</b></li>
+            <li><span>Architektur-Fix</span><b>Floating Origin Reset</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#IEEE754</span><span>#PORTAL-GUN</span><span>#RV-493</span><span>#SIMULATION</span></div>
+        <button class="share-link" type="button" data-copy="#akte-005">Link zur Akte kopieren ↗</button>
+      </div>
+    </article>
+
+    <!-- AKTE 006 -->
+    <article class="dossier" id="akte-006" data-cat="physik" data-search="wow signal 6equj5 1420 mhz wasserstofflinie maser arecibo kosmos">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">AKTE #006 · 18.11.2026</span>
+            <span class="pill physik">Reale Physik</span>
+          </div>
+          <h2>6EQUJ5: 72 Sekunden auf der verbotenen Frequenz – und die kosmische Laser-Spur</h2>
+          <p class="d-sub">Jahrzehntelang galt das schmalbandige 1420-MHz-Signal von 1977 als unerklärlicher Einzelfall. Archivdaten aus Arecibo deuten auf einen seltenen Natur-Maser hin.</p>
+        </div>
+        <div class="d-stat">
+          <b>1420,405 MHz</b>
+          H1-WASSERSTOFFLINIE
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Am Abend des 15. August 1977 strich das Radioteleskop <em>Big Ear</em> in Ohio routinemäßig durch das Sternbild Schütze. Auf dem Endlospapier-Ausdruck tauchte in einem einzigen 10-kHz-Kanal die Buchstabenfolge <code>6EQUJ5</code> auf: ein Signal, dreißigmal lauter als das Hintergrundrauschen des Alls, exakt 72 Sekunden lang – genau das Zeitfenster, in dem die Erdrotation einen festen Punkt am Himmel durch die Empfangskeule schob. Und das mitten auf <strong>1420,4056 MHz</strong>, der international für irdische Sender gesperrten Hyperfeinstruktur-Linie neutralen Wasserstoffs.</p>
+          <p>Über vierzig Jahre lang blieb jede Nachsuche an derselben Himmelsposition stumm. Erst als Astrophysiker des <em>Arecibo Wow! Project</em> hunderte Stunden alter Spektral-Bänder durchkämmten, fanden sie schwächere Geschwister desselben Profils – exakt dort, wo kalte interstellare Wasserstoffwolken liegen.</p>
+          <p><strong>Die jüngste Spur:</strong> Trifft der Strahlungsausbruch eines fernen Magnetars von hinten auf eine solche kalte Wasserstoffwolke, wirkt die Wolke für wenige Minuten wie ein gigantischer natürlicher Mikrowellen-Laser (<em>Astrophysical Maser</em>) und bündelt fast ihre gesamte Energie in einen rasiermesserscharfen 1420-MHz-Strahl. Keine Botschaft – sondern ein Sternen-Synthesizer im Maßstab von Lichtjahren.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Signalprofil · Big Ear / Arecibo</div>
+          <ul class="kv">
+            <li><span>Codefolge</span><b>6 E Q U J 5 (30 σ Peak)</b></li>
+            <li><span>Bandbreite</span><b>&lt; 10 kHz (extrem schmal)</b></li>
+            <li><span>Ruhefrequenz H1</span><b>1420,405751 MHz</b></li>
+            <li><span>Neue Erklärung</span><b>Kalte H1-Wolke als Maser</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#1420MHZ</span><span>#ASTROPHYSIK</span><span>#MASER</span><span>#SIGNALANALYSE</span></div>
+        <button class="share-link" type="button" data-copy="#akte-006">Link zur Akte kopieren ↗</button>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- FIELD LOGGER FOR MOBILE / NUBIA Z80 ULTRA 35MM -->
+<section class="logger-sec" id="feldnotiz">
+  <div class="wrap">
+    <div class="mono kicker">Unterwegs erfassen · optimiert für Vollbild &amp; 35-mm-Feldnotizen</div>
+    <h2 style="font-family:Anton;font-weight:400;font-size:clamp(2rem,5vw,3.4rem);line-height:1;text-transform:uppercase">Neue Anomalie protokollieren</h2>
+    <p class="lead" style="max-width:680px;color:#cfcfcf;margin-top:12px">Schnell-Generator fürs eigene Feldtagebuch: Beobachtung eintippen, fertigen Dossier-Block kopieren oder lokal im Browser zwischenspeichern – null Server, null Tracking.</p>
+
+    <div class="logger-card">
+      <div class="form-grid">
+        <div class="field">
+          <label class="mono" for="f-title">Titel der Beobachtung</label>
+          <input id="f-title" type="text" placeholder="z. B. Stehende Welle im Stiegenhaus (98 Hz)">
+        </div>
+        <div class="field">
+          <label class="mono" for="f-cat">Kategorie</label>
+          <select id="f-cat">
+            <option value="akustik">Akustik &amp; Frequenz</option>
+            <option value="physik">Reale Physik &amp; Optik (35 mm)</option>
+            <option value="ki">KI &amp; Dimensionen</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="mono" for="f-val">Messwert / Ort / Optik</label>
+          <input id="f-val" type="text" placeholder="z. B. 35 mm · f/1.59 · Tirol · 02:14 Uhr">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:16px">
+        <label class="mono" for="f-body">Befund / Protokoll</label>
+        <textarea id="f-body" placeholder="Was genau wurde beobachtet, gemessen oder aufgenommen?"></textarea>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn solid" id="btn-gen" type="button">Dossier-Code erzeugen →</button>
+        <button class="btn" id="btn-copy-gen" type="button" style="display:none">Block kopieren</button>
+        <button class="btn" id="btn-clear-draft" type="button" style="display:none">Entwurf leeren</button>
+      </div>
+      <div class="mono draft-status" id="draft-status" aria-live="polite"></div>
+      <pre class="out-pre" id="gen-out"></pre>
+    </div>
+  </div>
+</section>
+
+<div class="spectrum"></div>
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:10px"><span class="spiral"></span>NOBIS23</div>
+      <div class="mono">Die Werkstatt · Anomalien-Archiv · Österreich</div>
+    </div>
+    <div>
+      <a href="/">Startseite</a>
+      <a href="/plugins">SHIFT23 Plugins</a>
+      <a href="/portal-gun">Portal Gun</a>
+      <a href="/anomalien.xml">RSS-Feed</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Mobile Navigation ----
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = "Menü ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Schließen ✕" : "Menü ☰";
+  });
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); } });
+}
+
+// ---- Hilfsfunktionen ----
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (_) { return false; }
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// ---- Filter & Suche ----
+const cards = [...document.querySelectorAll(".dossier")];
+const fbtns = [...document.querySelectorAll(".fbtn")];
+const qInput = document.getElementById("q");
+const visEl = document.getElementById("visible-count");
+let activeCat = "all";
+
+function applyFilter(){
+  const q = (qInput.value || "").trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(c => {
+    const catOk = activeCat === "all" || c.dataset.cat === activeCat;
+    const text = (c.textContent + " " + (c.dataset.search || "")).toLowerCase();
+    const qOk = !q || text.includes(q);
+    const vis = catOk && qOk;
+    c.style.display = vis ? "" : "none";
+    if(vis) shown++;
+  });
+  visEl.textContent = shown === cards.length
+    ? `Zeige alle ${cards.length} Berichte · chronologisch absteigend`
+    : `Gefiltert: ${shown} von ${cards.length} Berichten sichtbar`;
+}
+
+fbtns.forEach(b => b.addEventListener("click", () => {
+  fbtns.forEach(x => {
+    const on = x === b;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", String(on));
+  });
+  activeCat = b.dataset.cat;
+  applyFilter();
+}));
+qInput.addEventListener("input", applyFilter);
+
+// ---- Direktlinks kopieren ----
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const url = location.origin + location.pathname + btn.dataset.copy;
+    const ok = await copyText(url);
+    const orig = btn.textContent;
+    btn.textContent = ok ? "Link kopiert ✓" : "Kopieren fehlgeschlagen";
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+});
+
+// ---- WebAudio Hörlabor (Tartini 41.2 Hz Missing Fundamental & Shepard-Risset Glissando) ----
+let actx = null;
+let running = null; // { mode, stop(), btn }
+
+function stopSynth(){
+  if(!running) return;
+  running.stop();
+  running.btn.classList.remove("playing");
+  running.btn.setAttribute("aria-pressed", "false");
+  running.btn.querySelector("span").textContent = running.origLabel;
+  running = null;
+}
+
+function drawScope(canvas, analyser, isRunningFn){
+  if(!canvas || !analyser) return;
+  const ctx = canvas.getContext("2d");
+  const buf = new Uint8Array(analyser.fftSize);
+  function frame(){
+    if(!isRunningFn()){
+      ctx.fillStyle = "#030303";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    analyser.getByteTimeDomainData(buf);
+    ctx.fillStyle = "#030303";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#32d7c8";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const step = canvas.width / buf.length;
+    for(let i = 0; i < buf.length; i++){
+      const y = (buf[i] / 128.0) * (canvas.height / 2);
+      if(i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * step, y);
+    }
+    ctx.stroke();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll("[data-synth]").forEach(btn => {
+  const origLabel = btn.querySelector("span").textContent;
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.synth;
+    if(running && running.btn === btn){ stopSynth(); return; }
+    stopSynth();
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx){
+      btn.querySelector("span").textContent = "WebAudio nicht verfügbar";
+      setTimeout(() => btn.querySelector("span").textContent = origLabel, 2000);
+      return;
+    }
+    if(!actx) actx = new AudioCtx();
+    if(actx.state === "suspended") actx.resume().catch(() => {});
+
+    const master = actx.createGain();
+    const analyser = actx.createAnalyser();
+    analyser.fftSize = 512;
+    master.gain.setValueAtTime(0.0001, actx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.18, actx.currentTime + 0.08);
+    master.connect(analyser);
+    analyser.connect(actx.destination);
+
+    let alive = true;
+    let nodes = [];
+    let timer = null;
+
+    if(mode === "tartini"){
+      // Nur 3., 4. und 5. Harmonische von 41.203 Hz (E1): 123.61, 164.81, 206.02 Hz -> 0 Energie bei 41.2 Hz!
+      const freqs = [[123.61, 0.45], [164.81, 0.35], [206.02, 0.22], [247.22, 0.12]];
+      freqs.forEach(([f, amp]) => {
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        g.gain.value = amp;
+        o.connect(g); g.connect(master);
+        o.start();
+        nodes.push(o);
+      });
+      // Sanftes Viertelnoten-Pulsieren bei 164 BPM, damit das Ohr die Phase greift
+      const lfo = actx.createOscillator();
+      const lfoGain = actx.createGain();
+      lfo.frequency.value = 164 / 60 / 2;
+      lfoGain.gain.value = 0.05;
+      lfo.connect(lfoGain); lfoGain.connect(master.gain);
+      lfo.start();
+      nodes.push(lfo);
+      drawScope(document.getElementById("scope-tartini"), analyser, () => alive);
+    } else if(mode === "shepard"){
+      // 6 Oktav-Stimmen mit kontinuierlichem Aufstieg unter Gauß-Hüllkurve
+      const voices = 6;
+      const fMin = 55;
+      const cycleSec = 12.0;
+      const oscs = [];
+      for(let i = 0; i < voices; i++){
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = "sine";
+        g.gain.value = 0;
+        o.connect(g); g.connect(master);
+        o.start();
+        oscs.push({ o, g, offset: i / voices });
+        nodes.push(o);
+      }
+      const t0 = actx.currentTime;
+      timer = setInterval(() => {
+        if(!alive) return;
+        const elapsed = (actx.currentTime - t0) / cycleSec;
+        oscs.forEach(v => {
+          const pos = (v.offset + elapsed) % 1.0; // 0..1 über 6 Oktaven
+          const freq = fMin * Math.pow(2, pos * voices);
+          // Glockenkurve: 0 an den Rändern (pos=0 und pos=1), 1 in der Mitte (pos=0.5)
+          const env = 0.5 * (1 - Math.cos(2 * Math.PI * pos));
+          v.o.frequency.setTargetAtTime(freq, actx.currentTime, 0.03);
+          v.g.gain.setTargetAtTime((env * env) * 0.28, actx.currentTime, 0.03);
+        });
+      }, 40);
+      drawScope(document.getElementById("scope-shepard"), analyser, () => alive);
+    }
+
+    btn.classList.add("playing");
+    btn.setAttribute("aria-pressed", "true");
+    btn.querySelector("span").textContent = "■ Hörtest stoppen";
+    running = {
+      btn, origLabel,
+      stop(){
+        alive = false;
+        if(timer) clearInterval(timer);
+        try {
+          master.gain.setTargetAtTime(0.0001, actx.currentTime, 0.03);
+          setTimeout(() => { nodes.forEach(n => { try{n.stop();}catch(_){} }); master.disconnect(); }, 120);
+        } catch(_){}
+      }
+    };
+  });
+});
+
+// ---- 35-mm Feldnotiz Generator ----
+const DRAFT_KEY = "nobis23_last_anomaly_draft";
+const fTitle = document.getElementById("f-title");
+const fCat = document.getElementById("f-cat");
+const fVal = document.getElementById("f-val");
+const fBody = document.getElementById("f-body");
+const genBtn = document.getElementById("btn-gen");
+const copyGenBtn = document.getElementById("btn-copy-gen");
+const clearDraftBtn = document.getElementById("btn-clear-draft");
+const draftStatus = document.getElementById("draft-status");
+const genOut = document.getElementById("gen-out");
+
+function slugify(s) {
+  return s.toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "entwurf";
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.title) fTitle.value = d.title;
+    if (d.cat) fCat.value = d.cat;
+    if (d.val) fVal.value = d.val;
+    if (d.body) fBody.value = d.body;
+    clearDraftBtn.style.display = "inline-block";
+    draftStatus.textContent = d.date ? `Lokaler Entwurf geladen (${d.date})` : "Lokaler Entwurf geladen";
+  } catch (_) {}
+}
+loadDraft();
+
+genBtn.addEventListener("click", () => {
+  const title = (fTitle.value || "Unbenannte Sichtung").trim();
+  const cat = fCat.value;
+  const val = (fVal.value || "35 mm · Feldprotokoll").trim();
+  const body = (fBody.value || "Beobachtung hier ergänzen.").trim();
+  const date = new Date().toLocaleDateString("de-AT", { day:"2-digit", month:"2-digit", year:"numeric" });
+  const catLabel = cat === "akustik" ? "Akustik &amp; Frequenz" : cat === "physik" ? "Reale Physik" : "KI &amp; Dimensionen";
+  const slug = "akte-" + slugify(title);
+  const paras = body.split(/\n+/).map(p => `<p>${escapeHtml(p)}</p>`).join("");
+
+  const snippet = `<!-- NEUE FELDNOTIZ (${date}) -->
+<article class="dossier" id="${slug}" data-cat="${cat}">
+  <div class="d-head">
+    <div>
+      <div class="d-meta">
+        <span class="d-id">FELDNOTIZ · ${date}</span>
+        <span class="pill ${cat}">${catLabel}</span>
+      </div>
+      <h2>${escapeHtml(title)}</h2>
+    </div>
+    <div class="d-stat"><b>${escapeHtml(val)}</b>FELDPROTOKOLL</div>
+  </div>
+  <div class="d-body">
+    <div class="d-prose">${paras}</div>
+    <aside class="d-side"><div class="mono stitle">Status</div><ul class="kv"><li><span>Quelle</span><b>NOBIS23 Feldlabor</b></li><li><span>Datum</span><b>${date}</b></li></ul></aside>
+  </div>
+</article>`;
+
+  genOut.textContent = snippet;
+  genOut.style.display = "block";
+  copyGenBtn.style.display = "inline-block";
+  clearDraftBtn.style.display = "inline-block";
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ title, cat, val, body, date }));
+    draftStatus.textContent = `Lokal im Browser gespeichert (${date})`;
+  } catch (_) {}
+});
+
+clearDraftBtn.addEventListener("click", () => {
+  fTitle.value = "";
+  fVal.value = "";
+  fBody.value = "";
+  genOut.style.display = "none";
+  copyGenBtn.style.display = "none";
+  clearDraftBtn.style.display = "none";
+  draftStatus.textContent = "Lokaler Entwurf gelöscht";
+  try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+});
+
+copyGenBtn.addEventListener("click", async () => {
+  const ok = await copyText(genOut.textContent);
+  copyGenBtn.textContent = ok ? "Kopiert ✓" : "Kopieren fehlgeschlagen";
+  setTimeout(() => copyGenBtn.textContent = "Block kopieren", 1500);
+});
+</script>
+</body>
+</html>

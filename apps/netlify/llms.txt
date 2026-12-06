@@ -1,0 +1,80 @@
+# NOBIS23 Werkstatt
+
+> VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, Releases auf Spotify und SoundCloud (Widerspruch23, MentalShift23, NOBIS23), das Browser-Spiel Portal Gun, die Open-Source-Tools Triad Forge und Multie und die 15 Kitchen-Bücher.
+
+Die NOBIS23 Werkstatt ist das Projekt von Paul Christoph Nobis aus Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Seite ist auf Deutsch.
+
+## Musik-Releases auf Spotify, Apple Music & SoundCloud
+
+- [Widerspruch23 – Yuga I (Spotify)](https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv): Single · 165 BPM · h-Moll · 8:43 · Underground Tekno aus 100 % eigener Synthese ohne Fremd-Samples. Auch auf [Apple Music](https://music.apple.com/us/album/yuga-i-single/6837671918). Artist-Profil: https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
+- [MentalShift23 – Frei wie das Morgenlicht (Spotify)](https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo): EP · 5 Tracks · 24:52 · Melodic Techno / Trance auf Deutsch (u. a. „Glas und Himmel /Freedom/IBK/2k26“, „Compression Breakthrough“, „The Final Frontier 23“). Artist-Profil: https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
+- [NOBIS23 – Für Uns [162] (SoundCloud)](https://soundcloud.com/nobis23/wir): 162 BPM · Hybrid Tekno · über 20.400 Plays
+- [NOBIS23 – Die Rache der Fraktale (SoundCloud)](https://soundcloud.com/nobis23/fraktalrache): 162 BPM · h-Moll · 8:01 · Mastered
+- [NOBIS23 – Kleine Seele (SoundCloud)](https://soundcloud.com/nobis23/kleine-seele): 161,5 BPM · h-Moll · 6:06
+- [MentalShift23 – Spartas Order [180] (SoundCloud)](https://soundcloud.com/mentalshift23/spartas-order-180-new-mastered-version-flac): 180 BPM · über 3.000 Plays
+
+## Plugins (VST3, Windows)
+
+- [SHIFT23](https://nobis23.com/plugins): Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), zwei Filtern, 7 Wavetables und 108 Presets in neun Kategorien. Demnächst erhältlich.
+- [SHIFT23 FX](https://nobis23.com/plugins): Instrument für Riser, Downlifter und Impacts mit 9 Presets. Eine Note ist eine Fahrt über 1 bis 16 Takte im Tempo des Hosts. Demnächst erhältlich.
+
+## Songs, gebaut mit SHIFT23 und SHIFT23 FX
+
+- [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3): 164 BPM · h-Moll · mit Herzschlag statt Drop, 6:09
+- [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3): 165 BPM · d-Moll · Stimme erzählt von Fraktalen, 6:18
+- [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3): 163 BPM · h-Moll · Acid eine Oktave tiefer, 6:11
+- [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3): 162 BPM · d-Moll · ein Satz verhallt in den Drop, 6:25
+
+## Spiel
+
+- [Portals mit Portal Gun](https://paul1064.github.io/ai-portals/): endloser Flug durch 471 Welten im Browser, kostenlos und ohne Anmeldung. Eine veränderte Kopie von Portals von Ethan Mollick (CC BY-NC-SA 4.0).
+
+## Open Source & Live-Web-Tools
+
+- [THE WONDER ENGINE v1.0](https://wonder-engine.paul-live.workers.dev/): Interaktive Offline-PWA & [61-KB Android APK](https://wonder-engine.paul-live.workers.dev/wonder-engine-pixel-10a.apk) mit 6 Wissens-Säulen, 15-fach Alchemie-Reaktor, si-algo/FinOps-Simulator, Live Web-Audio Psychoakustik-Labor & Fokus-Kompass.
+- [Ableton 303 MIDI & -9 LUFS Calculator](https://paul1064.github.io/ableton-release-studio/): Zero-Dep SMF0 480-TPB MIDI-Generator, 13-Punkt-ppalPos-Kurve & Headroom-Rechner. Code: https://github.com/paul1064/ableton-release-studio
+- [X Heavy-Ranker & Creator Fee Studio](https://paul1064.github.io/creator-growth-mcp/): 0–100 Post/Thread-Auditor, $0 Web-Intent-Builder & PII-freier Multi-Währungs-CSV-Analyzer. Code: https://github.com/paul1064/creator-growth-mcp
+- [5D Triad Forge v4.0 Ultra](https://nobis23-werkstatt.github.io/si-algo/): Studio im Browser mit 16 spielbaren 3D-Welten, 180-BPM-Sync und Acid-303-Synth. Code: https://github.com/nobis23-werkstatt/si-algo
+- [Multie v1.0](https://nobis23-werkstatt.github.io/multie/): CLI-Orchester für Claude, Grok und Antigravity, ohne Abhängigkeiten. Code: https://github.com/nobis23-werkstatt/multie
+
+## Anomalien-Archiv (Blog & Hörlabor)
+
+- [Berichte über Anomalien](https://nobis23.com/anomalien): 6 Dossiers über Psychoakustik (41,2-Hz-Missing-Fundamental, Shepard-Risset-Glissando), reale Physik (Hessdalen-Tal-Plasma, 1420-MHz-Wasserstoff-Maser) sowie KI- und 3D-Gleitkomma-Anomalien, inklusive WebAudio-Hörtests und [RSS-Feed](https://nobis23.com/anomalien.xml).
+
+## Kitchen-Bücher (PDF, Gumroad)
+
+Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo.
+
+- [The Producer Kitchen](https://nobis23.gumroad.com/l/producer-kitchen): KI- & Workflow-Rezepte für Musikproduzenten · 23 Seiten · 9 €
+- [The Mix Kitchen](https://nobis23.gumroad.com/l/mix-kitchen): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
+- [The Mother of God Kitchen](https://nobis23.gumroad.com/l/mother-of-god-kitchen): Hotkeys, Terminal & KI-Agenten · 65 Seiten · Deutsch + Englisch · 23 €
+- [The Ableton Kitchen](https://nobis23.gumroad.com/l/ableton-kitchen): Racks, Makros, Resampling & Arbeitsweise für Live 12 · 21 Seiten · 17 €
+- [The God-Mode Kitchen](https://nobis23.gumroad.com/l/god-mode-kitchen): Hotkeys, Terminal & Multi-KI für Windows + Linux · 42 Seiten · 16,99 €
+- [The Suno Kitchen](https://nobis23.gumroad.com/l/suno-kitchen): Prompt-, Struktur- & Workflow-Rezepte für KI-Musik · 17 Seiten · 15 €
+- [The Sound Design Kitchen](https://nobis23.gumroad.com/l/sound-design-kitchen): Synth-Rezepte für Kick, Bass, Pad, Stab & Effekte · 17 Seiten · 19 €
+- [The Arrangement Kitchen](https://nobis23.gumroad.com/l/arrangement-kitchen): Vom 8-Takt-Loop zum fertigen Track · 16 Seiten · 17 €
+- [The Mastering Kitchen](https://nobis23.gumroad.com/l/mastering-kitchen): Lautheit, LUFS & release-fertige Master im Heimstudio · 14 Seiten · 19 €
+- [The Release Kitchen](https://nobis23.gumroad.com/l/release-kitchen): Vom fertigen Master zum Release auf allen Plattformen · 15 Seiten · 15 €
+- [The REAPER Kitchen](https://nobis23.gumroad.com/l/reaper-kitchen): Einrichten, Aktionen, Vorlagen & Skripte · 19 Seiten · 17 €
+- [The Script Kitchen](https://nobis23.gumroad.com/l/script-kitchen): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
+- [The Prompt Kitchen](https://nobis23.gumroad.com/l/prompt-kitchen): 60 Prompt-Rezepte für Arbeit, Lernen & kreative Projekte · 22 Seiten · 12 €
+- [The Linux Studio Kitchen](https://nobis23.gumroad.com/l/linux-studio-kitchen): Musik produzieren unter Linux – von PipeWire bis Windows-Plugins · 23 Seiten · 15 €
+- [The Finish Kitchen](https://nobis23.gumroad.com/l/finish-kitchen): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
+
+## Links
+
+- Werkstatt & Katalog: https://nobis23.com/
+- Gumroad-Shop: https://nobis23.gumroad.com
+- Spotify (Widerspruch23): https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
+- Spotify (MentalShift23): https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
+- SoundCloud (NOBIS23): https://soundcloud.com/nobis23
+- SoundCloud (MentalShift23): https://soundcloud.com/mentalshift23
+- mentalshift23: https://mentalshift23.netlify.app/
+
+## Seiten
+
+- [Startseite](https://nobis23.com/): Überblick über Musik, Plugins, Spiel, Tools und Bücher
+- [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
+- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher mit Preisen und Gumroad-Links
+- [Portal Gun](https://nobis23.com/portal-gun): kostenloses Browser-Spiel durch 471 Welten
+- [Anomalien](https://nobis23.com/anomalien): Berichte über Grenzphänomene aus Akustik, Physik und KI

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NOBIS23 Werkstatt · Anomalien-Archiv</title>
+    <link>https://nobis23.com/anomalien</link>
+    <description>Feldberichte und Dossiers über akustische Phänomene, Frequenz-Paradoxa, KI-Glitches im Vektorraum und reale physikalische Anomalien.</description>
+    <language>de-AT</language>
+    <lastBuildDate>Sat, 28 Nov 2026 00:20:00 +0100</lastBuildDate>
+    <atom:link href="https://nobis23.com/anomalien.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AKTE #001 · Der 41-Hz-Geisterbass, den kein Lautsprecher spielt</title>
+      <link>https://nobis23.com/anomalien#akte-001</link>
+      <guid>https://nobis23.com/anomalien#akte-001</guid>
+      <pubDate>Sat, 28 Nov 2026 00:15:00 +0100</pubDate>
+      <description>Warum man auf winzigen Lautsprechern eine tiefe 41,2-Hz-Subwelle spürt, obwohl unter 120 Hz physikalisch Funkstille herrscht (Missing Fundamental &amp; Tartini-Töne).</description>
+    </item>
+    <item>
+      <title>AKTE #002 · Die schwebende Tal-Batterie von Hessdalen</title>
+      <link>https://nobis23.com/anomalien#akte-002</link>
+      <guid>https://nobis23.com/anomalien#akte-002</guid>
+      <pubDate>Fri, 27 Nov 2026 20:00:00 +0100</pubDate>
+      <description>In Mittelnorwegen filmt eine automatische Messstation seit Jahrzehnten leuchtende Plasmakugeln mit Radar-Echo über einem Tal aus Kupfer, Zink und saurem Flusswasser.</description>
+    </item>
+    <item>
+      <title>AKTE #003 · Tote Koordinaten im Vektorraum (Anomalie am Ursprung)</title>
+      <link>https://nobis23.com/anomalien#akte-003</link>
+      <guid>https://nobis23.com/anomalien#akte-003</guid>
+      <pubDate>Thu, 26 Nov 2026 19:00:00 +0100</pubDate>
+      <description>Was passiert, wenn ein Sprachmodell auf untrainierte Schwerpunkt-Tokens trifft – und warum Multi-KI-Systeme ohne Syzygos-Gegenpol in Echo-Kammern kollabieren.</description>
+    </item>
+    <item>
+      <title>AKTE #004 · Die endlose Fahrt: Ein Riser, der 10 Minuten steigt, ohne höher zu werden</title>
+      <link>https://nobis23.com/anomalien#akte-004</link>
+      <guid>https://nobis23.com/anomalien#akte-004</guid>
+      <pubDate>Tue, 24 Nov 2026 18:00:00 +0100</pubDate>
+      <description>Das Shepard-Risset-Glissando als akustische Penrose-Treppe bei 164 BPM – mit interaktivem WebAudio-Generator im Browser.</description>
+    </item>
+    <item>
+      <title>AKTE #005 · Das Zittern jenseits von Koordinate 16.777.216</title>
+      <link>https://nobis23.com/anomalien#akte-005</link>
+      <guid>https://nobis23.com/anomalien#akte-005</guid>
+      <pubDate>Sat, 21 Nov 2026 18:00:00 +0100</pubDate>
+      <description>Warum 3D-Welten ab 2^24 Einheiten an der IEEE-754-Float32-Grenze zerbrechen und wie Floating-Origin-Resets Welten wie RV-493 stabil halten.</description>
+    </item>
+    <item>
+      <title>AKTE #006 · 6EQUJ5: 72 Sekunden auf der verbotenen Frequenz – und die kosmische Laser-Spur</title>
+      <link>https://nobis23.com/anomalien#akte-006</link>
+      <guid>https://nobis23.com/anomalien#akte-006</guid>
+      <pubDate>Wed, 18 Nov 2026 18:00:00 +0100</pubDate>
+      <description>Warum Arecibo-Archivdaten das berühmte 1420-MHz-Signal von 1977 als seltenen interstellaren Wasserstoff-Maser erklären.</description>
+    </item>
+  </channel>
+</rss>

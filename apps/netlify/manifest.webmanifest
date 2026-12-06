@@ -1,0 +1,29 @@
+{
+  "name": "NOBIS23 Werkstatt",
+  "short_name": "NOBIS23",
+  "description": "VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, das Browser-Spiel Portal Gun, die Open-Source-Tools Triad Forge und Multie und die Kitchen-Bücher.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

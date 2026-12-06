@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-ssr/
+.netlify/
+.env
+.env.local
+.env.*.local
+*.log
