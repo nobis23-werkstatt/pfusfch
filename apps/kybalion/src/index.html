@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kybalion: die sieben hermetischen Gesetze in Bewegung</title>
+<meta name="description" content="Die sieben hermetischen Gesetze, nicht erklärt, sondern als lebendige Simulationen gezeigt. Eine interaktive Installation mit Klang.">
+<meta name="theme-color" content="#110c0a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="%SITE_URL%/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:site_name" content="NOBIS23">
+<meta property="og:title" content="Kybalion: die sieben hermetischen Gesetze in Bewegung">
+<meta property="og:description" content="Sieben Gesetze, nicht erklärt, sondern in Bewegung gezeigt. Eine interaktive Installation mit Klang.">
+<meta property="og:url" content="%SITE_URL%/">
+<meta property="og:image" content="%SITE_URL%/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein Siebenstern in Glutorange auf Schwarz, daneben die Frage: Was hält alles zusammen?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preload" href="./fonts/boska-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="./style.css">
+<script src="./main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav">
+  <div class="container nav__row">
+    <div class="brand">
+      <a class="hub" href="https://nobis23.com/">← NOBIS23.COM</a>
+      <a class="wordmark" href="#top">Kybalion</a>
+    </div>
+    <nav aria-label="Die sieben Gesetze">
+      <ul>
+        <li><a href="#geist">Geist</a></li>
+        <li><a href="#entsprechung">Entsprechung</a></li>
+        <li><a href="#schwingung">Schwingung</a></li>
+        <li><a href="#polaritaet">Polarität</a></li>
+        <li><a href="#rhythmus">Rhythmus</a></li>
+        <li><a href="#wirkung">Wirkung</a></li>
+        <li><a href="#geschlecht">Geschlecht</a></li>
+        <li><a href="#synthese">Synthese</a></li>
+      </ul>
+    </nav>
+    <div class="nav__tools">
+      <button class="toggle" type="button" data-sound aria-pressed="false" hidden>Klang <span data-state>aus</span></button>
+      <button class="toggle" type="button" data-hold-all aria-pressed="true">Bewegung <span data-state>an</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div>
+      <h1>Was hält alles zusammen?</h1>
+      <p class="lead">Sieben Gesetze aus dem Kybalion, nicht erklärt, sondern in Bewegung gezeigt.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#geist">Beim Geist beginnen</a>
+        <a class="btn btn--ghost" href="#schwingung">Zum Klang</a>
+      </div>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> wandern von Gesetz zu Gesetz, <kbd>1</kbd> bis <kbd>7</kbd> springen direkt.</p>
+    </div>
+    <figure class="hero__fig">
+      <canvas id="c-hero" role="img" aria-label="Ein Siebenstern aus sieben Punkten, einer für jedes Gesetz. Ein Lichtpunkt wandert langsam über seine Linien. Die Punkte folgen dem Zeiger und führen zu ihrem Gesetz."></canvas>
+    </figure>
+  </div>
+</section>
+
+<!-- I Mentalismus -->
+<section class="law" id="geist" aria-labelledby="h-geist">
+  <div class="container">
+    <div class="law__head">
+      <h2 id="h-geist" data-reveal>Alles ist Geist.</h2>
+      <p class="lead d1" data-reveal>Was du beachtest, nimmt Form an. Wo der Blick ruht, findet der Staub seine Ordnung.</p>
+    </div>
+    <figure>
+      <div class="frame"><canvas id="c-geist" class="cv-wide cv-pointer" role="img" aria-label="Ein Feld aus Punkten. Wo der Zeiger verweilt, ordnen sie sich zu einem Sechseckgitter und lösen sich außerhalb wieder auf."></canvas></div>
+      <figcaption><span>Erstes Gesetz, Mentalismus. Bewege den Zeiger, halte ihn gedrückt.</span><button class="btn btn--quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button></figcaption>
+    </figure>
+    <p class="insight" data-insight="0">Aufmerksamkeit ist eine Kraft. Sie ordnet, was sie berührt.</p>
+  </div>
+</section>
+
+<!-- II Entsprechung -->
+<section class="law law--center" id="entsprechung" aria-labelledby="h-entsprechung">
+  <div class="container">
+    <div class="law__head">
+      <h2 id="h-entsprechung" data-reveal>Wie oben, so unten.</h2>
+      <p class="lead d1" data-reveal>Dasselbe Muster trägt Sonne, Planet und Atom. Gehe tiefer und es kehrt wieder.</p>
+    </div>
+    <div class="panels">
+      <figure>
+        <div class="frame"><canvas id="c-top" class="cv-panel" role="img" aria-label="Ein Stern mit einem Planeten, der einen Mond trägt, der einen weiteren Körper trägt. Eine Kette gleicher Umlaufbahnen."></canvas></div>
+        <figcaption><span>Oben</span><button class="btn btn--quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><canvas id="c-bottom" class="cv-panel" role="img" aria-label="Derselbe Aufbau, tiefer hineingezoomt: die kleinste Bahn zeigt wieder das ganze Bild."></canvas></div>
+        <figcaption><span>Unten, <span id="zoom-cap">Maßstab ×1</span></span></figcaption>
+      </figure>
+    </div>
+    <div class="control">
+      <label for="z-range">Tiefer hinein</label>
+      <input id="z-range" type="range" min="0" max="4" step="0.01" value="2">
+      <output id="z-out" for="z-range">×8,7</output>
+    </div>
+    <p class="insight" data-insight="1">Wer ein Maß versteht, versteht alle.</p>
+  </div>
+</section>
+
+<!-- III Schwingung -->
+<section class="law" id="schwingung" aria-labelledby="h-schwingung">
+  <div class="container grid12">
+    <div class="split-text">
+      <h2 id="h-schwingung" data-reveal>Nichts ruht.</h2>
+      <p class="lead d1" data-reveal>Alles schwingt. Ändere den Ton und der Sand sucht seine Ruhe in den Knoten.</p>
+      <div class="control">
+        <label for="mode-range">Ton</label>
+        <input id="mode-range" type="range" min="1" max="8" step="1" value="3">
+        <output id="mode-out" for="mode-range">3</output>
+      </div>
+      <div class="sound"><button class="btn btn--ghost" type="button" data-sound data-on="Klang beenden" data-off="Klang hören" aria-pressed="false" hidden>Klang hören</button></div>
+      <p class="insight" data-insight="2">Form ist Schwingung, die zur Ruhe gekommen ist.</p>
+    </div>
+    <figure class="split-plate">
+      <div class="frame"><canvas id="c-chladni" class="cv-sq" role="img" aria-label="Eine schwingende Platte. Sand sammelt sich auf den Linien, an denen sie ruht, und bildet Figuren, die mit dem Ton wechseln."></canvas></div>
+      <figcaption><span>Drittes Gesetz, Schwingung. Eine Chladni-Platte.</span><button class="btn btn--quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- IV Polarität -->
+<section class="law law--band" id="polaritaet" aria-labelledby="h-polaritaet">
+  <div class="container grid12">
+    <figure class="split-disc">
+      <canvas id="c-pol" class="cv-sq" role="img" aria-label="Eine Scheibe aus Hell und Dunkel. Wie weit der Regler auch geht, jeder Pol trägt den Keim des anderen als Punkt in sich."></canvas>
+    </figure>
+    <div class="split-text--right">
+      <h2 id="h-polaritaet" data-reveal>Alles hat zwei Pole.</h2>
+      <p class="lead d1" data-reveal>Kalt und heiß sind ein Maß an zwei Enden. Auch das Äußerste trägt den Keim des anderen.</p>
+      <div class="control">
+        <label for="pol-range">Temperatur</label>
+        <input id="pol-range" type="range" min="0" max="100" step="1" value="50">
+        <output id="pol-out" for="pol-range" aria-live="polite">lau</output>
+      </div>
+      <div class="ends"><span>kalt</span><span>heiß</span></div>
+      <p class="insight" data-insight="3">Gegensätze sind Grade desselben.</p>
+    </div>
+  </div>
+</section>
+
+<!-- V Rhythmus -->
+<section class="law law--tight" id="rhythmus" aria-labelledby="h-rhythmus">
+  <div class="container">
+    <div class="law__head">
+      <h2 id="h-rhythmus" data-reveal>Das Pendel schwingt.</h2>
+      <p class="lead d1" data-reveal>Der Ausschlag nach rechts misst den Ausschlag nach links. Jede Flut kennt ihre Ebbe.</p>
+    </div>
+  </div>
+  <figure class="bleed">
+    <canvas id="c-rhythm" class="cv-bleed" role="img" aria-label="Ein Pendel links und rechts davon seine Bahn als Kurve über die Zeit. Zwei gestrichelte Linien zeigen: der Ausschlag nach links gleicht dem nach rechts."></canvas>
+    <figcaption class="cap-pad"><span>Fünftes Gesetz, Rhythmus. Ein echtes Pendel, Schritt für Schritt gerechnet.</span><button class="btn btn--quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button></figcaption>
+  </figure>
+  <div class="container">
+    <div class="control">
+      <label for="amp-range">Ausschlag</label>
+      <input id="amp-range" type="range" min="10" max="80" step="1" value="50">
+      <output id="amp-out" for="amp-range" aria-live="polite">50°</output>
+    </div>
+    <p class="insight" data-insight="4">Wer den Ausschlag kennt, den überrascht die Rückkehr nicht.</p>
+  </div>
+</section>
+
+<!-- VI Ursache und Wirkung -->
+<section class="law" id="wirkung" aria-labelledby="h-wirkung">
+  <figure class="stage">
+    <canvas id="c-wave" class="cv-pointer" role="img" aria-label="Eine Fläche aus Linien. Wo du sie berührst, läuft eine Welle von der Ursache nach außen und kehrt vom Rand zurück."></canvas>
+    <div class="well">
+      <h2 id="h-wirkung" data-reveal>Nichts geschieht zufällig.</h2>
+      <p class="lead d1" data-reveal>Jede Ursache hat ihre Wirkung. Berühre die Fläche und folge der Welle.</p>
+      <p class="insight" data-insight="5">Zufall heißt eine Ursache, die du noch nicht siehst.</p>
+    </div>
+    <figcaption class="cap-pad"><span>Sechstes Gesetz, Ursache und Wirkung.</span><button class="btn btn--quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button></figcaption>
+  </figure>
+</section>
+
+<!-- VII Geschlecht -->
+<section class="law law--tight" id="geschlecht" aria-labelledby="h-geschlecht">
+  <div class="container">
+    <div class="law__headline">
+      <h2 id="h-geschlecht" class="display-s" data-reveal>Alles trägt beide Prinzipien.</h2>
+    </div>
+    <figure>
+      <div class="frame"><canvas id="c-gender" class="cv-wide" role="img" aria-label="Zwei Quellen senden Kreise aus. Dort, wo sich die Kreise beider Quellen kreuzen, entstehen neue Linien, ein Muster, das keine allein erzeugt."></canvas></div>
+      <figcaption><span>Siebtes Gesetz, Geschlecht. Das Gebende und das Empfangende.</span><button class="btn btn--quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button></figcaption>
+    </figure>
+    <div class="law__foot">
+      <p class="lead" data-reveal>Eine Quelle allein erschafft nur sich selbst. Erst zwei bringen Neues hervor.</p>
+      <div class="control">
+        <label for="gap-range">Abstand</label>
+        <input id="gap-range" type="range" min="0" max="100" step="1" value="55">
+        <output id="gap-out" for="gap-range" aria-live="polite">Zwei</output>
+      </div>
+      <p class="insight" data-insight="6">Neues entsteht nie aus einem allein.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Finale: Synthese -->
+<section class="finale" id="synthese" aria-labelledby="h-synthese">
+  <div class="container">
+    <h2 id="h-synthese" data-reveal>Sieben Gesetze, ein Gefüge.</h2>
+    <p class="lead d1" data-reveal>Kein Gesetz steht für sich. Was du oben bewegt hast, schwingt hier zusammen: sieben Obertöne eines einzigen Grundtons.</p>
+  </div>
+  <figure>
+    <canvas id="c-synthese" role="img" aria-label="Der Siebenstern, nun vollständig. An jeder Spitze lebt die Figur ihres Gesetzes in dem Zustand, den du ihr gegeben hast. Lichtwellen laufen von der Mitte durch alle sieben."></canvas>
+    <figcaption class="cap-pad finale__foot">
+      <span class="finale__count" id="syn-count" aria-live="polite">Jede Figur trägt deinen Stand.</span>
+      <button class="btn btn--ghost" type="button" data-sound data-on="Zusammenklang beenden" data-off="Zusammenklang hören" aria-pressed="false" hidden>Zusammenklang hören</button>
+    </figcaption>
+  </figure>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="display-s">Der Kreis schließt sich dort, wo er begann.</p>
+    <div class="foot__row">
+      <div class="foot__meta">
+        <span>Nach dem Kybalion, erschienen 1908.</span>
+        <a class="hub" href="https://nobis23.com/">← NOBIS23.COM</a>
+        <a class="hub" href="https://nobis23.com/impressum.html">Impressum</a>
+        <a class="hub" href="https://nobis23.com/datenschutz.html">Datenschutz</a>
+      </div>
+      <a class="btn btn--ghost" href="#top">Zurück zum Anfang</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

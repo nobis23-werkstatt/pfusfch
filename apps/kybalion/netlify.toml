@@ -1,0 +1,10 @@
+# Kybalion. Static site, zero dependencies.
+# When this folder lives inside a monorepo, set the Netlify base directory to apps/kybalion.
+# Security and cache headers are generated into dist/_headers by the build (the CSP hash is computed there).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_URL = "https://kybalion.nobis23.com"

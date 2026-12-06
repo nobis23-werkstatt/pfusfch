@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://holon.nobis23.com/sitemap.xml
