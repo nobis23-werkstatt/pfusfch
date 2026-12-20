@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { buildScaleWavePlan, decomposeScaleFactor, detectPrimaryBottleneck, type AxisMeasurement } from "@oracle/core";
 import { toLinearIssuesJson } from "@oracle/cartridges";
 import { Copy, Layers, Zap } from "lucide-react";

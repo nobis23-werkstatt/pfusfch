@@ -1,5 +1,3 @@
-import React from "react";
-
 export interface SkillChip {
   id: string;
   label: string;

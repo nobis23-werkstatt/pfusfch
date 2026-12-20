@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Share } from "@capacitor/share";
 import {
   ALL_EXPORT_FORMATS,

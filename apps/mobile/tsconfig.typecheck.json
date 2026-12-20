@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@oracle/core": ["../../packages/oracle-core/src/index.ts"],
+      "@oracle/evo-lab": ["../../packages/evo-lab/src/index.ts"],
+      "@oracle/cartridges": ["../../packages/cartridges/src/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Atom3D, BioChemEntity } from "@oracle/cartridges";
 
 interface MoleculeViewer3DProps {

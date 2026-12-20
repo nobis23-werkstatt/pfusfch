@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { auditPromptCache } from "@oracle/core";
 import { exportWealthToGSheetsTsv } from "@oracle/cartridges";
 import { Activity, Cloud, Download, RefreshCw, Shield, Upload } from "lucide-react";

@@ -18,6 +18,7 @@ export const PROVIDERS: Record<string, ProviderConfig> = {
 export const MAX_PROXY_PATH_LEN = 256;
 export const MAX_PROXY_QUERY_LEN = 512;
 export const MAX_PROXY_RESPONSE_BYTES = 2 * 1024 * 1024; // 2 MiB hard ceiling
+export const MAX_PROXY_REDIRECTS = 3; // upstream hops, each re-validated against the provider allowlist
 export const MAX_ARENA_BODY_BYTES = 16 * 1024; // 16 KiB hard ceiling
 export const ARENA_RING_BUFFER_SIZE = 25;
 export const ALARM_INTERVAL_MS = 60_000; // 60s minimum interval
@@ -136,6 +137,67 @@ export function buildSafeProxyUrl(
   }
 
   return { ok: true, url: target.toString(), cacheTtlSeconds: provider.cacheTtlSeconds };
+}
+
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+export function isRedirectStatus(status: number): boolean {
+  return REDIRECT_STATUSES.has(status);
+}
+
+/**
+ * Validates an upstream `Location` header against the same provider allowlist as the original
+ * request: HTTPS, same provider origin, inside the provider path prefix, no credentials, and the
+ * resulting path/query must pass `buildSafeProxyUrl` again. Anything else is rejected so a
+ * redirecting upstream can never turn the proxy into an open relay.
+ */
+export function resolveSafeRedirect(
+  providerKey: string,
+  currentUrl: string,
+  locationHeader: string | null
+): { ok: true; url: string } | { ok: false; status: number; error: string } {
+  const provider = PROVIDERS[providerKey];
+  if (!provider) {
+    return { ok: false, status: 400, error: `Unknown provider: ${providerKey}` };
+  }
+  if (!locationHeader || locationHeader.trim() === "" || /[\x00-\x1f\x7f\\]/.test(locationHeader)) {
+    return { ok: false, status: 502, error: "Upstream redirect without a valid Location header." };
+  }
+
+  let target: URL;
+  try {
+    target = new URL(locationHeader.trim(), currentUrl);
+  } catch {
+    return { ok: false, status: 502, error: "Upstream redirect Location is malformed." };
+  }
+
+  const base = new URL(provider.baseUrl);
+  const basePrefix = base.pathname.replace(/\/$/, "");
+  if (
+    target.protocol !== "https:" ||
+    target.origin !== base.origin ||
+    target.username !== "" ||
+    target.password !== "" ||
+    (basePrefix !== "" && target.pathname !== basePrefix && !target.pathname.startsWith(`${basePrefix}/`))
+  ) {
+    return { ok: false, status: 502, error: "Upstream redirect left the allowed provider scope." };
+  }
+
+  const rebuilt = buildSafeProxyUrl(providerKey, target.pathname.slice(basePrefix.length), target.search);
+  if (!rebuilt.ok) {
+    return { ok: false, status: 502, error: "Upstream redirect target rejected by proxy policy." };
+  }
+  return { ok: true, url: rebuilt.url };
+}
+
+/**
+ * Upstream `Content-Length` must be absent or a plain decimal byte count within the limit.
+ * Values like "abc", "-1", " 12 ", "0x10" or "1e6" are protocol violations and are rejected.
+ */
+export function isAcceptableContentLength(raw: string | null, maxBytes: number): boolean {
+  if (raw === null) return true;
+  if (!/^\d{1,16}$/.test(raw)) return false;
+  return Number(raw) <= maxBytes;
 }
 
 export async function hashClientIp(ip: string, saltDate: string): Promise<string> {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { AutoEvolutionSnapshot } from "@oracle/evo-lab";
 import type { CartridgeComboCandidate } from "@oracle/cartridges";
 import { Lock, Play, Sparkles, Square, Zap } from "lucide-react";

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck (all workspaces incl. tests)
+        run: npm run typecheck
+
+      - name: Build (packages + mobile)
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Skill tests
+        run: npm run test:skills
+
+      - name: Skill integrity
+        run: npm run check:skills
+
+      - name: Edge worker dry-run bundle
+        run: npx wrangler deploy --dry-run --config workers/oracle-edge/wrangler.jsonc
+
+      - name: Build must not modify tracked files
+        run: git diff --exit-code

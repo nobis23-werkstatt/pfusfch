@@ -2,6 +2,7 @@ node_modules/
 dist/
 */dist/
 */*/dist/
+*.tsbuildinfo
 .wrangler/
 .gradle/
 apps/mobile/android/app/build/

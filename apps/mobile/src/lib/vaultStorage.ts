@@ -158,10 +158,59 @@ export function exportWorkspaceJson(ws: PersistedWorkspace): string {
   return JSON.stringify(sanitized, null, 2);
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Accepts only http(s) edge URLs; plain http only for local development hosts. */
+export function sanitizeEdgeBaseUrl(raw: unknown, fallback: string): string {
+  if (typeof raw !== "string" || raw.trim() === "") return fallback;
+  try {
+    const url = new URL(raw.trim());
+    const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.username || url.password) return fallback;
+    if (url.protocol === "https:" || (url.protocol === "http:" && isLocal)) {
+      return url.origin + url.pathname.replace(/\/+$/, "");
+    }
+  } catch {
+    // fall through to fallback
+  }
+  return fallback;
+}
+
+/**
+ * Parses a backup file. Backups never carry secrets (see `exportWorkspaceJson`), so secret fields
+ * from an imported file are always discarded, missing settings fall back to defaults, and the edge
+ * URL must be a valid http(s) origin.
+ */
 export function parseImportedWorkspace(raw: string): PersistedWorkspace {
-  const data = JSON.parse(raw) as PersistedWorkspace;
-  if (!data || typeof data !== "object" || !data.vaults || !Array.isArray(data.genomes)) {
+  const data: unknown = JSON.parse(raw);
+  if (!isPlainObject(data) || !isPlainObject(data.vaults) || !Array.isArray(data.genomes)) {
     throw new Error("Ungültiges ORACLE // 2035 Backup-JSON");
   }
-  return data;
+  if (data.settings !== undefined && !isPlainObject(data.settings)) {
+    throw new Error("Ungültiges ORACLE // 2035 Backup-JSON: settings muss ein Objekt sein");
+  }
+
+  const defaults = createDefaultSettings();
+  const imported = (data.settings ?? {}) as Record<string, unknown>;
+  const text = (value: unknown, fallback: string) => (typeof value === "string" ? value : fallback);
+
+  const settings: AppSettings = {
+    ...defaults,
+    edgeBaseUrl: sanitizeEdgeBaseUrl(imported.edgeBaseUrl, defaults.edgeBaseUrl),
+    edgeWorkspaceId: text(imported.edgeWorkspaceId, "") || defaults.edgeWorkspaceId,
+    firebaseProjectId: text(imported.firebaseProjectId, defaults.firebaseProjectId),
+    hapticsEnabled: typeof imported.hapticsEnabled === "boolean" ? imported.hapticsEnabled : defaults.hapticsEnabled,
+    edgeAuthToken: "",
+    edgeWriteToken: "",
+    linearApiKey: "",
+    geminiApiKey: "",
+  };
+
+  return {
+    vaults: data.vaults as Record<string, SkillVaultState>,
+    genomes: data.genomes as EvoGenome[],
+    settings,
+  };
 }

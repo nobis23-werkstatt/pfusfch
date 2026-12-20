@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SelfImproveVault, type RunOutcome, type SkillVaultState } from "@oracle/core";
 import { History, RotateCcw, ShieldCheck, Wrench } from "lucide-react";
 

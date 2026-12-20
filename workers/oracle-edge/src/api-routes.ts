@@ -3,9 +3,13 @@ import {
   BASE_SECURITY_HEADERS,
   buildSafeProxyUrl,
   createByteLimitedStream,
+  isAcceptableContentLength,
+  isRedirectStatus,
   MAX_ARENA_BODY_BYTES,
+  MAX_PROXY_REDIRECTS,
   MAX_PROXY_RESPONSE_BYTES,
   readBoundedJson,
+  resolveSafeRedirect,
   sanitizeArenaId,
   sanitizeArenaRecordPayload,
   type SlidingWindowLimiter,
@@ -24,6 +28,17 @@ export function jsonResponse(
       ...extraHeaders,
     },
   });
+}
+
+/**
+ * Cache-key form of a query string: parameters sorted by name (stable for repeated names), so
+ * `?a=1&b=2` and `?b=2&a=1` share one edge-cache entry. The upstream request keeps the original order.
+ */
+export function canonicalCacheQuery(search: string): string {
+  const params = new URLSearchParams(search);
+  params.sort();
+  const serialized = params.toString();
+  return serialized ? `?${serialized}` : "";
 }
 
 /** Serves allowlisted read-only science proxy endpoints with edge cache & 2 MiB byte cap. */
@@ -59,9 +74,10 @@ export async function handleProxyRequest(
   }
 
   const cache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request(`${url.origin}/__edge_cache/${providerKey}${subPath}${url.search}`, {
-    method: "GET",
-  });
+  const cacheKey = new Request(
+    `${url.origin}/__edge_cache/${providerKey}${subPath}${canonicalCacheQuery(url.search)}`,
+    { method: "GET" }
+  );
   const cached = await cache.match(cacheKey);
   if (cached) {
     const hitHeaders = new Headers(cached.headers);
@@ -73,19 +89,50 @@ export async function handleProxyRequest(
     return new Response(cached.body, { status: cached.status, headers: hitHeaders });
   }
 
-  const upstream = await fetch(built.url, {
-    method: "GET",
-    redirect: "follow",
-    signal: AbortSignal.timeout(8_000),
-    headers: {
-      "User-Agent": "oracle-2035-edge/0.2 (hardened read-only research proxy)",
-      Accept: "application/json, text/plain, application/xml, */*;q=0.5",
-    },
-  });
+  // Redirects are followed manually so every hop is re-checked against the provider allowlist;
+  // one shared 8 s deadline covers the whole redirect chain.
+  const deadline = AbortSignal.timeout(8_000);
+  let upstreamUrl = built.url;
+  let upstream: Response;
+  for (let hop = 0; ; hop++) {
+    upstream = await fetch(upstreamUrl, {
+      method: "GET",
+      redirect: "manual",
+      signal: deadline,
+      headers: {
+        "User-Agent": "oracle-2035-edge/0.2 (hardened read-only research proxy)",
+        Accept: "application/json, text/plain, application/xml, */*;q=0.5",
+      },
+    });
+    if (!isRedirectStatus(upstream.status)) break;
+
+    const next =
+      hop < MAX_PROXY_REDIRECTS
+        ? resolveSafeRedirect(providerKey, upstreamUrl, upstream.headers.get("Location"))
+        : ({ ok: false, status: 502, error: "Too many upstream redirects." } as const);
+    await upstream.body?.cancel();
+    if (!next.ok) {
+      console.error(
+        JSON.stringify({
+          event: "proxy.redirect_rejected",
+          provider: providerKey,
+          hop,
+          reason: next.error,
+        })
+      );
+      return jsonResponse({ error: next.error }, next.status, corsHeaders);
+    }
+    upstreamUrl = next.url;
+  }
 
   const upstreamLen = upstream.headers.get("Content-Length");
-  if (upstreamLen !== null && Number(upstreamLen) > MAX_PROXY_RESPONSE_BYTES) {
-    return jsonResponse({ error: "Upstream response exceeds 2 MiB proxy safety limit." }, 502, corsHeaders);
+  if (!isAcceptableContentLength(upstreamLen, MAX_PROXY_RESPONSE_BYTES)) {
+    await upstream.body?.cancel();
+    return jsonResponse(
+      { error: "Upstream response exceeds 2 MiB proxy safety limit or has an invalid Content-Length." },
+      502,
+      corsHeaders
+    );
   }
 
   const safeHeaders = new Headers();

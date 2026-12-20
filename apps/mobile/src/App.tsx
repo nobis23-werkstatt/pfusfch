@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SelfImproveVault, type RunOutcome } from "@oracle/core";
 import type { CartridgeComboCandidate } from "@oracle/cartridges";
 import type { AutoEvolutionSnapshot } from "@oracle/evo-lab";

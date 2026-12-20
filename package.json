@@ -12,6 +12,7 @@
     "dev": "npm run dev --workspace=@oracle/mobile",
     "build": "npm run build --workspace=@oracle/core && npm run build --workspace=@oracle/evo-lab && npm run build --workspace=@oracle/cartridges && npm run build --workspace=@oracle/mobile",
     "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.typecheck.json && tsc -p apps/mobile/tsconfig.typecheck.json && tsc -p workers/oracle-edge/tsconfig.test.json",
     "test:skills": "node .agents/skills/self-improve/scripts/test.mjs && node .agents/skills/prompt-cache-check/scripts/test.mjs",
     "check:skills": "node scripts/check-all-skills.mjs",
     "measure": "node scripts/measure-scale.mjs",
